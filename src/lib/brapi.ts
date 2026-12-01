@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Loadable } from './marketData';
+import { homeHref } from './routes';
 
 const TOKEN: string | undefined = import.meta.env.VITE_BRAPI_TOKEN || undefined;
 export const HAS_BRAPI_TOKEN = Boolean(TOKEN);
@@ -268,4 +269,4 @@ export const useStockDetail = (symbol: string, range: RangeId): Loadable<StockDe
 };
 
 /** Endereço da página da ação dentro do portal. */
-export const stockHref = (symbol: string) => `#/acao/${encodeURIComponent(symbol)}`;
+export const stockHref = (symbol: string) => homeHref(`#/acao/${encodeURIComponent(symbol)}`);

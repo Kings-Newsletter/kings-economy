@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StockPage } from './components/sections/StockPage';
-import { NewsPage } from './components/sections/NewsPage';
-import { StoryPage } from './components/sections/StoryPage';
-import { HeadlineCard } from './components/sections/HeadlineCard';
-import { slugToDate } from './lib/news';
 import { Header, ThemeMode } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
@@ -16,15 +12,21 @@ import { ChartsAndComparator } from './components/sections/ChartsAndComparator';
 import { PublicMoneySection } from './components/sections/PublicMoneySection';
 import { GlossarySection } from './components/sections/GlossarySection';
 import { IndicatorStrip } from './components/sections/IndicatorStrip';
+import { AgendaSection } from './components/sections/AgendaSection';
 import { BASIC_LESSONS } from './data/basics';
 import { useIndicators } from './lib/useIndicators';
 import { useMarket } from './lib/marketData';
 import { MarketsSection } from './components/sections/MarketsSection';
 import { EconomicSectionId } from './types/economy';
+import { ExplainerIndex, ExplainerPage } from './components/explainer/ExplainerPage';
+import { parseRoute, setOnHome } from './lib/routes';
+import { CopomSimulator } from './components/sim/CopomSimulator';
 
 const THEME_KEY = 'ke-theme';
 
 const readInitialTheme = (): ThemeMode => {
+  // Na pré-renderização não há navegador: o tema real é aplicado quando a página abre.
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -34,12 +36,15 @@ const readInitialTheme = (): ThemeMode => {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
-export const App: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<EconomicSectionId | 'todas'>('todas');
+/**
+ * Rotas por caminho: /economy/explica e /economy/explica/<slug> são páginas próprias
+ * (pré-renderizadas no build). Todo o resto é a página inicial, com rotas por hash.
+ * `path` só é passado na pré-renderização (src/entry-server.tsx).
+ */
+export const App: React.FC<{ path?: string }> = ({ path }) => {
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [lessonIndex, setLessonIndex] = useState(0);
-  const readings = useIndicators();
-  const market = useMarket();
+  const route = parseRoute(path ?? window.location.pathname);
+  setOnHome(route.kind === 'home');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -49,6 +54,36 @@ export const App: React.FC = () => {
       /* sem persistência, o tema vale só para esta visita */
     }
   }, [theme]);
+
+  const header = (
+    <Header
+      theme={theme}
+      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+    />
+  );
+
+  if (route.kind === 'home') return <Home header={header} />;
+
+  return (
+    <>
+      {header}
+      {route.kind === 'explainer' ? (
+        <ExplainerPage slug={route.slug} />
+      ) : route.kind === 'copom' ? (
+        <CopomSimulator />
+      ) : (
+        <ExplainerIndex />
+      )}
+      <Footer />
+    </>
+  );
+};
+
+const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
+  const [activeSection, setActiveSection] = useState<EconomicSectionId | 'todas'>('todas');
+  const [lessonIndex, setLessonIndex] = useState(0);
+  const readings = useIndicators();
+  const market = useMarket();
 
   const openLesson = (index: number) =>
     setLessonIndex(Math.min(BASIC_LESSONS.length - 1, Math.max(0, index)));
@@ -62,24 +97,14 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const stockSymbol = hash.startsWith('#/acao/') ? decodeURIComponent(hash.slice(7)).toUpperCase() : null;
-  // "#/noticias" é a edição atual; "#/noticias/10-11-2026" é uma edição anterior.
-  const newsMatch = hash.match(/^#\/noticias(?:\/(\d{2}-\d{2}-\d{4}))?\/?$/);
-  const newsDate = newsMatch?.[1] ? slugToDate(newsMatch[1]) ?? undefined : undefined;
-  // "#/noticia/<id>" é a página própria de uma notícia.
-  const storyId = hash.match(/^#\/noticia\/([a-f0-9]{24})\/?$/i)?.[1] ?? null;
-  const subPage = stockSymbol ? 'acao' : storyId ? 'noticia' : newsMatch ? 'noticias' : null;
+  const subPage = stockSymbol ? 'acao' : null;
 
   // Ao voltar da página da ação para uma seção, rola até ela depois de a página inicial montar.
   const wasStockRef = useRef(Boolean(subPage));
   useEffect(() => {
     if (subPage) {
       wasStockRef.current = true;
-      // A página da notícia define o próprio título quando carrega.
-      if (subPage === 'noticia') return;
-      document.title =
-        subPage === 'noticias'
-          ? `Notícias${newsDate ? ` de ${newsDate}` : ''} | King's Economy`
-          : `${stockSymbol?.startsWith('^') ? 'Ibovespa' : stockSymbol}: gráficos e números | King's Economy`;
+      document.title = `${stockSymbol?.startsWith('^') ? 'Ibovespa' : stockSymbol}: gráficos e números | King's Economy`;
       return;
     }
     document.title = "King's Economy";
@@ -91,34 +116,7 @@ export const App: React.FC = () => {
         else window.scrollTo({ top: 0 });
       });
     }
-  }, [subPage, stockSymbol, newsDate, hash]);
-
-  const header = (
-    <Header
-      theme={theme}
-      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-    />
-  );
-
-  if (subPage === 'noticia' && storyId) {
-    return (
-      <>
-        {header}
-        <StoryPage id={storyId} />
-        <Footer />
-      </>
-    );
-  }
-
-  if (subPage === 'noticias') {
-    return (
-      <>
-        {header}
-        <NewsPage date={newsDate} />
-        <Footer />
-      </>
-    );
-  }
+  }, [subPage, stockSymbol, hash]);
 
   if (stockSymbol) {
     return (
@@ -137,8 +135,8 @@ export const App: React.FC = () => {
       <IndicatorStrip readings={readings} market={market} />
 
       <main id="main" tabIndex={-1}>
-        <HeadlineCard />
         <HeroSection onOpenLesson={openLesson} />
+        <AgendaSection />
         <BasicsTrail lessonIndex={lessonIndex} onLessonChange={openLesson} />
         <EditorialSectionsGrid activeSection={activeSection} onSelectSection={setActiveSection} />
         <IndicatorsPanel

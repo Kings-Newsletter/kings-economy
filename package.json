@@ -2,7 +2,7 @@
   "name": "kings-economy",
   "private": true,
   "version": "1.0.0",
-  "description": "King's Economy: Brazil's economy explained from scratch, with live indicators, B3 data and daily economic news.",
+  "description": "King's Economy: Brazil's economy explained from scratch, with live official indicators and B3 market data.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,7 +14,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -23,7 +23,6 @@
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "lucide-react": "^0.468.0",
-    "mongodb": "^6.22.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

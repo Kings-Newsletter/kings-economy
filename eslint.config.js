@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', '.agents', '.claude'] },
+  { ignores: ['dist', 'dist-ssr', 'node_modules', '.agents', '.claude'] },
   {
     files: ['src/**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -15,7 +15,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['api/**/*.ts', 'server/**/*.ts', 'vite.config.ts'],
+    files: ['scripts/**/*.ts', 'vite.config.ts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: { globals: globals.node },
   }

@@ -38,17 +38,6 @@ export interface IndicatorArchitectureItem {
   methodologyNote: string;
 }
 
-export interface DidacticGuide {
-  id: string;
-  sectionId: EconomicSectionId;
-  title: string;
-  readingTime: string;
-  level: 'Iniciante' | 'Intermediário' | 'Essencial';
-  summary: string;
-  mechanismSteps: string[];
-  practicalTakeaway: string;
-}
-
 export interface GlossaryEntry {
   term: string;
   category: string;

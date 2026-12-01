@@ -1,6 +1,7 @@
 import React from 'react';
 import { Crown } from 'lucide-react';
 import { NAV_LINKS } from './Header';
+import { homeHref } from '../../lib/routes';
 
 export const Footer: React.FC = () => (
   <footer className="site-footer">
@@ -20,7 +21,7 @@ export const Footer: React.FC = () => (
         <ul className="site-footer-links">
           {NAV_LINKS.map(({ href, label, icon: Icon }) => (
             <li key={href}>
-              <a href={href}>
+              <a href={homeHref(href)}>
                 <Icon aria-hidden="true" size={16} />
                 {label}
               </a>
