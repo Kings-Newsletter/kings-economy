@@ -187,7 +187,7 @@ export const EXPLAINERS: Explainer[] = [
       },
       {
         title: 'Calcule a sua',
-        text: 'O laboratório "Economia no seu bolso", na página inicial, monta a sua cesta e mostra a sua inflação pessoal com os pesos que você escolher.',
+        text: 'A calculadora da página "No seu bolso" monta a sua cesta e mostra a sua inflação pessoal com os pesos que você escolher.',
       },
     ],
     myth: {

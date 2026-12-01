@@ -17,6 +17,7 @@ import { brl, pct } from '../../lib/format';
 import { formatQuoteTime } from '../../lib/marketData';
 import { OneSentence } from '../ui/RangeField';
 import { MarketLoader, Skeleton, SkeletonText } from '../ui/Skeleton';
+import { pageHref } from '../../lib/routes';
 
 const dateShort = (ms: number) =>
   new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date(ms));
@@ -321,7 +322,7 @@ export const StockPage: React.FC<{ symbol: string }> = ({ symbol }) => {
     <main id="main" tabIndex={-1} className="stock-page">
       <div className="wrap">
         <nav className="breadcrumb" aria-label="Você está em">
-          <a href="#mercados">
+          <a href={pageHref('mercados')}>
             <ArrowLeft aria-hidden="true" size={16} /> Moedas e bolsa
           </a>
           <span aria-hidden="true">/</span>
@@ -406,7 +407,7 @@ export const StockPage: React.FC<{ symbol: string }> = ({ symbol }) => {
             <p className="empty-state">
               Não foi possível carregar os dados de {symbol} agora. O limite gratuito de consultas
               pode ter sido atingido; tente de novo em alguns minutos.{' '}
-              <a href="#mercados">Voltar para Moedas e bolsa</a>
+              <a href={pageHref('mercados')}>Voltar para Moedas e bolsa</a>
             </p>
           )}
           {d && d.history.length > 1 && (

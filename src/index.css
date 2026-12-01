@@ -5424,3 +5424,240 @@ h3 {
     display: none;
   }
 }
+
+/* ---------- Páginas próprias e "Para explorar" ---------- */
+
+.section-page:focus {
+  outline: none;
+}
+
+.section-page-crumb {
+  margin: 1.5rem 0 0;
+}
+
+.section-page-cta {
+  margin: 0 auto 4rem;
+  max-width: 46rem;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.explore-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1.1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel-alto);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: border-color var(--dur-rapida) ease, transform var(--dur-rapida) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .explore-card:hover {
+    border-color: var(--destaque);
+  }
+
+  .explore-card:hover .explore-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.explore-card:active {
+  transform: scale(0.99);
+}
+
+.explore-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--destaque-claro);
+  color: var(--destaque);
+}
+
+.explore-body {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.explore-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.explore-tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ambar-claro);
+  color: var(--ambar);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+}
+
+.explore-text {
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.explore-arrow {
+  margin-top: 0.3rem;
+  color: var(--destaque);
+  transition: transform var(--dur-rapida) var(--ease-out);
+}
+
+@media (max-width: 980px) {
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .explore-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Jogo do orçamento ---------- */
+
+.explainer-block .budget-hint {
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.budget-list {
+  display: grid;
+  gap: 1.1rem;
+  list-style: none;
+}
+
+.budget-row {
+  display: grid;
+  gap: 0.45rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.budget-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.budget-row-head label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.budget-lock {
+  color: var(--tinta-suave);
+}
+
+.budget-free {
+  color: var(--destaque);
+}
+
+.budget-figures {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-figures strong {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+}
+
+.budget-diff {
+  color: var(--alta);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.budget-diff.is-close {
+  color: var(--destaque);
+}
+
+.budget-row input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--destaque);
+}
+
+.budget-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+}
+
+.budget-bar-real {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--destaque);
+}
+
+.budget-bar-guess {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tinta);
+  box-shadow: 0 0 0 2px var(--papel);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .budget-row.is-revealed .budget-bar-real {
+    animation: budget-grow 600ms var(--ease-out) both;
+    transform-origin: left center;
+  }
+}
+
+@keyframes budget-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.explainer-block .budget-what {
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.budget-insight {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 4px solid var(--destaque);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  background: var(--destaque-claro);
+}
+
+.budget-insight h3 {
+  font-size: 1.25rem;
+}

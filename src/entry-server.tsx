@@ -7,5 +7,6 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 
 export { EXPLAINERS, SITE_ORIGIN, explainerPath } from './data/explainers';
+export { PAGE_TITLES } from './components/pages/SectionPage';
 
 export const render = (path: string) => renderToString(<App path={path} />);

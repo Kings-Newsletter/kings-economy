@@ -8,7 +8,7 @@ import {
   formatCurrencyBid,
 } from '../../lib/marketData';
 import { pct } from '../../lib/format';
-import { explainerHref } from '../../lib/routes';
+import { explainerHref, pageHref } from '../../lib/routes';
 
 type Item =
   | { kind: 'official'; id: IndicatorId; name: string; href: string }
@@ -18,9 +18,9 @@ const ITEMS: Item[] = [
   { kind: 'official', id: 'selic', name: 'Selic', href: explainerHref('selic') },
   { kind: 'official', id: 'ipca', name: 'IPCA 12 meses', href: explainerHref('inflacao-pessoal') },
   { kind: 'currency', code: 'USD', href: explainerHref('dolar') },
-  { kind: 'currency', code: 'EUR', href: '#mercados' },
-  { kind: 'currency', code: 'GBP', href: '#mercados' },
-  { kind: 'currency', code: 'BTC', href: '#mercados' },
+  { kind: 'currency', code: 'EUR', href: pageHref('mercados') },
+  { kind: 'currency', code: 'GBP', href: pageHref('mercados') },
+  { kind: 'currency', code: 'BTC', href: pageHref('mercados') },
   { kind: 'official', id: 'pib', name: 'PIB no trimestre', href: '#indicadores' },
   { kind: 'official', id: 'pnad', name: 'Desemprego', href: '#indicadores' },
   { kind: 'official', id: 'primario', name: 'Resultado primário', href: '#indicadores' },

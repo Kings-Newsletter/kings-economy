@@ -7,20 +7,18 @@ import { BasicsTrail } from './components/sections/BasicsTrail';
 import { EditorialSectionsGrid } from './components/sections/EditorialSectionsGrid';
 import { IndicatorsPanel } from './components/sections/IndicatorsPanel';
 import { DidacticAndAnalysisSection } from './components/sections/DidacticAndAnalysisSection';
-import { EconomiaNoBolso } from './components/sections/EconomiaNoBolso';
-import { ChartsAndComparator } from './components/sections/ChartsAndComparator';
-import { PublicMoneySection } from './components/sections/PublicMoneySection';
-import { GlossarySection } from './components/sections/GlossarySection';
 import { IndicatorStrip } from './components/sections/IndicatorStrip';
 import { AgendaSection } from './components/sections/AgendaSection';
 import { BASIC_LESSONS } from './data/basics';
 import { useIndicators } from './lib/useIndicators';
-import { useMarket } from './lib/marketData';
-import { MarketsSection } from './components/sections/MarketsSection';
 import { EconomicSectionId } from './types/economy';
 import { ExplainerIndex, ExplainerPage } from './components/explainer/ExplainerPage';
 import { parseRoute, setOnHome } from './lib/routes';
 import { CopomSimulator } from './components/sim/CopomSimulator';
+import { BudgetGame } from './components/sim/BudgetGame';
+import { SectionPage } from './components/pages/SectionPage';
+import { ExploreSection } from './components/sections/ExploreSection';
+import { useMarket } from './lib/marketData';
 
 const THEME_KEY = 'ke-theme';
 
@@ -71,6 +69,10 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
         <ExplainerPage slug={route.slug} />
       ) : route.kind === 'copom' ? (
         <CopomSimulator />
+      ) : route.kind === 'budget' ? (
+        <BudgetGame />
+      ) : route.kind === 'page' ? (
+        <SectionPage slug={route.slug} />
       ) : (
         <ExplainerIndex />
       )}
@@ -144,12 +146,8 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
           onClearSection={clearSection}
           readings={readings}
         />
-        <MarketsSection market={market} />
         <DidacticAndAnalysisSection activeSection={activeSection} onClearSection={clearSection} />
-        <EconomiaNoBolso />
-        <ChartsAndComparator readings={readings} />
-        <PublicMoneySection />
-        <GlossarySection />
+        <ExploreSection />
       </main>
 
       <Footer />
