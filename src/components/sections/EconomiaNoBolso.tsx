@@ -82,7 +82,7 @@ const SCENARIOS: Record<
   },
 };
 
-export const EconomiaNoBolso: React.FC = () => {
+export const EconomiaNoBolso: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs }) => {
   const [items, setItems] = useState<BasketItem[]>(PRESETS.feira.items);
   const [scenario, setScenario] = useState<Scenario>('up');
 
@@ -131,6 +131,7 @@ export const EconomiaNoBolso: React.FC = () => {
       <div className="wrap">
         <SectionHead
           id="no-bolso-title"
+          as={titleAs}
           title="Economia no seu bolso"
           icon={Wallet}
           summary="a inflação que pesa para você depende do que você compra, e os juros decidem quanto custa parcelar."

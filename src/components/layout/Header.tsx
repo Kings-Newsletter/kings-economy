@@ -11,17 +11,15 @@ import {
   Gavel,
   GraduationCap,
   Landmark,
-  LayoutGrid,
   Menu,
   Moon,
-  Percent,
   Sun,
   Wallet,
   X,
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
-import { copomSimHref, homeHref } from '../../lib/routes';
+import { copomSimHref, explainersHref, homeHref, pageHref } from '../../lib/routes';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -33,15 +31,13 @@ interface HeaderProps {
 export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }> = [
   { href: '#agenda', label: 'Agenda', icon: CalendarDays },
   { href: '#do-zero', label: 'Do zero', icon: GraduationCap },
-  { href: '#temas', label: 'Temas', icon: LayoutGrid },
   { href: '#indicadores', label: 'Indicadores', icon: BarChart3 },
-  { href: '#mercados', label: 'Moedas e bolsa', icon: CandlestickChart },
-  { href: '#guias', label: 'Explicadores', icon: FileText },
+  { href: explainersHref(), label: 'Explicadores', icon: FileText },
   { href: copomSimHref(), label: 'Simulador', icon: Gavel },
-  { href: '#no-bolso', label: 'No seu bolso', icon: Wallet },
-  { href: '#juro-real', label: 'Juro real', icon: Percent },
-  { href: '#dinheiro-publico', label: 'Dinheiro público', icon: Landmark },
-  { href: '#glossario', label: 'Glossário', icon: BookOpen },
+  { href: pageHref('no-seu-bolso'), label: 'No seu bolso', icon: Wallet },
+  { href: pageHref('mercados'), label: 'Moedas e bolsa', icon: CandlestickChart },
+  { href: pageHref('dinheiro-publico'), label: 'Dinheiro público', icon: Landmark },
+  { href: pageHref('glossario'), label: 'Glossário', icon: BookOpen },
 ];
 
 // Na pré-renderização fica vazio, para o HTML publicado não carregar a data do build.

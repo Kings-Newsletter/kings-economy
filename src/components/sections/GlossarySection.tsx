@@ -11,7 +11,7 @@ const normalize = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 
-export const GlossarySection: React.FC = () => {
+export const GlossarySection: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs }) => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(ALL);
 
@@ -35,7 +35,7 @@ export const GlossarySection: React.FC = () => {
   return (
     <section id="glossario" className="band" aria-labelledby="glossario-title">
       <div className="wrap">
-        <SectionHead id="glossario-title" title="Glossário" icon={BookOpen}>
+        <SectionHead id="glossario-title" title="Glossário" icon={BookOpen} as={titleAs}>
           Siglas e termos do noticiário econômico, explicados com exemplos do dia a dia.
         </SectionHead>
 

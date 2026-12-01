@@ -14,7 +14,13 @@ export type Route =
   | { kind: 'home' }
   | { kind: 'explainers' }
   | { kind: 'explainer'; slug: string }
-  | { kind: 'copom' };
+  | { kind: 'copom' }
+  | { kind: 'budget' }
+  | { kind: 'page'; slug: PageSlug };
+
+/** Seções que saíram da página inicial e ganharam endereço próprio. */
+export const PAGE_SLUGS = ['mercados', 'no-seu-bolso', 'dinheiro-publico', 'glossario'] as const;
+export type PageSlug = (typeof PAGE_SLUGS)[number];
 
 let onHome = true;
 
@@ -29,6 +35,8 @@ export const homeHref = (hash: string) => (!hash.startsWith('#') || onHome ? has
 export const explainersHref = () => `${BASE}explica`;
 export const explainerHref = (slug: string) => `${BASE}explica/${slug}`;
 export const copomSimHref = () => `${BASE}simulador/copom`;
+export const budgetSimHref = () => `${BASE}simulador/orcamento`;
+export const pageHref = (slug: PageSlug, hash = '') => `${BASE}${slug}${hash}`;
 
 export const parseRoute = (pathname: string): Route => {
   const base = BASE.replace(/\/$/, '');
@@ -36,6 +44,8 @@ export const parseRoute = (pathname: string): Route => {
   rest = rest.replace(/^\/+|\/+$/g, '');
   if (rest === 'explica') return { kind: 'explainers' };
   if (rest === 'simulador/copom') return { kind: 'copom' };
+  if (rest === 'simulador/orcamento') return { kind: 'budget' };
+  if ((PAGE_SLUGS as readonly string[]).includes(rest)) return { kind: 'page', slug: rest as PageSlug };
   const m = rest.match(/^explica\/([a-z0-9-]+)$/);
   if (m) return { kind: 'explainer', slug: m[1] };
   return { kind: 'home' };

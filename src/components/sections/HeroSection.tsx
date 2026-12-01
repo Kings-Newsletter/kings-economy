@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { BASIC_LESSONS } from '../../data/basics';
 import { Term } from '../ui/Term';
+import { pageHref } from '../../lib/routes';
 
 interface HeroSectionProps {
   onOpenLesson: (index: number) => void;
@@ -51,7 +52,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenLesson }) => (
           <a className="button button-primary" href="#do-zero" onClick={() => onOpenLesson(0)}>
             Começar do zero
           </a>
-          <a className="button" href="#no-bolso">
+          <a className="button" href={pageHref('no-seu-bolso')}>
             Calcular minha inflação
           </a>
         </div>

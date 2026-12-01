@@ -58,6 +58,7 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **Is this high or low?** — Selic, IPCA, the dollar, and unemployment show where today's value sits in the last 20 years, with a min/mean/max ruler. Names link to the explainer.
 - **Explained calendar** — upcoming Copom meetings (official Central Bank calendar, in `src/data/agenda.ts`) and IBGE releases (IBGE calendar API), with what each one is and what to watch. No forecasts.
 - **"You are the Copom" simulator** — at `/economy/simulador/copom`: eight meetings to bring inflation to target, starting from today's official data or fictional scenarios. A toy model with its assumptions spelled out on the page.
+- **"Guess the budget" game** — at `/economy/simulador/orcamento`: readers guess how federal primary spending splits and compare with official 2026 figures (`src/data/budget.ts`, with its source).
 - **"Economy from scratch" path** — seven short lessons, each with a one-sentence summary, an everyday example, and a quick quiz. Progress is saved in the browser.
 - **Calculators** — personal inflation basket (styled as a receipt), monthly expense under inflation, loan installments (Price table), real interest rate (Fisher equation) with a chart, and Brazil's fiscal framework spending limit.
 - **Inline glossary** — terms such as Selic, IPCA, GDP, and spread open their definition on tap.
@@ -159,6 +160,8 @@ The home page uses hash routes. Explainers have their own paths, served from pre
 | `/economy/explica` | Explainer list (prerendered) |
 | `/economy/explica/<topic>` | One explainer (prerendered) |
 | `/economy/simulador/copom` | Copom simulator (prerendered) |
+| `/economy/simulador/orcamento` | "Guess the budget" game (prerendered) |
+| `/economy/no-seu-bolso`, `/mercados`, `/dinheiro-publico`, `/glossario` | Standalone pages for calculators, markets, the spending cap, and the glossary (prerendered) |
 | `#/acao/<ticker>` | Stock page (for example, `#/acao/PETR4` or `#/acao/%5EBVSP`) |
 
 ## Quality checks

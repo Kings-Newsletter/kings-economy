@@ -111,6 +111,8 @@ interface SectionHeadProps {
   /** Resumo em linguagem simples, mostrado na caixa "Em uma frase". */
   summary?: React.ReactNode;
   children?: React.ReactNode;
+  /** h1 quando a seção é a página inteira (páginas próprias); h2 na página inicial. */
+  as?: 'h1' | 'h2';
 }
 
 /** Cabeçalho de editoria: ícone, título, linha fina e, opcionalmente, o resumo para iniciantes. */
@@ -120,6 +122,7 @@ export const SectionHead: React.FC<SectionHeadProps> = ({
   icon: Icon,
   summary,
   children,
+  as: Title = 'h2',
 }) => (
   <header className="section-head">
     <div className="section-title">
@@ -128,7 +131,7 @@ export const SectionHead: React.FC<SectionHeadProps> = ({
           <Icon size={22} strokeWidth={1.75} />
         </span>
       )}
-      <h2 id={id}>{title}</h2>
+      <Title id={id}>{title}</Title>
     </div>
     {children && <p className="lede">{children}</p>}
     {summary && <OneSentence>{summary}</OneSentence>}

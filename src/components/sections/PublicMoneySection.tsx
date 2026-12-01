@@ -40,7 +40,7 @@ const FLOW: Array<{ id: FlowStep; title: string; hint: string; text: string; ico
 const FLOOR = 0.6;
 const CEILING = 2.5;
 
-export const PublicMoneySection: React.FC = () => {
+export const PublicMoneySection: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs }) => {
   const [step, setStep] = useState<FlowStep>('revenue');
   const [revenueGrowth, setRevenueGrowth] = useState(3.0);
   const [metTarget, setMetTarget] = useState(true);
@@ -61,6 +61,7 @@ export const PublicMoneySection: React.FC = () => {
       <div className="wrap">
         <SectionHead
           id="dinheiro-publico-title"
+          as={titleAs}
           title="O caminho do dinheiro público"
           icon={Landmark}
           summary="o governo arrecada impostos, paga serviços e, quando falta dinheiro, pega emprestado. Essa dívida influencia os juros de todo o país."

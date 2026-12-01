@@ -87,11 +87,12 @@ const StockRow: React.FC<{ stock: StockQuote }> = ({ stock }) => (
   </tr>
 );
 
-export const MarketsSection: React.FC<{ market: MarketState }> = ({ market }) => (
+export const MarketsSection: React.FC<{ market: MarketState; titleAs?: 'h1' | 'h2' }> = ({ market, titleAs }) => (
   <section id="mercados" className="band" aria-labelledby="mercados-title">
     <div className="wrap">
       <SectionHead
         id="mercados-title"
+        as={titleAs}
         title="Moedas e bolsa"
         icon={CandlestickChart}
         summary="o preço de uma moeda ou de uma ação muda o dia todo, conforme mais gente quer comprar ou vender."

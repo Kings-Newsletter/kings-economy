@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, EXPLAINERS, SITE_ORIGIN, explainerPath } = await import(pathToFileURL(ssrEntry).href);
+const { render, EXPLAINERS, SITE_ORIGIN, explainerPath, PAGE_TITLES } = await import(pathToFileURL(ssrEntry).href);
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
 const esc = (s) =>
@@ -142,12 +142,42 @@ await write(
   })
 );
 
+await write(
+  'simulador/orcamento/index.html',
+  page({
+    path: '/economy/simulador/orcamento',
+    title: "Adivinhe para onde vai o orçamento federal | King's Economy",
+    description:
+      'Chute quanto do orçamento federal vai para Previdência, servidores, Bolsa Família e ministérios, e compare com os números oficiais de 2026.',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Adivinhe o orçamento',
+        url: `${SITE_ORIGIN}/economy/simulador/orcamento`,
+        applicationCategory: 'EducationalApplication',
+        inLanguage: 'pt-BR',
+        isAccessibleForFree: true,
+      },
+    ],
+  })
+);
+
+for (const [slug, meta] of Object.entries(PAGE_TITLES)) {
+  await write(
+    `${slug}/index.html`,
+    page({ path: `/economy/${slug}`, title: `${meta.title} | King's Economy`, description: meta.description })
+  );
+}
+
 const newest = EXPLAINERS.map((e) => isoDate(e.updatedAt)).sort().pop();
 const urls = [
   { loc: homeUrl },
   { loc: `${SITE_ORIGIN}${indexPath}`, lastmod: newest },
   ...EXPLAINERS.map((e) => ({ loc: `${SITE_ORIGIN}${explainerPath(e.slug)}`, lastmod: isoDate(e.updatedAt) })),
   { loc: `${SITE_ORIGIN}/economy/simulador/copom` },
+  { loc: `${SITE_ORIGIN}/economy/simulador/orcamento` },
+  ...Object.keys(PAGE_TITLES).map((slug) => ({ loc: `${SITE_ORIGIN}/economy/${slug}` })),
 ];
 await write(
   'sitemap.xml',
@@ -157,4 +187,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 2} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 3 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
