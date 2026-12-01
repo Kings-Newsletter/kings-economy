@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StockPage } from './components/sections/StockPage';
-import { NewsPage } from './components/sections/NewsPage';
-import { StoryPage } from './components/sections/StoryPage';
-import { HeadlineCard } from './components/sections/HeadlineCard';
-import { slugToDate } from './lib/news';
 import { Header, ThemeMode } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
@@ -62,24 +58,14 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const stockSymbol = hash.startsWith('#/acao/') ? decodeURIComponent(hash.slice(7)).toUpperCase() : null;
-  // "#/noticias" é a edição atual; "#/noticias/10-11-2026" é uma edição anterior.
-  const newsMatch = hash.match(/^#\/noticias(?:\/(\d{2}-\d{2}-\d{4}))?\/?$/);
-  const newsDate = newsMatch?.[1] ? slugToDate(newsMatch[1]) ?? undefined : undefined;
-  // "#/noticia/<id>" é a página própria de uma notícia.
-  const storyId = hash.match(/^#\/noticia\/([a-f0-9]{24})\/?$/i)?.[1] ?? null;
-  const subPage = stockSymbol ? 'acao' : storyId ? 'noticia' : newsMatch ? 'noticias' : null;
+  const subPage = stockSymbol ? 'acao' : null;
 
   // Ao voltar da página da ação para uma seção, rola até ela depois de a página inicial montar.
   const wasStockRef = useRef(Boolean(subPage));
   useEffect(() => {
     if (subPage) {
       wasStockRef.current = true;
-      // A página da notícia define o próprio título quando carrega.
-      if (subPage === 'noticia') return;
-      document.title =
-        subPage === 'noticias'
-          ? `Notícias${newsDate ? ` de ${newsDate}` : ''} | King's Economy`
-          : `${stockSymbol?.startsWith('^') ? 'Ibovespa' : stockSymbol}: gráficos e números | King's Economy`;
+      document.title = `${stockSymbol?.startsWith('^') ? 'Ibovespa' : stockSymbol}: gráficos e números | King's Economy`;
       return;
     }
     document.title = "King's Economy";
@@ -91,7 +77,7 @@ export const App: React.FC = () => {
         else window.scrollTo({ top: 0 });
       });
     }
-  }, [subPage, stockSymbol, newsDate, hash]);
+  }, [subPage, stockSymbol, hash]);
 
   const header = (
     <Header
@@ -99,26 +85,6 @@ export const App: React.FC = () => {
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
     />
   );
-
-  if (subPage === 'noticia' && storyId) {
-    return (
-      <>
-        {header}
-        <StoryPage id={storyId} />
-        <Footer />
-      </>
-    );
-  }
-
-  if (subPage === 'noticias') {
-    return (
-      <>
-        {header}
-        <NewsPage date={newsDate} />
-        <Footer />
-      </>
-    );
-  }
 
   if (stockSymbol) {
     return (
@@ -137,7 +103,6 @@ export const App: React.FC = () => {
       <IndicatorStrip readings={readings} market={market} />
 
       <main id="main" tabIndex={-1}>
-        <HeadlineCard />
         <HeroSection onOpenLesson={openLesson} />
         <BasicsTrail lessonIndex={lessonIndex} onLessonChange={openLesson} />
         <EditorialSectionsGrid activeSection={activeSection} onSelectSection={setActiveSection} />

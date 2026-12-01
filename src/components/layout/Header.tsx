@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   Menu,
   Moon,
-  Newspaper,
   Percent,
   Sun,
   Wallet,
@@ -29,7 +28,6 @@ interface HeaderProps {
 }
 
 export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }> = [
-  { href: '#/noticias', label: 'Notícias', icon: Newspaper },
   { href: '#do-zero', label: 'Do zero', icon: GraduationCap },
   { href: '#temas', label: 'Temas', icon: LayoutGrid },
   { href: '#indicadores', label: 'Indicadores', icon: BarChart3 },

@@ -17,6 +17,8 @@ const LEVELS: Record<DidacticGuide['level'], { label: string; icon: LucideIcon; 
   Intermediário: { label: 'Intermediário', icon: Layers, tone: 'is-mid' },
 };
 
+const NEWSLETTER_URL = 'https://kingsnewsletter.com';
+
 const OFFICIAL_SITES = [
   { href: 'https://www.bcb.gov.br/', label: 'Banco Central do Brasil' },
   { href: 'https://www.ibge.gov.br/', label: 'IBGE' },
@@ -119,14 +121,20 @@ export const DidacticAndAnalysisSection: React.FC<DidacticAndAnalysisSectionProp
 
           <aside className="news-box" aria-labelledby="noticias-title">
             <h3 id="noticias-title">
-              <Newspaper aria-hidden="true" size={20} /> Notícias do dia
+              <Newspaper aria-hidden="true" size={20} /> As notícias do dia
             </h3>
             <p>
-              As notícias de economia da edição mais recente, cada uma com página própria,
-              resumo, contexto e as fontes originais.
+              O que aconteceu na economia hoje está na King's Newsletter. Aqui você entende o
+              que aquilo significa.
             </p>
-            <a className="button button-primary button-small" href="#/noticias">
-              Ler edição atual
+            <a
+              className="button button-primary button-small"
+              href={NEWSLETTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ler a King's Newsletter
+              <span className="sr-only"> (abre em nova aba)</span>
             </a>
             <p>Comunicados oficiais, direto na fonte:</p>
             <ul>
