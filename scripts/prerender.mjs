@@ -121,11 +121,33 @@ for (const e of EXPLAINERS) {
   );
 }
 
+await write(
+  'simulador/copom/index.html',
+  page({
+    path: '/economy/simulador/copom',
+    title: "Simulador: você é o Copom | King's Economy",
+    description:
+      'Decida a Selic em oito reuniões e tente levar a inflação para a meta de 3% sem derrubar o emprego. Um jogo para entender por que os juros demoram a fazer efeito.',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Você é o Copom',
+        url: `${SITE_ORIGIN}/economy/simulador/copom`,
+        applicationCategory: 'EducationalApplication',
+        inLanguage: 'pt-BR',
+        isAccessibleForFree: true,
+      },
+    ],
+  })
+);
+
 const newest = EXPLAINERS.map((e) => isoDate(e.updatedAt)).sort().pop();
 const urls = [
   { loc: homeUrl },
   { loc: `${SITE_ORIGIN}${indexPath}`, lastmod: newest },
   ...EXPLAINERS.map((e) => ({ loc: `${SITE_ORIGIN}${explainerPath(e.slug)}`, lastmod: isoDate(e.updatedAt) })),
+  { loc: `${SITE_ORIGIN}/economy/simulador/copom` },
 ];
 await write(
   'sitemap.xml',
@@ -135,4 +157,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 1} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 2} páginas e o sitemap.`);

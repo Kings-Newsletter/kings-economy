@@ -8,15 +8,16 @@ import {
   formatCurrencyBid,
 } from '../../lib/marketData';
 import { pct } from '../../lib/format';
+import { explainerHref } from '../../lib/routes';
 
 type Item =
   | { kind: 'official'; id: IndicatorId; name: string; href: string }
   | { kind: 'currency'; code: CurrencyCode; href: string };
 
 const ITEMS: Item[] = [
-  { kind: 'official', id: 'selic', name: 'Selic', href: '#indicadores' },
-  { kind: 'official', id: 'ipca', name: 'IPCA 12 meses', href: '#indicadores' },
-  { kind: 'currency', code: 'USD', href: '#mercados' },
+  { kind: 'official', id: 'selic', name: 'Selic', href: explainerHref('selic') },
+  { kind: 'official', id: 'ipca', name: 'IPCA 12 meses', href: explainerHref('inflacao-pessoal') },
+  { kind: 'currency', code: 'USD', href: explainerHref('dolar') },
   { kind: 'currency', code: 'EUR', href: '#mercados' },
   { kind: 'currency', code: 'GBP', href: '#mercados' },
   { kind: 'currency', code: 'BTC', href: '#mercados' },

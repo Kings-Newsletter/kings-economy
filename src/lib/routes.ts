@@ -13,7 +13,8 @@ export const BASE = import.meta.env.BASE_URL;
 export type Route =
   | { kind: 'home' }
   | { kind: 'explainers' }
-  | { kind: 'explainer'; slug: string };
+  | { kind: 'explainer'; slug: string }
+  | { kind: 'copom' };
 
 let onHome = true;
 
@@ -23,16 +24,18 @@ export const setOnHome = (value: boolean) => {
 };
 
 /** Link para uma seção ou rota por hash da página inicial. */
-export const homeHref = (hash: string) => (onHome ? hash : `${BASE}${hash}`);
+export const homeHref = (hash: string) => (!hash.startsWith('#') || onHome ? hash : `${BASE}${hash}`);
 
 export const explainersHref = () => `${BASE}explica`;
 export const explainerHref = (slug: string) => `${BASE}explica/${slug}`;
+export const copomSimHref = () => `${BASE}simulador/copom`;
 
 export const parseRoute = (pathname: string): Route => {
   const base = BASE.replace(/\/$/, '');
   let rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   rest = rest.replace(/^\/+|\/+$/g, '');
   if (rest === 'explica') return { kind: 'explainers' };
+  if (rest === 'simulador/copom') return { kind: 'copom' };
   const m = rest.match(/^explica\/([a-z0-9-]+)$/);
   if (m) return { kind: 'explainer', slug: m[1] };
   return { kind: 'home' };

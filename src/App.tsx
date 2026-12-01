@@ -12,6 +12,7 @@ import { ChartsAndComparator } from './components/sections/ChartsAndComparator';
 import { PublicMoneySection } from './components/sections/PublicMoneySection';
 import { GlossarySection } from './components/sections/GlossarySection';
 import { IndicatorStrip } from './components/sections/IndicatorStrip';
+import { AgendaSection } from './components/sections/AgendaSection';
 import { BASIC_LESSONS } from './data/basics';
 import { useIndicators } from './lib/useIndicators';
 import { useMarket } from './lib/marketData';
@@ -19,6 +20,7 @@ import { MarketsSection } from './components/sections/MarketsSection';
 import { EconomicSectionId } from './types/economy';
 import { ExplainerIndex, ExplainerPage } from './components/explainer/ExplainerPage';
 import { parseRoute, setOnHome } from './lib/routes';
+import { CopomSimulator } from './components/sim/CopomSimulator';
 
 const THEME_KEY = 'ke-theme';
 
@@ -65,7 +67,13 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
   return (
     <>
       {header}
-      {route.kind === 'explainer' ? <ExplainerPage slug={route.slug} /> : <ExplainerIndex />}
+      {route.kind === 'explainer' ? (
+        <ExplainerPage slug={route.slug} />
+      ) : route.kind === 'copom' ? (
+        <CopomSimulator />
+      ) : (
+        <ExplainerIndex />
+      )}
       <Footer />
     </>
   );
@@ -128,6 +136,7 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
 
       <main id="main" tabIndex={-1}>
         <HeroSection onOpenLesson={openLesson} />
+        <AgendaSection />
         <BasicsTrail lessonIndex={lessonIndex} onLessonChange={openLesson} />
         <EditorialSectionsGrid activeSection={activeSection} onSelectSection={setActiveSection} />
         <IndicatorsPanel

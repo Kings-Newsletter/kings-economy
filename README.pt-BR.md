@@ -55,6 +55,9 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Páginas de ações** — gráficos de preço e volume (5 dias, 1 mês, 3 meses), os números do dia explicados em linguagem simples, perfil da empresa e fontes oficiais (RI da empresa, B3, CVM, Portal do Investidor, B3 Educação).
 - **Moedas** — dólar, euro, libra e bitcoin em reais, com histórico de 15 dias e mínima e máxima do dia.
 - **Explicadores com página própria** — Selic, inflação pessoal, dólar e impostos, cada um em `/economy/explica/<tema>`, sempre na mesma estrutura: em uma frase, analogia, gráfico de 20 anos com dados do Banco Central, como funciona, o que muda pra você, mito ou fato e teste de três perguntas. As páginas são pré-renderizadas no build para o Google ler sem JavaScript.
+- **Isso é alto ou baixo?** — Selic, IPCA, dólar e desemprego mostram a posição do valor atual nos últimos 20 anos ("maior que em 79% dos meses desde 2006"), com régua de mínimo, média e máximo. Os nomes levam ao explicador.
+- **Agenda explicada** — próximas reuniões do Copom (calendário oficial do BC, em `src/data/agenda.ts`) e divulgações do IBGE (API de calendário do IBGE), com o que é e o que observar em cada uma. Sem previsões.
+- **Simulador "Você é o Copom"** — em `/economy/simulador/copom`: oito reuniões para levar a inflação à meta, partindo dos dados oficiais de hoje ou de cenários fictícios. Modelo de brinquedo com as suposições escritas na página.
 - **Trilha "Economia do zero"** — sete lições curtas, cada uma com resumo em uma frase, exemplo do dia a dia e um teste rápido. O progresso fica salvo no navegador.
 - **Calculadoras** — inflação da sua cesta (em formato de cupom fiscal), despesa mensal com inflação, parcela de financiamento (Tabela Price), juro real (equação de Fisher) com gráfico e limite de gastos do arcabouço fiscal.
 - **Glossário no texto** — termos como Selic, IPCA, PIB e spread abrem a definição ao tocar.
@@ -155,6 +158,7 @@ A página inicial usa rotas por hash. Os explicadores têm caminho próprio, ser
 | `#/` e `#<seção>` | Página inicial e suas seções |
 | `/economy/explica` | Lista de explicadores (pré-renderizada) |
 | `/economy/explica/<tema>` | Um explicador (pré-renderizado) |
+| `/economy/simulador/copom` | Simulador do Copom (pré-renderizado) |
 | `#/acao/<código>` | Página da ação (por exemplo, `#/acao/PETR4` ou `#/acao/%5EBVSP`) |
 
 ## Verificações de qualidade

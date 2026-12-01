@@ -790,7 +790,8 @@ input[type='range']::-moz-range-thumb {
   list-style: none;
 }
 
-@media (max-width: 1200px) and (min-width: 1081px) {
+/* Com muitos itens, o menu rola na horizontal em vez de cortar o último. */
+@media (min-width: 1081px) {
   .section-nav > .wrap {
     overflow-x: auto;
     scrollbar-width: thin;
@@ -800,7 +801,7 @@ input[type='range']::-moz-range-thumb {
   .section-nav ul {
     width: max-content;
     min-width: 100%;
-    justify-content: flex-start;
+    justify-content: safe center;
     gap: 0.05rem;
   }
 }
@@ -4363,6 +4364,11 @@ h3 {
   scroll-margin-top: var(--anchor-offset);
 }
 
+/* Itens de grid não podem crescer além da coluna por causa de um gráfico largo. */
+.explainer-block > * {
+  min-width: 0;
+}
+
 .explainer-block h2 {
   display: flex;
   align-items: center;
@@ -4783,6 +4789,638 @@ h3 {
   }
 
   .explainer-newsletter > svg {
+    display: none;
+  }
+}
+
+/* ---------- Contexto histórico dos indicadores ---------- */
+
+.history-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.history-badge svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.history-context {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.history-context.is-loading {
+  color: var(--tinta-suave);
+}
+
+.history-context h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.0625rem;
+}
+
+.history-context .button {
+  justify-self: start;
+}
+
+.history-ruler {
+  position: relative;
+  height: 2.6rem;
+  margin: 0.25rem 0.5rem 0;
+}
+
+.history-ruler-track {
+  position: absolute;
+  inset: auto 0 0.55rem;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--destaque-claro), color-mix(in srgb, var(--alta) 35%, var(--destaque-claro)));
+}
+
+.history-ruler-mean,
+.history-ruler-now {
+  position: absolute;
+  bottom: 0.2rem;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.history-ruler-mean::after,
+.history-ruler-now::after {
+  content: '';
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.history-ruler-mean {
+  color: var(--tinta-suave);
+}
+
+.history-ruler-mean::after {
+  width: 2px;
+  height: 14px;
+  background: var(--tinta-suave);
+}
+
+.history-ruler-now {
+  color: var(--destaque);
+}
+
+.history-ruler-now::after {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--papel);
+  border-radius: 50%;
+  background: var(--destaque);
+  box-shadow: 0 0 0 1px var(--destaque);
+}
+
+.history-ruler-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-ruler-ends small {
+  display: block;
+  color: var(--tinta-suave);
+  font-weight: 400;
+}
+
+.history-ruler-ends span:last-child {
+  text-align: right;
+}
+
+/* ---------- Agenda ---------- */
+
+.agenda-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.agenda-skeleton {
+  display: block;
+}
+
+.agenda-card {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel-alto);
+}
+
+.agenda-date {
+  display: grid;
+  align-self: start;
+  align-content: start;
+  justify-items: center;
+  padding: 0.55rem 0 0.5rem;
+  border-radius: var(--raio);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  line-height: 1;
+}
+
+.agenda-card.is-copom .agenda-date {
+  background: var(--ambar);
+  color: var(--papel);
+}
+
+.agenda-day {
+  font-family: var(--serif);
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.agenda-month {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.agenda-body {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.agenda-body h3,
+.agenda-body h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.25rem;
+}
+
+.agenda-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+.agenda-when {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.agenda-when.is-soon {
+  background: var(--ambar-claro);
+  color: var(--ambar);
+}
+
+.agenda-watch {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--linha-forte);
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.agenda-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.3rem;
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.explainer-next {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+
+.explainer-next h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .agenda-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .agenda-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agenda-date {
+    display: flex;
+    justify-self: start;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .agenda-day {
+    font-size: 1.375rem;
+  }
+
+  .agenda-month {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Simulador do Copom ---------- */
+
+.sim-scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.sim-scenario {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.1rem;
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--destaque);
+  border-radius: 0 0 var(--raio) var(--raio);
+  background: var(--papel-alto);
+}
+
+.sim-scenario.is-pending {
+  border-top-color: var(--linha-forte);
+  color: var(--tinta-suave);
+}
+
+.sim-scenario h3 {
+  font-size: 1.25rem;
+}
+
+.explainer-block .sim-scenario p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.sim-scenario .button {
+  justify-self: start;
+}
+
+.explainer-block .sim-scenario-tag,
+.explainer-block .sim-scenario-name {
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sim-meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sim-meter {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--destaque);
+  border-radius: var(--raio);
+  background: var(--papel-alto);
+}
+
+.sim-meter.is-warn {
+  border-left-color: var(--ambar);
+}
+
+.sim-meter.is-bad {
+  border-left-color: var(--alta);
+}
+
+.sim-meter-label {
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+.sim-meter strong {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-meter-diff,
+.sim-meter small {
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+.explainer-block .sim-real {
+  font-size: 0.9375rem;
+}
+
+.sim-minute {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.sim-minute h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sim-minute {
+    animation: explainer-pop var(--dur-media) var(--ease-out);
+  }
+}
+
+.explainer-block .sim-warning,
+.explainer-block .sim-event {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+}
+
+.sim-warning {
+  color: var(--alta);
+}
+
+.sim-warning svg,
+.sim-event svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+.sim-event svg {
+  color: var(--ambar);
+}
+
+.sim-decision {
+  display: grid;
+  gap: 0.6rem;
+  border: 0;
+}
+
+.sim-decision legend {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+.sim-moves {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.sim-move {
+  min-height: 48px;
+  padding: 0.4rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--papel-alto);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform var(--dur-rapida) var(--ease-out), background-color var(--dur-rapida) var(--ease-out);
+}
+
+.sim-move.is-up {
+  color: var(--alta);
+}
+
+.sim-move.is-down {
+  color: var(--destaque);
+}
+
+.sim-move.is-hold {
+  border-color: var(--tinta);
+}
+
+@media (hover: hover) {
+  .sim-move:hover {
+    background: var(--papel-aula);
+  }
+}
+
+.sim-move:active {
+  transform: scale(0.96);
+}
+
+.sim-chart {
+  margin: 0.5rem 0 0;
+}
+
+.sim-chart svg {
+  display: block;
+}
+
+.sim-band {
+  fill: color-mix(in srgb, var(--destaque) 12%, transparent);
+}
+
+.sim-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sim-line.is-selic,
+.sim-dot.is-selic {
+  stroke: var(--ambar);
+  fill: none;
+}
+
+.sim-dot.is-selic {
+  fill: var(--ambar);
+}
+
+.sim-line.is-inflation {
+  stroke: var(--alta);
+}
+
+.sim-dot.is-inflation {
+  fill: var(--alta);
+}
+
+.sim-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+.sim-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sim-key::before {
+  content: '';
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.sim-key.is-selic::before {
+  background: var(--ambar);
+}
+
+.sim-key.is-inflation::before {
+  background: var(--alta);
+}
+
+.sim-key.is-band::before {
+  height: 10px;
+  background: color-mix(in srgb, var(--destaque) 18%, transparent);
+}
+
+.sim-result {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.sim-result h3 {
+  font-size: 1.375rem;
+}
+
+.sim-result.is-great {
+  background: var(--ambar-claro);
+}
+
+.sim-result.is-great svg {
+  color: var(--ambar);
+}
+
+.sim-result.is-bad {
+  background: var(--alta-claro);
+}
+
+.sim-result.is-bad svg {
+  color: var(--alta);
+}
+
+.sim-result > svg {
+  flex: none;
+}
+
+.explainer-block .sim-result p {
+  font-size: 1rem;
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sim-history summary {
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-history ol {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.sim-disclaimer {
+  margin-bottom: 0.6rem;
+  color: var(--tinta-suave);
+}
+
+.explainer-sources .sim-assumptions {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.2rem;
+  color: var(--tinta-suave);
+  list-style: disc;
+}
+
+.explainer-sources .sim-assumptions a {
+  min-height: 0;
+}
+
+.sim-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 3rem;
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--ambar);
+  border-radius: var(--raio);
+  background: var(--ambar-claro);
+}
+
+.sim-cta > svg {
+  color: var(--ambar);
+}
+
+.sim-cta h2 {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .sim-meters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sim-moves {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sim-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sim-cta > svg {
     display: none;
   }
 }

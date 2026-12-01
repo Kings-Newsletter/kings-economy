@@ -1,21 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { useWidth } from '../../lib/useWidth';
 import type { ExplainerChart } from '../../data/explainers';
 import { brl, pct } from '../../lib/format';
 import { monthName, useSgsHistory, type MonthPoint } from '../../lib/sgsHistory';
 import { Skeleton } from '../ui/Skeleton';
-
-const useWidth = (fallback: number) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(fallback);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(1, Math.round(entry.contentRect.width))));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return { ref, width };
-};
 
 const niceTicks = (min: number, max: number, count: number): number[] => {
   const span = Math.max(max - min, 0.0001);

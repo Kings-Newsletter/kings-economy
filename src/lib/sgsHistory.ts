@@ -67,9 +67,11 @@ const writeCache = (k: string, data: MonthPoint[]) => {
   }
 };
 
-export const useSgsHistory = (code: number, years: number): Loadable<MonthPoint[]> => {
+/** `code` nulo não busca nada (componente sem série associada). */
+export const useSgsHistory = (code: number | null, years: number): Loadable<MonthPoint[]> => {
   const [state, setState] = useState<Loadable<MonthPoint[]>>({ status: 'loading' });
   useEffect(() => {
+    if (!code) return;
     let alive = true;
     const k = key(code, years);
     const cached = readCache(k);

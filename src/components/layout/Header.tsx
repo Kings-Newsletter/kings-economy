@@ -4,9 +4,11 @@ import {
   ArrowUp,
   BarChart3,
   BookOpen,
+  CalendarDays,
   CandlestickChart,
   Crown,
   FileText,
+  Gavel,
   GraduationCap,
   Landmark,
   LayoutGrid,
@@ -19,7 +21,7 @@ import {
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
-import { homeHref } from '../../lib/routes';
+import { copomSimHref, homeHref } from '../../lib/routes';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -29,11 +31,13 @@ interface HeaderProps {
 }
 
 export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }> = [
+  { href: '#agenda', label: 'Agenda', icon: CalendarDays },
   { href: '#do-zero', label: 'Do zero', icon: GraduationCap },
   { href: '#temas', label: 'Temas', icon: LayoutGrid },
   { href: '#indicadores', label: 'Indicadores', icon: BarChart3 },
   { href: '#mercados', label: 'Moedas e bolsa', icon: CandlestickChart },
   { href: '#guias', label: 'Explicadores', icon: FileText },
+  { href: copomSimHref(), label: 'Simulador', icon: Gavel },
   { href: '#no-bolso', label: 'No seu bolso', icon: Wallet },
   { href: '#juro-real', label: 'Juro real', icon: Percent },
   { href: '#dinheiro-publico', label: 'Dinheiro público', icon: Landmark },

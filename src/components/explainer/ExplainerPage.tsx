@@ -6,6 +6,7 @@ import {
   BarChart3,
   Clock,
   Cog,
+  Gavel,
   ExternalLink,
   Lightbulb,
   ListChecks,
@@ -16,11 +17,16 @@ import {
 } from 'lucide-react';
 import { EXPLAINERS, findExplainer, type Explainer } from '../../data/explainers';
 import { EDITORIAL_SECTIONS } from '../../data/economicContent';
-import { explainersHref, homeHref } from '../../lib/routes';
+import { copomSimHref, explainersHref, homeHref } from '../../lib/routes';
 import { OneSentence } from '../ui/RangeField';
 import { HistoryChart } from './HistoryChart';
 import { ExplainerQuiz } from './ExplainerQuiz';
 import { ExplainerCard, LEVELS, useDoneExplainers } from './ExplainerCard';
+import { NextEvent } from './NextEvent';
+import type { AgendaKind } from '../../data/agenda';
+
+/** Evento da agenda ligado a cada explicador. */
+const AGENDA_FOR: Record<string, AgendaKind> = { selic: 'copom', 'inflacao-pessoal': 'ipca' };
 
 const NEWSLETTER_URL = 'https://kingsnewsletter.com';
 
@@ -139,6 +145,21 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
         <Block id="teste" icon={ListChecks} title="Teste rápido">
           <ExplainerQuiz slug={e.slug} questions={e.quiz} />
         </Block>
+
+        {e.slug === 'selic' && (
+          <aside className="sim-cta" aria-labelledby="sim-cta-title">
+            <Gavel aria-hidden="true" size={26} strokeWidth={1.8} />
+            <div>
+              <h2 id="sim-cta-title">Agora é com você: seja o Copom</h2>
+              <p>Oito reuniões para levar a inflação à meta sem derrubar o emprego. Começa com os dados de hoje.</p>
+            </div>
+            <a className="button button-primary" href={copomSimHref()}>
+              Jogar <ArrowRight aria-hidden="true" size={16} />
+            </a>
+          </aside>
+        )}
+
+        {AGENDA_FOR[e.slug] && <NextEvent kind={AGENDA_FOR[e.slug]} />}
 
         <aside className="explainer-newsletter" aria-labelledby="newsletter-cta">
           <Newspaper aria-hidden="true" size={24} strokeWidth={1.8} />

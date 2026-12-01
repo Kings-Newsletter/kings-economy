@@ -55,6 +55,9 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **Stock pages** — price and volume charts (5 days, 1 month, 3 months), daily figures explained in plain language, company profile, and official sources (company IR site, B3, CVM, Portal do Investidor, B3 Educação).
 - **Currencies** — US dollar, euro, pound sterling, and bitcoin in reais, with 15-day history and intraday range.
 - **Explainer pages** — Selic, personal inflation, the dollar, and taxes, each at `/economy/explica/<topic>`, always in the same structure: one sentence, an analogy, a 20-year chart from Central Bank data, how it works, what changes for you, myth or fact, and a three-question quiz. Pages are prerendered at build time so search engines can read them without JavaScript.
+- **Is this high or low?** — Selic, IPCA, the dollar, and unemployment show where today's value sits in the last 20 years, with a min/mean/max ruler. Names link to the explainer.
+- **Explained calendar** — upcoming Copom meetings (official Central Bank calendar, in `src/data/agenda.ts`) and IBGE releases (IBGE calendar API), with what each one is and what to watch. No forecasts.
+- **"You are the Copom" simulator** — at `/economy/simulador/copom`: eight meetings to bring inflation to target, starting from today's official data or fictional scenarios. A toy model with its assumptions spelled out on the page.
 - **"Economy from scratch" path** — seven short lessons, each with a one-sentence summary, an everyday example, and a quick quiz. Progress is saved in the browser.
 - **Calculators** — personal inflation basket (styled as a receipt), monthly expense under inflation, loan installments (Price table), real interest rate (Fisher equation) with a chart, and Brazil's fiscal framework spending limit.
 - **Inline glossary** — terms such as Selic, IPCA, GDP, and spread open their definition on tap.
@@ -155,6 +158,7 @@ The home page uses hash routes. Explainers have their own paths, served from pre
 | `#/` and `#<section>` | Home and its sections |
 | `/economy/explica` | Explainer list (prerendered) |
 | `/economy/explica/<topic>` | One explainer (prerendered) |
+| `/economy/simulador/copom` | Copom simulator (prerendered) |
 | `#/acao/<ticker>` | Stock page (for example, `#/acao/PETR4` or `#/acao/%5EBVSP`) |
 
 ## Quality checks

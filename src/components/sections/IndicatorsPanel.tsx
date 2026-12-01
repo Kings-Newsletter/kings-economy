@@ -6,6 +6,9 @@ import { INDICATOR_ICONS } from '../../lib/icons';
 import type { IndicatorId } from '../../lib/officialData';
 import type { IndicatorStates } from '../../lib/useIndicators';
 import { IndicatorValue } from '../ui/IndicatorValue';
+import { HistoricalBadge, HistoricalContext } from '../ui/HistoricalContext';
+import { INDICATOR_CONTEXT } from '../../lib/indicatorContext';
+import { explainerHref } from '../../lib/routes';
 import { SectionHead } from '../ui/RangeField';
 
 interface IndicatorsPanelProps {
@@ -44,7 +47,8 @@ export const IndicatorsPanel: React.FC<IndicatorsPanelProps> = ({
           summary="indicador é um número oficial que resume como está uma parte da economia, como os preços, os juros ou o emprego."
         >
           Os seis números que mais aparecem nas notícias, com o último dado oficial, a
-          variação em relação ao anterior e o que significa quando sobem ou caem.
+          variação em relação ao anterior e se o valor de hoje é alto ou baixo para os últimos
+          20 anos. Toque no nome para ler o explicador.
         </SectionHead>
 
         {topic && (
@@ -81,7 +85,16 @@ export const IndicatorsPanel: React.FC<IndicatorsPanelProps> = ({
                           <Icon size={20} strokeWidth={1.75} />
                         </span>
                         <span>
-                          <span className="register-name">{ind.name}</span>
+                          {INDICATOR_CONTEXT[ind.id as IndicatorId]?.explainer ? (
+                            <a
+                              className="register-name stock-link"
+                              href={explainerHref(INDICATOR_CONTEXT[ind.id as IndicatorId]!.explainer!)}
+                            >
+                              {ind.name}
+                            </a>
+                          ) : (
+                            <span className="register-name">{ind.name}</span>
+                          )}
                           <span className="register-sub">{ind.fullName}</span>
                         </span>
                       </span>
@@ -92,6 +105,7 @@ export const IndicatorsPanel: React.FC<IndicatorsPanelProps> = ({
                         name={ind.name}
                         state={readings[ind.id as IndicatorId]}
                       />
+                      <HistoricalBadge id={ind.id as IndicatorId} />
                     </td>
                     <td data-label="Quem publica">{ind.institution}</td>
                     <td data-label="Frequência">{ind.frequency}</td>
@@ -164,6 +178,8 @@ export const IndicatorsPanel: React.FC<IndicatorsPanelProps> = ({
                 state={readings[open.id as IndicatorId]}
               />
             </div>
+
+            <HistoricalContext id={open.id as IndicatorId} />
 
             <dl className="facts">
               <div>
