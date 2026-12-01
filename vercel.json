@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [{ "source": "/", "destination": "/economy", "permanent": false }],
   "rewrites": [
+    { "source": "/economy/explica", "destination": "/explica/index.html" },
+    { "source": "/economy/explica/:slug", "destination": "/explica/:slug/index.html" },
     { "source": "/economy", "destination": "/index.html" },
     { "source": "/economy/", "destination": "/index.html" },
     { "source": "/economy/:path*", "destination": "/:path*" }

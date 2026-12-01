@@ -54,6 +54,7 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Faixa da bolsa (B3)** — o Ibovespa e as 20 ações mais negociadas numa faixa presa ao topo, que rola sozinha e à mão (toque, roda do mouse, arrastar ou setas), com botão de pausa.
 - **Páginas de ações** — gráficos de preço e volume (5 dias, 1 mês, 3 meses), os números do dia explicados em linguagem simples, perfil da empresa e fontes oficiais (RI da empresa, B3, CVM, Portal do Investidor, B3 Educação).
 - **Moedas** — dólar, euro, libra e bitcoin em reais, com histórico de 15 dias e mínima e máxima do dia.
+- **Explicadores com página própria** — Selic, inflação pessoal, dólar e impostos, cada um em `/economy/explica/<tema>`, sempre na mesma estrutura: em uma frase, analogia, gráfico de 20 anos com dados do Banco Central, como funciona, o que muda pra você, mito ou fato e teste de três perguntas. As páginas são pré-renderizadas no build para o Google ler sem JavaScript.
 - **Trilha "Economia do zero"** — sete lições curtas, cada uma com resumo em uma frase, exemplo do dia a dia e um teste rápido. O progresso fica salvo no navegador.
 - **Calculadoras** — inflação da sua cesta (em formato de cupom fiscal), despesa mensal com inflação, parcela de financiamento (Tabela Price), juro real (equação de Fisher) com gráfico e limite de gastos do arcabouço fiscal.
 - **Glossário no texto** — termos como Selic, IPCA, PIB e spread abrem a definição ao tocar.
@@ -85,14 +86,18 @@ Nenhum valor é inventado. Quando uma fonte não responde, o item aparece como i
 ```text
 .
 ├── public/                  # Arquivos estáticos (favicon)
+├── scripts/
+│   └── prerender.mjs        # Gera o HTML dos explicadores e o sitemap.xml depois do build
 ├── src/
 │   ├── components/
+│   │   ├── explainer/       # Página do explicador, gráfico histórico e teste
 │   │   ├── layout/          # Cabeçalho, menu lateral, faixa da B3, rodapé
 │   │   ├── sections/        # Seções da página inicial e página da ação
 │   │   └── ui/              # Campos, termos do glossário, figuras, leituras de indicadores
-│   ├── data/                # Conteúdo editorial, lições e glossário
+│   ├── data/                # Conteúdo editorial, explicadores, lições e glossário
 │   ├── lib/                 # Clientes de dados (BCB/IBGE, brapi, AwesomeAPI) e formatação
-│   ├── App.tsx              # Rotas por hash
+│   ├── App.tsx              # Rotas (caminho para explicadores, hash na página inicial)
+│   ├── entry-server.tsx     # Entrada da pré-renderização
 │   └── index.css            # Tokens de design e todos os estilos
 ├── .github/workflows/ci.yml # Lint, checagem de tipos e build
 ├── vercel.json
@@ -128,7 +133,7 @@ Abra [http://localhost:5173](http://localhost:5173).
 | Comando | Descrição |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Checagem de tipos (app e configuração) e build de produção |
+| `npm run build` | Checagem de tipos, build de produção e pré-renderização dos explicadores e do `sitemap.xml` |
 | `npm run typecheck` | Só a checagem de tipos |
 | `npm run lint` | ESLint |
 | `npm run preview` | Pré-visualiza o build de produção |
@@ -143,11 +148,13 @@ Variáveis com o prefixo `VITE_` vão para o JavaScript publicado.
 
 ## Rotas
 
-O site é uma página única com rotas por hash, então não precisa de regras de reescrita no servidor:
+A página inicial usa rotas por hash. Os explicadores têm caminho próprio, servido pelos arquivos pré-renderizados (regras no `vercel.json`):
 
 | Rota | Página |
 | --- | --- |
 | `#/` e `#<seção>` | Página inicial e suas seções |
+| `/economy/explica` | Lista de explicadores (pré-renderizada) |
+| `/economy/explica/<tema>` | Um explicador (pré-renderizado) |
 | `#/acao/<código>` | Página da ação (por exemplo, `#/acao/PETR4` ou `#/acao/%5EBVSP`) |
 
 ## Verificações de qualidade

@@ -1,0 +1,39 @@
+/**
+ * Rotas do King's Economy.
+ *
+ * A página inicial usa rotas por hash (#indicadores, #/acao/PETR4). Os explicadores têm
+ * caminho próprio (/economy/explica/selic) para serem pré-renderizados e indexados.
+ * Fora da página inicial, um link "#secao" precisa virar "/economy/#secao"; na página
+ * inicial ele fica só "#secao", para rolar sem recarregar.
+ */
+
+/** '/economy/' em produção e no dev (vite.config.ts). */
+export const BASE = import.meta.env.BASE_URL;
+
+export type Route =
+  | { kind: 'home' }
+  | { kind: 'explainers' }
+  | { kind: 'explainer'; slug: string };
+
+let onHome = true;
+
+/** Chamado pelo App antes de renderizar, no navegador e na pré-renderização. */
+export const setOnHome = (value: boolean) => {
+  onHome = value;
+};
+
+/** Link para uma seção ou rota por hash da página inicial. */
+export const homeHref = (hash: string) => (onHome ? hash : `${BASE}${hash}`);
+
+export const explainersHref = () => `${BASE}explica`;
+export const explainerHref = (slug: string) => `${BASE}explica/${slug}`;
+
+export const parseRoute = (pathname: string): Route => {
+  const base = BASE.replace(/\/$/, '');
+  let rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  rest = rest.replace(/^\/+|\/+$/g, '');
+  if (rest === 'explica') return { kind: 'explainers' };
+  const m = rest.match(/^explica\/([a-z0-9-]+)$/);
+  if (m) return { kind: 'explainer', slug: m[1] };
+  return { kind: 'home' };
+};

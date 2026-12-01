@@ -2613,7 +2613,6 @@ h3 {
   .topic-focus,
   .lesson,
   .quiz-feedback > *,
-  .story-body:not([hidden]),
   .flow-detail {
     animation: subir var(--dur-media) var(--ease-out) backwards;
   }
@@ -3277,43 +3276,6 @@ h3 {
   color: var(--tinta-suave);
 }
 
-.story-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--destaque);
-  font-weight: 700;
-}
-
-.story-toggle svg {
-  transition: transform var(--dur-media) var(--ease-out);
-}
-
-.story-toggle[aria-expanded='true'] svg {
-  transform: rotate(180deg);
-}
-
-@media (hover: hover) {
-  .story-toggle:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-}
-
-.story-body {
-  display: grid;
-  gap: 1rem;
-}
-
-.story-body[hidden] {
-  display: none;
-}
-
 .steps {
   list-style: none;
   counter-reset: passo;
@@ -3339,13 +3301,6 @@ h3 {
   color: var(--sobre-destaque);
   font-size: 0.875rem;
   font-weight: 700;
-}
-
-.takeaway {
-  padding: 0.85rem 1rem;
-  border-left: 4px solid var(--ambar);
-  border-radius: 0 var(--raio) var(--raio) 0;
-  background: var(--ambar-claro);
 }
 
 .news-box {
@@ -4321,5 +4276,513 @@ h3 {
 
   .site-footer-links {
     justify-self: start;
+  }
+}
+
+/* ---------- Página do explicador ---------- */
+
+.explainer-page {
+  padding: 2rem 0 4rem;
+}
+
+.explainer-page:focus {
+  outline: none;
+}
+
+/* Coluna de leitura: linhas curtas leem melhor do que a largura toda da tela. */
+.explainer-wrap {
+  max-width: 46rem;
+}
+
+.explainer-head {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.explainer-head h1 {
+  font-size: clamp(2rem, 5vw, 2.875rem);
+  line-height: 1.1;
+}
+
+.explainer-head .story-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.explainer-updated,
+.explainer-index-progress {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.explainer-index-lede {
+  color: var(--tinta-suave);
+  font-size: 1.125rem;
+}
+
+.explainer-toc {
+  margin: 1.75rem 0 0.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.explainer-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  counter-reset: secao;
+}
+
+.explainer-toc li {
+  counter-increment: secao;
+}
+
+.explainer-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.explainer-toc a::before {
+  content: counter(secao);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.explainer-block {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.75rem;
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.explainer-block h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.875rem);
+}
+
+.explainer-block-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--destaque-claro);
+  color: var(--destaque);
+}
+
+.explainer-block p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* A analogia é o momento "ah, entendi": ganha papel de caderno. */
+.explainer-block.is-analogy {
+  padding: 1.5rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.explainer-chart-title {
+  font-weight: 700;
+}
+
+.explainer-chart {
+  margin: 0;
+}
+
+.explainer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  list-style: none;
+}
+
+.explainer-stats li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.explainer-stats li.is-now {
+  border-color: var(--destaque);
+  background: var(--destaque-claro);
+}
+
+.explainer-stats span {
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+.explainer-stats strong {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainer-chart .chart-canvas svg {
+  touch-action: pan-y;
+}
+
+.explainer-chart-loading .skeleton {
+  display: block;
+}
+
+.explainer-chart-error {
+  padding: 1rem;
+  border: 1px dashed var(--linha-forte);
+  border-radius: var(--raio);
+  color: var(--tinta-suave);
+}
+
+.explainer-area {
+  fill: color-mix(in srgb, var(--destaque) 10%, transparent);
+}
+
+.explainer-ref line {
+  stroke: var(--ambar);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.explainer-ref text {
+  fill: var(--ambar);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.explainer-mark {
+  stroke: var(--papel);
+  stroke-width: 1.5;
+}
+
+.explainer-mark.is-max {
+  fill: var(--alta);
+}
+
+.explainer-mark.is-min {
+  fill: var(--destaque);
+}
+
+.explainer-hover line {
+  stroke: var(--linha-forte);
+  stroke-width: 1;
+}
+
+.explainer-hover circle {
+  fill: var(--papel);
+  stroke: var(--destaque);
+  stroke-width: 2;
+}
+
+.explainer-hover text {
+  fill: var(--tinta);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--papel);
+  stroke-width: 4px;
+}
+
+.explainer-steps li {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.explainer-foryou {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.explainer-foryou li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-top: 3px solid var(--destaque);
+  border-radius: 0 0 var(--raio) var(--raio);
+  background: var(--papel-alto);
+  box-shadow: var(--sombra);
+}
+
+.explainer-foryou h3 {
+  font-size: 1.125rem;
+}
+
+.explainer-block .explainer-foryou p {
+  color: var(--tinta-suave);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.explainer-myth {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.explainer-myth p {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--raio);
+}
+
+.explainer-myth span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explainer-myth .is-myth {
+  background: var(--alta-claro);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--alta) 55%, transparent);
+  text-decoration-thickness: 2px;
+}
+
+.explainer-myth .is-myth span {
+  color: var(--alta);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.explainer-myth .is-fact {
+  background: var(--destaque-claro);
+}
+
+.explainer-myth .is-fact span {
+  color: var(--destaque);
+}
+
+.explainer-quiz {
+  display: grid;
+  gap: 1rem;
+}
+
+.explainer-quiz-progress {
+  color: var(--tinta-suave);
+  font-weight: 700;
+}
+
+.explainer-quiz-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.8125rem;
+  vertical-align: 0.1em;
+}
+
+.explainer-quiz .quiz-option:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.explainer-quiz-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.explainer-quiz-result p {
+  flex: 1 1 16rem;
+}
+
+.explainer-quiz-result svg {
+  color: var(--tinta-suave);
+}
+
+.explainer-quiz-result.is-perfect {
+  background: var(--ambar-claro);
+}
+
+.explainer-quiz-result.is-perfect svg {
+  color: var(--ambar);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explainer-quiz-result {
+    animation: explainer-pop var(--dur-media) var(--ease-out);
+  }
+}
+
+@keyframes explainer-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.explainer-newsletter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 3rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--raio);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+}
+
+.explainer-newsletter h2 {
+  font-size: 1.25rem;
+}
+
+.explainer-newsletter p {
+  opacity: 0.9;
+}
+
+.explainer-newsletter .button-primary {
+  background: var(--sobre-destaque);
+  border-color: var(--sobre-destaque);
+  color: var(--destaque);
+}
+
+.explainer-sources {
+  margin-top: 2.5rem;
+}
+
+.explainer-sources h2,
+.explainer-related h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.explainer-sources ul {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.explainer-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+}
+
+.explainer-related {
+  margin-top: 2.5rem;
+}
+
+.explainer-related-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.explainer-related-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.explainer-index-grid {
+  margin-top: 1rem;
+}
+
+/* Cartão inteiro clicável pelo título; o sublinhado aparece só ao passar o mouse. */
+.explainer-card {
+  position: relative;
+}
+
+.explainer-card h2,
+.explainer-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.explainer-card-link {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.explainer-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .explainer-card:hover .explainer-card-link {
+    text-decoration: underline;
+    text-decoration-color: var(--destaque);
+    text-underline-offset: 0.2em;
+  }
+}
+
+.explainer-card .story-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.explainer-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+.explainer-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .explainer-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainer-foryou {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainer-block.is-analogy {
+    padding: 1.1rem;
+  }
+
+  .explainer-newsletter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainer-newsletter > svg {
+    display: none;
   }
 }

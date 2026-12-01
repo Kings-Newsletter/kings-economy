@@ -1,0 +1,138 @@
+/**
+ * Pré-renderiza as páginas de explicador depois do build.
+ *
+ *   dist/explica/index.html           lista de explicadores
+ *   dist/explica/<slug>/index.html    um explicador
+ *   dist/sitemap.xml                  página inicial, lista e explicadores
+ *
+ * Cada HTML sai com título, descrição, link canônico, Open Graph e dados estruturados
+ * (schema.org) próprios. O JavaScript do site continua o mesmo e assume a página ao abrir.
+ */
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const ssrEntry = join(root, 'dist-ssr', 'entry-server.js');
+
+const { render, EXPLAINERS, SITE_ORIGIN, explainerPath } = await import(pathToFileURL(ssrEntry).href);
+const template = await readFile(join(dist, 'index.html'), 'utf8');
+
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** JSON dentro de <script>: impede que um "</script>" no texto feche a tag. */
+const json = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+/** dd/mm/aaaa → aaaa-mm-dd */
+const isoDate = (d) => d.split('/').reverse().join('-');
+
+const page = ({ path, title, description, type = 'website', jsonLd = [] }) => {
+  const url = `${SITE_ORIGIN}${path}`;
+  const head = [
+    `<link rel="canonical" href="${esc(url)}" />`,
+    `<meta property="og:site_name" content="King's Economy" />`,
+    `<meta property="og:locale" content="pt_BR" />`,
+    `<meta property="og:type" content="${type}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:url" content="${esc(url)}" />`,
+    `<meta name="twitter:card" content="summary" />`,
+    ...jsonLd.map((d) => `<script type="application/ld+json">${json(d)}</script>`),
+  ].join('\n    ');
+
+  let html = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/, `<meta name="description" content="${esc(description)}" />`)
+    .replace('</head>', `    ${head}\n  </head>`);
+
+  // #root é o último elemento do <body> (o Vite move o script para o <head>).
+  const rootStart = html.indexOf('<div id="root">');
+  const bodyClose = html.indexOf('</body>', rootStart);
+  const bodyEnd = html.lastIndexOf('</div>', bodyClose);
+  if (rootStart < 0 || bodyClose < 0 || bodyEnd < rootStart) throw new Error('Modelo de HTML inesperado em dist/index.html');
+  html = `${html.slice(0, rootStart)}<div id="root">${render(path)}</div>${html.slice(bodyEnd + '</div>'.length)}`;
+  return html;
+};
+
+const write = async (rel, content) => {
+  const file = join(dist, rel);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, content);
+};
+
+const publisher = { '@type': 'Organization', name: "King's Newsletter", url: SITE_ORIGIN };
+const homeUrl = `${SITE_ORIGIN}/economy`;
+const indexPath = '/economy/explica';
+
+await write(
+  'explica/index.html',
+  page({
+    path: indexPath,
+    title: "Explicadores: a economia do Brasil explicada | King's Economy",
+    description:
+      'Selic, inflação, dólar e impostos explicados do zero: uma frase, uma analogia, os números oficiais, o que muda pra você e um teste rápido.',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Explicadores',
+        url: `${SITE_ORIGIN}${indexPath}`,
+        inLanguage: 'pt-BR',
+        hasPart: EXPLAINERS.map((e) => ({ '@type': 'Article', headline: e.title, url: `${SITE_ORIGIN}${explainerPath(e.slug)}` })),
+      },
+    ],
+  })
+);
+
+for (const e of EXPLAINERS) {
+  const path = explainerPath(e.slug);
+  await write(
+    `explica/${e.slug}/index.html`,
+    page({
+      path,
+      title: `${e.title} | King's Economy`,
+      description: e.description,
+      type: 'article',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: e.title,
+          description: e.description,
+          inLanguage: 'pt-BR',
+          dateModified: isoDate(e.updatedAt),
+          mainEntityOfPage: `${SITE_ORIGIN}${path}`,
+          author: publisher,
+          publisher,
+          isAccessibleForFree: true,
+          educationalLevel: e.level,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: "King's Economy", item: homeUrl },
+            { '@type': 'ListItem', position: 2, name: 'Explicadores', item: `${SITE_ORIGIN}${indexPath}` },
+            { '@type': 'ListItem', position: 3, name: e.title, item: `${SITE_ORIGIN}${path}` },
+          ],
+        },
+      ],
+    })
+  );
+}
+
+const newest = EXPLAINERS.map((e) => isoDate(e.updatedAt)).sort().pop();
+const urls = [
+  { loc: homeUrl },
+  { loc: `${SITE_ORIGIN}${indexPath}`, lastmod: newest },
+  ...EXPLAINERS.map((e) => ({ loc: `${SITE_ORIGIN}${explainerPath(e.slug)}`, lastmod: isoDate(e.updatedAt) })),
+];
+await write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`)
+    .join('\n')}\n</urlset>\n`
+);
+
+await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 1} páginas e o sitemap.`);

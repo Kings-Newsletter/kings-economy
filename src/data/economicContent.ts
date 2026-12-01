@@ -1,7 +1,6 @@
 import {
   EditorialSection,
   IndicatorArchitectureItem,
-  DidacticGuide,
   GlossaryEntry,
 } from '../types/economy';
 
@@ -206,66 +205,6 @@ export const INDICATOR_ARCHITECTURE: IndicatorArchitectureItem[] = [
     howToReadUp: 'Maior ociosidade no mercado de trabalho e menor poder de barganha salarial.',
     howToReadDown: 'Maior absorção de trabalhadores e fortalecimento da massa de rendimentos.',
     methodologyNote: 'Série oficial IBGE PNAD Contínua / BCB SGS #24369.',
-  },
-];
-
-export const DIDACTIC_GUIDES: DidacticGuide[] = [
-  {
-    id: 'guia-selic-inflacao',
-    sectionId: 'juros-selic',
-    title: 'Como a Taxa Selic controla a inflação sem tabelar preços',
-    readingTime: '4 min de leitura',
-    level: 'Essencial',
-    summary: 'Entenda o mecanismo de transmissão da política monetária: do anúncio do Copom até as parcelas no comércio e os preços no supermercado.',
-    mechanismSteps: [
-      'O Copom altera a meta da Taxa Selic com base nas projeções de inflação futura.',
-      'Os bancos ajustam o custo de empréstimos, financiamentos e a remuneração de aplicações financeiras.',
-      'Famílias e empresas repensam decisões entre consumir agora (a prazo) ou poupar.',
-      'O ritmo da demanda se ajusta à capacidade produtiva da economia, reduzindo ou estimulando reajustes de preços.',
-    ],
-    practicalTakeaway: 'Na literatura do Banco Central, o efeito pleno de uma mudança na Selic sobre a inflação leva de 6 a 18 meses.',
-  },
-  {
-    id: 'guia-inflacao-pessoal',
-    sectionId: 'inflacao-custo-vida',
-    title: 'Por que a sua inflação pessoal é diferente do IPCA oficial',
-    readingTime: '3 min de leitura',
-    level: 'Iniciante',
-    summary: 'O IPCA reflete uma cesta média nacional. Descubra como o peso de aluguel, saúde, transporte ou supermercado cria uma inflação única para cada casa.',
-    mechanismSteps: [
-      'O IBGE coleta preços em diversas regiões e pondera cada grupo conforme a Pesquisa de Orçamentos Familiares (POF).',
-      'Se uma família gasta 40% da renda com alimentação e outra gasta 15%, uma alta nos alimentos pesa quase três vezes mais para a primeira.',
-      'Itens sazonais (alimentos in natura) oscilam muito no curto prazo, enquanto serviços (aluguel, escola) têm reajustes anuais mais rígidos.',
-    ],
-    practicalTakeaway: 'Para proteger seu orçamento, acompanhe os grupos do IPCA que mais pesam na sua despesa mensal usando o laboratório "Economia no seu bolso".',
-  },
-  {
-    id: 'guia-cambio-precos',
-    sectionId: 'dolar-cambio',
-    title: 'Por que o dólar afeta até o pãozinho e o combustível no Brasil',
-    readingTime: '4 min de leitura',
-    level: 'Intermediário',
-    summary: 'Mesmo quem nunca comprou em sites internacionais sente a variação cambial no dia a dia. Veja o que são bens comercializáveis (tradables).',
-    mechanismSteps: [
-      'Commodities como trigo, soja, milho, petróleo e minério têm preços formados em dólar no mercado internacional.',
-      'Quando o dólar sobe frente ao Real, exportar fica mais vantajoso em reais, e o preço doméstico acompanha a paridade internacional.',
-      'Fertilizantes, máquinas e componentes eletrônicos importados também encarecem a cadeia produtiva interna.',
-    ],
-    practicalTakeaway: 'Esse repasse do câmbio para os preços internos é chamado pelos economistas de "pass-through cambial".',
-  },
-  {
-    id: 'guia-orcamento-impostos',
-    sectionId: 'impostos-fiscal',
-    title: 'Tributos diretos vs. indiretos: onde você realmente paga impostos',
-    readingTime: '5 min de leitura',
-    level: 'Essencial',
-    summary: 'Compreenda a diferença entre tributar a renda/patrimônio e tributar o consumo de bens e serviços, e o que muda com o modelo de IVA Dual.',
-    mechanismSteps: [
-      'Tributos diretos incidem sobre renda e patrimônio (IRPF, IPVA, IPTU), sendo mais visíveis ao contribuinte.',
-      'Tributos indiretos estão embutidos no preço de mercadorias e serviços (ICMS, ISS, PIS/Cofins).',
-      'Como famílias de menor renda consomem quase tudo o que ganham, os tributos sobre o consumo pesam proporcionalmente mais no seu bolso.',
-    ],
-    practicalTakeaway: 'A reforma tributária sobre o consumo substitui tributos cumulativos por um IVA Dual (CBS federal e IBS estadual/municipal) não cumulativo.',
   },
 ];
 

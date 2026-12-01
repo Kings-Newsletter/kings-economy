@@ -17,10 +17,14 @@ import { useIndicators } from './lib/useIndicators';
 import { useMarket } from './lib/marketData';
 import { MarketsSection } from './components/sections/MarketsSection';
 import { EconomicSectionId } from './types/economy';
+import { ExplainerIndex, ExplainerPage } from './components/explainer/ExplainerPage';
+import { parseRoute, setOnHome } from './lib/routes';
 
 const THEME_KEY = 'ke-theme';
 
 const readInitialTheme = (): ThemeMode => {
+  // Na pré-renderização não há navegador: o tema real é aplicado quando a página abre.
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -30,12 +34,15 @@ const readInitialTheme = (): ThemeMode => {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
-export const App: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<EconomicSectionId | 'todas'>('todas');
+/**
+ * Rotas por caminho: /economy/explica e /economy/explica/<slug> são páginas próprias
+ * (pré-renderizadas no build). Todo o resto é a página inicial, com rotas por hash.
+ * `path` só é passado na pré-renderização (src/entry-server.tsx).
+ */
+export const App: React.FC<{ path?: string }> = ({ path }) => {
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
-  const [lessonIndex, setLessonIndex] = useState(0);
-  const readings = useIndicators();
-  const market = useMarket();
+  const route = parseRoute(path ?? window.location.pathname);
+  setOnHome(route.kind === 'home');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -45,6 +52,30 @@ export const App: React.FC = () => {
       /* sem persistência, o tema vale só para esta visita */
     }
   }, [theme]);
+
+  const header = (
+    <Header
+      theme={theme}
+      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+    />
+  );
+
+  if (route.kind === 'home') return <Home header={header} />;
+
+  return (
+    <>
+      {header}
+      {route.kind === 'explainer' ? <ExplainerPage slug={route.slug} /> : <ExplainerIndex />}
+      <Footer />
+    </>
+  );
+};
+
+const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
+  const [activeSection, setActiveSection] = useState<EconomicSectionId | 'todas'>('todas');
+  const [lessonIndex, setLessonIndex] = useState(0);
+  const readings = useIndicators();
+  const market = useMarket();
 
   const openLesson = (index: number) =>
     setLessonIndex(Math.min(BASIC_LESSONS.length - 1, Math.max(0, index)));
@@ -78,13 +109,6 @@ export const App: React.FC = () => {
       });
     }
   }, [subPage, stockSymbol, hash]);
-
-  const header = (
-    <Header
-      theme={theme}
-      onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-    />
-  );
 
   if (stockSymbol) {
     return (

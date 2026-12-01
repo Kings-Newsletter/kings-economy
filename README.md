@@ -54,6 +54,7 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **B3 market ticker** — Ibovespa and the 20 most traded stocks in a sticky strip that scrolls automatically and manually (touch, wheel, drag, or arrow buttons), with a pause control.
 - **Stock pages** — price and volume charts (5 days, 1 month, 3 months), daily figures explained in plain language, company profile, and official sources (company IR site, B3, CVM, Portal do Investidor, B3 Educação).
 - **Currencies** — US dollar, euro, pound sterling, and bitcoin in reais, with 15-day history and intraday range.
+- **Explainer pages** — Selic, personal inflation, the dollar, and taxes, each at `/economy/explica/<topic>`, always in the same structure: one sentence, an analogy, a 20-year chart from Central Bank data, how it works, what changes for you, myth or fact, and a three-question quiz. Pages are prerendered at build time so search engines can read them without JavaScript.
 - **"Economy from scratch" path** — seven short lessons, each with a one-sentence summary, an everyday example, and a quick quiz. Progress is saved in the browser.
 - **Calculators** — personal inflation basket (styled as a receipt), monthly expense under inflation, loan installments (Price table), real interest rate (Fisher equation) with a chart, and Brazil's fiscal framework spending limit.
 - **Inline glossary** — terms such as Selic, IPCA, GDP, and spread open their definition on tap.
@@ -84,14 +85,18 @@ No value is invented. When a source does not respond, the item is shown as unava
 
 ```text
 .
+├── scripts/
+│   └── prerender.mjs        # Builds explainer HTML and sitemap.xml after the build
 ├── public/                  # Static assets (favicon)
 ├── src/
 │   ├── components/
+│   │   ├── explainer/       # Explainer page, history chart, and quiz
 │   │   ├── layout/          # Header, side drawer, B3 ticker, footer
 │   │   ├── sections/        # Home sections and stock page
 │   │   └── ui/              # Fields, glossary terms, figures, indicator readings
 │   ├── data/                # Editorial content, lessons, and glossary
 │   ├── lib/                 # Data clients (BCB/IBGE, brapi, AwesomeAPI) and formatting
+│   ├── entry-server.tsx     # Prerendering entry
 │   ├── App.tsx              # Hash-based routing
 │   └── index.css            # Design tokens and all styles
 ├── .github/workflows/ci.yml # Lint, type check, and build
@@ -128,7 +133,7 @@ Open [http://localhost:5173](http://localhost:5173).
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Type check (app and config) and production build |
+| `npm run build` | Type check, production build, and prerendering of the explainers and `sitemap.xml` |
 | `npm run typecheck` | Type check only |
 | `npm run lint` | ESLint |
 | `npm run preview` | Preview the production build |
@@ -143,11 +148,13 @@ Variables prefixed with `VITE_` are embedded in the published JavaScript.
 
 ## Routes
 
-The site is a single page with hash routes, so it needs no server rewrites:
+The home page uses hash routes. Explainers have their own paths, served from prerendered files (rules in `vercel.json`):
 
 | Route | Page |
 | --- | --- |
 | `#/` and `#<section>` | Home and its sections |
+| `/economy/explica` | Explainer list (prerendered) |
+| `/economy/explica/<topic>` | One explainer (prerendered) |
 | `#/acao/<ticker>` | Stock page (for example, `#/acao/PETR4` or `#/acao/%5EBVSP`) |
 
 ## Quality checks

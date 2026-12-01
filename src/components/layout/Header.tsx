@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
+import { homeHref } from '../../lib/routes';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -39,12 +40,16 @@ export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }>
   { href: '#glossario', label: 'Glossário', icon: BookOpen },
 ];
 
-const today = new Intl.DateTimeFormat('pt-BR', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-}).format(new Date());
+// Na pré-renderização fica vazio, para o HTML publicado não carregar a data do build.
+const today =
+  typeof window === 'undefined'
+    ? ''
+    : new Intl.DateTimeFormat('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date());
 
 /** Barra fina de progresso de leitura, presa ao menu. Atualiza via transform, sem reflow. */
 const ReadingProgress: React.FC = () => {
@@ -111,6 +116,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     e.preventDefault();
     closeDrawer();
     setTimeout(() => {
+      // Fora da página inicial o link é um endereço completo: navega normalmente.
+      if (!href.startsWith('#')) {
+        window.location.href = href;
+        return;
+      }
       if (window.location.hash === href) {
         document.getElementById(href.slice(1))?.scrollIntoView();
       } else {
@@ -182,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
       <header className="masthead">
         <div className="wrap masthead-brand">
-          <a className="brand" href="#topo" translate="no">
+          <a className="brand" href={homeHref('#topo')} translate="no">
             <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.6} />
             <span>King&apos;s Economy</span>
           </a>
@@ -204,7 +214,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
           >
             <Menu aria-hidden="true" size={22} />
           </button>
-          <a className="appbar-brand" href="#topo" translate="no">
+          <a className="appbar-brand" href={homeHref('#topo')} translate="no">
             <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.7} />
             <span>King&apos;s Economy</span>
           </a>
@@ -225,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
             <ul>
               {NAV_LINKS.map(({ href, label, icon: Icon }) => (
                 <li key={href}>
-                  <a href={href}>
+                  <a href={homeHref(href)}>
                     <Icon aria-hidden="true" size={16} strokeWidth={1.9} />
                     {label}
                   </a>
@@ -256,7 +266,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
             <ul className="drawer-links">
               {NAV_LINKS.map(({ href, label, icon: Icon }) => (
                 <li key={href}>
-                  <a href={href} onClick={(e) => goFromDrawer(e, href)}>
+                  <a href={homeHref(href)} onClick={(e) => goFromDrawer(e, homeHref(href))}>
                     <span className="drawer-icon" aria-hidden="true">
                       <Icon size={18} strokeWidth={1.9} />
                     </span>

@@ -1,21 +1,16 @@
-import React, { useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import { ChevronDown, Clock, ExternalLink, Layers, Newspaper, Sprout, Star } from 'lucide-react';
-import { DIDACTIC_GUIDES, EDITORIAL_SECTIONS } from '../../data/economicContent';
-import { DidacticGuide, EconomicSectionId } from '../../types/economy';
-import { SECTION_ICONS } from '../../lib/icons';
+import React from 'react';
+import { ArrowRight, ExternalLink, Newspaper } from 'lucide-react';
+import { EDITORIAL_SECTIONS } from '../../data/economicContent';
+import { EXPLAINERS } from '../../data/explainers';
+import { EconomicSectionId } from '../../types/economy';
+import { explainersHref } from '../../lib/routes';
 import { SectionHead } from '../ui/RangeField';
+import { ExplainerCard, useDoneExplainers } from '../explainer/ExplainerCard';
 
 interface DidacticAndAnalysisSectionProps {
   activeSection: EconomicSectionId | 'todas';
   onClearSection: () => void;
 }
-
-const LEVELS: Record<DidacticGuide['level'], { label: string; icon: LucideIcon; tone: string }> = {
-  Iniciante: { label: 'Para iniciantes', icon: Sprout, tone: 'is-start' },
-  Essencial: { label: 'Essencial', icon: Star, tone: 'is-core' },
-  Intermediário: { label: 'Intermediário', icon: Layers, tone: 'is-mid' },
-};
 
 const NEWSLETTER_URL = 'https://kingsnewsletter.com';
 
@@ -25,72 +20,20 @@ const OFFICIAL_SITES = [
   { href: 'https://www.tesourotransparente.gov.br/', label: 'Tesouro Transparente' },
 ];
 
-const GuideStory: React.FC<{ guide: DidacticGuide }> = ({ guide }) => {
-  const [open, setOpen] = useState(false);
-  const level = LEVELS[guide.level];
-  const LevelIcon = level.icon;
-  const topic = EDITORIAL_SECTIONS.find((s) => s.id === guide.sectionId);
-  const TopicIcon = SECTION_ICONS[guide.sectionId];
-  const panelId = `${guide.id}-passos`;
-
-  return (
-    <article className="story">
-      <p className="story-labels">
-        <span className={`level ${level.tone}`}>
-          <LevelIcon aria-hidden="true" size={14} strokeWidth={2.2} /> {level.label}
-        </span>
-        {topic && (
-          <span className="story-topic">
-            <TopicIcon aria-hidden="true" size={14} /> {topic.shortTitle}
-          </span>
-        )}
-      </p>
-      <h3>{guide.title}</h3>
-      <p className="story-summary">{guide.summary}</p>
-      <p className="story-meta">
-        <Clock aria-hidden="true" size={15} /> {guide.readingTime}
-      </p>
-
-      <button
-        type="button"
-        className="story-toggle"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {open ? 'Fechar a explicação' : 'Ler a explicação passo a passo'}
-        <ChevronDown aria-hidden="true" size={18} />
-      </button>
-
-      <div id={panelId} className="story-body" hidden={!open}>
-        <ol className="steps">
-          {guide.mechanismSteps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-        <p className="takeaway">
-          <strong>Na prática:</strong> {guide.practicalTakeaway}
-        </p>
-      </div>
-    </article>
-  );
-};
-
 export const DidacticAndAnalysisSection: React.FC<DidacticAndAnalysisSectionProps> = ({
   activeSection,
   onClearSection,
 }) => {
   const topic = EDITORIAL_SECTIONS.find((sec) => sec.id === activeSection);
-  const guides = topic
-    ? DIDACTIC_GUIDES.filter((g) => g.sectionId === activeSection)
-    : DIDACTIC_GUIDES;
+  const done = useDoneExplainers();
+  const guides = topic ? EXPLAINERS.filter((g) => g.sectionId === activeSection) : EXPLAINERS;
 
   return (
     <section id="guias" className="band" aria-labelledby="guias-title">
       <div className="wrap">
         <SectionHead id="guias-title" title="Explicadores" icon={Newspaper}>
-          Reportagens curtas que mostram, passo a passo, o mecanismo por trás das notícias
-          econômicas.
+          Cada explicador tem página própria: uma frase, uma analogia, os números oficiais,
+          o que muda pra você, um mito derrubado e um teste de três perguntas.
         </SectionHead>
 
         {topic && (
@@ -104,10 +47,17 @@ export const DidacticAndAnalysisSection: React.FC<DidacticAndAnalysisSectionProp
 
         <div className="stories-layout">
           {guides.length > 0 ? (
-            <div className="stories">
-              {guides.map((guide) => (
-                <GuideStory key={guide.id} guide={guide} />
-              ))}
+            <div className="stories-column">
+              <div className="stories">
+                {guides.map((guide) => (
+                  <ExplainerCard key={guide.slug} explainer={guide} score={done[guide.slug]} />
+                ))}
+              </div>
+              <p className="explainer-related-more">
+                <a href={explainersHref()}>
+                  Todos os explicadores <ArrowRight aria-hidden="true" size={16} />
+                </a>
+              </p>
             </div>
           ) : (
             <p className="empty-state">
