@@ -30,6 +30,8 @@ import { pct } from '../../lib/format';
 import { explainerHref, homeHref } from '../../lib/routes';
 import { OneSentence } from '../ui/RangeField';
 import { useWidth } from '../../lib/useWidth';
+import { recordCopom } from '../../lib/progress';
+import { ShareButton } from '../ui/ShareButton';
 
 const p2 = (v: number) => pct(v, 2, false);
 
@@ -150,6 +152,10 @@ export const CopomSimulator: React.FC = () => {
   const lastMinute = game?.minutes[game.minutes.length - 1];
   const realRate = game ? game.selic - game.inflation : 0;
   const result = finished && game ? verdict(game) : null;
+  const resultTone = result?.tone;
+  useEffect(() => {
+    if (resultTone) recordCopom(resultTone);
+  }, [resultTone]);
 
   return (
     <main id="main" tabIndex={-1} className="explainer-page sim-page">
@@ -301,6 +307,15 @@ export const CopomSimulator: React.FC = () => {
                     de {p2(game.history[0].unemployment)} para {p2(game.unemployment)}; Selic de {p2(game.history[0].selic)}{' '}
                     para {p2(game.selic)}.
                   </p>
+                  <ShareButton
+                    card={{
+                      kicker: 'Eu fui o Copom',
+                      big: result.title,
+                      detail: `Em oito reuniões, levei a inflação de ${p2(game.history[0].inflation)} para ${p2(game.inflation)}, com desemprego de ${p2(game.unemployment)}. Consegue fazer melhor?`,
+                      path: '/economy/simulador/copom',
+                      fileName: 'kings-economy-copom',
+                    }}
+                  />
                 </div>
               </div>
             )}

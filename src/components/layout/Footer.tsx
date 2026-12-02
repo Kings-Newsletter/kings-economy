@@ -2,9 +2,13 @@ import React from 'react';
 import { Crown } from 'lucide-react';
 import { NAV_LINKS } from './Header';
 import { homeHref } from '../../lib/routes';
+import { SubscribeBox } from '../ui/SubscribeBox';
 
 export const Footer: React.FC = () => (
   <footer className="site-footer">
+    <div className="wrap">
+      <SubscribeBox />
+    </div>
     <div className="wrap site-footer-inner">
       <div className="site-footer-about">
         <p className="brand" translate="no">

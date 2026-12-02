@@ -23,10 +23,13 @@ import { HistoryChart } from './HistoryChart';
 import { ExplainerQuiz } from './ExplainerQuiz';
 import { ExplainerCard, LEVELS, useDoneExplainers } from './ExplainerCard';
 import { NextEvent } from './NextEvent';
+import { markExplainerRead } from '../../lib/progress';
+import { LatestRelease } from './LatestRelease';
+import { ListenButton } from './ListenButton';
 import type { AgendaKind } from '../../data/agenda';
 
 /** Evento da agenda ligado a cada explicador. */
-const AGENDA_FOR: Record<string, AgendaKind> = { selic: 'copom', 'inflacao-pessoal': 'ipca' };
+const AGENDA_FOR: Record<string, AgendaKind> = { selic: 'copom', 'inflacao-pessoal': 'ipca', pib: 'pib', desemprego: 'pnad' };
 
 const NEWSLETTER_URL = 'https://kingsnewsletter.com';
 
@@ -54,6 +57,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
   const done = useDoneExplainers();
   useEffect(() => {
     document.title = e ? `${e.title} | King's Economy` : "Explicador não encontrado | King's Economy";
+    if (e) markExplainerRead(e.slug);
   }, [e]);
   if (!e) return <ExplainerNotFound />;
 
@@ -84,6 +88,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
           </p>
           <h1>{e.title}</h1>
           <p className="explainer-updated">Revisado em {e.updatedAt}</p>
+          <ListenButton explainer={e} />
         </header>
 
         <OneSentence>{e.oneLiner.charAt(0).toLowerCase() + e.oneLiner.slice(1)}</OneSentence>
@@ -109,6 +114,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
           <Block id="numeros" icon={BarChart3} title="O que os números mostram">
             <p className="explainer-chart-title">{e.chart.label}</p>
             <HistoryChart chart={e.chart} />
+            {AGENDA_FOR[e.slug] && <LatestRelease kind={AGENDA_FOR[e.slug]} />}
           </Block>
         )}
 
@@ -134,7 +140,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
         <Block id="mito" icon={Scale} title="Mito ou fato">
           <div className="explainer-myth">
             <p className="is-myth">
-              <span>Mito</span> {e.myth.myth}
+              <span>Mito</span> <span className="myth-text">{e.myth.myth}</span>
             </p>
             <p className="is-fact">
               <span>Fato</span> {e.myth.fact}

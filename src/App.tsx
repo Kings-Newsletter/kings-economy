@@ -9,6 +9,7 @@ import { IndicatorsPanel } from './components/sections/IndicatorsPanel';
 import { DidacticAndAnalysisSection } from './components/sections/DidacticAndAnalysisSection';
 import { IndicatorStrip } from './components/sections/IndicatorStrip';
 import { AgendaSection } from './components/sections/AgendaSection';
+import { ReleasesSection } from './components/sections/ReleasesSection';
 import { BASIC_LESSONS } from './data/basics';
 import { useIndicators } from './lib/useIndicators';
 import { EconomicSectionId } from './types/economy';
@@ -17,6 +18,9 @@ import { parseRoute, setOnHome } from './lib/routes';
 import { CopomSimulator } from './components/sim/CopomSimulator';
 import { BudgetGame } from './components/sim/BudgetGame';
 import { SectionPage } from './components/pages/SectionPage';
+import { TimeMachine } from './components/pages/TimeMachine';
+import { StatesMap } from './components/pages/StatesMap';
+import { ProgressPage } from './components/pages/ProgressPage';
 import { ExploreSection } from './components/sections/ExploreSection';
 import { useMarket } from './lib/marketData';
 
@@ -71,6 +75,12 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
         <CopomSimulator />
       ) : route.kind === 'budget' ? (
         <BudgetGame />
+      ) : route.kind === 'timeMachine' ? (
+        <TimeMachine />
+      ) : route.kind === 'states' ? (
+        <StatesMap />
+      ) : route.kind === 'progress' ? (
+        <ProgressPage />
       ) : route.kind === 'page' ? (
         <SectionPage slug={route.slug} />
       ) : (
@@ -138,6 +148,7 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
 
       <main id="main" tabIndex={-1}>
         <HeroSection onOpenLesson={openLesson} />
+        <ReleasesSection />
         <AgendaSection />
         <BasicsTrail lessonIndex={lessonIndex} onLessonChange={openLesson} />
         <EditorialSectionsGrid activeSection={activeSection} onSelectSection={setActiveSection} />

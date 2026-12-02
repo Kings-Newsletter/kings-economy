@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { CircleCheck, CircleX, RotateCcw, Trophy } from 'lucide-react';
 import type { QuizQuestion } from '../../data/explainers';
+import { progressHref } from '../../lib/routes';
+import { ShareButton } from '../ui/ShareButton';
+import { findExplainer } from '../../data/explainers';
 
 const DONE_KEY = 'ke-explicadores-v1';
 
@@ -111,6 +114,18 @@ export const ExplainerQuiz: React.FC<{ slug: string; questions: QuizQuestion[] }
           >
             <RotateCcw aria-hidden="true" size={16} /> Refazer
           </button>
+          <a className="button button-small" href={progressHref()}>
+            Ver meus selos
+          </a>
+          <ShareButton
+            card={{
+              kicker: 'Teste do explicador',
+              big: `${score} de ${questions.length}`,
+              detail: `Acertei ${score} de ${questions.length} no teste "${findExplainer(slug)?.title ?? 'King\'s Economy'}". E você?`,
+              path: `/economy/explica/${slug}`,
+              fileName: `kings-economy-teste-${slug}`,
+            }}
+          />
         </div>
       )}
     </div>

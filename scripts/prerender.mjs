@@ -26,10 +26,11 @@ const json = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 /** dd/mm/aaaa → aaaa-mm-dd */
 const isoDate = (d) => d.split('/').reverse().join('-');
 
-const page = ({ path, title, description, type = 'website', jsonLd = [] }) => {
+const page = ({ path, title, description, type = 'website', jsonLd = [], noindex = false }) => {
   const url = `${SITE_ORIGIN}${path}`;
   const head = [
     `<link rel="canonical" href="${esc(url)}" />`,
+    ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
     `<meta property="og:site_name" content="King's Economy" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:type" content="${type}" />`,
@@ -70,7 +71,7 @@ await write(
     path: indexPath,
     title: "Explicadores: a economia do Brasil explicada | King's Economy",
     description:
-      'Selic, inflação, dólar e impostos explicados do zero: uma frase, uma analogia, os números oficiais, o que muda pra você e um teste rápido.',
+      'Selic, inflação, dólar, impostos, PIB e desemprego explicados do zero: uma frase, uma analogia, os números oficiais, o que muda pra você e um teste rápido.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -163,6 +164,36 @@ await write(
   })
 );
 
+await write(
+  'maquina-do-tempo/index.html',
+  page({
+    path: '/economy/maquina-do-tempo',
+    title: "Máquina do tempo do real: corrija valores pela inflação | King's Economy",
+    description:
+      'Quanto valeria hoje um dinheiro de 1994, 2002 ou 2010? Corrija qualquer valor pelo IPCA desde o começo do Real e compare com o salário mínimo.',
+  })
+);
+
+await write(
+  'estados/index.html',
+  page({
+    path: '/economy/estados',
+    title: "O Brasil por estado: desemprego e inflação | King's Economy",
+    description:
+      'Mapa interativo com a taxa de desemprego de cada estado e a inflação nas 16 áreas pesquisadas pelo IBGE, comparadas com a média do Brasil.',
+  })
+);
+
+await write(
+  'meu-progresso/index.html',
+  page({
+    path: '/economy/meu-progresso',
+    title: "Meu progresso | King's Economy",
+    description: 'Explicadores lidos, testes feitos, jogos jogados e selos conquistados no King\'s Economy.',
+    noindex: true,
+  })
+);
+
 for (const [slug, meta] of Object.entries(PAGE_TITLES)) {
   await write(
     `${slug}/index.html`,
@@ -177,6 +208,8 @@ const urls = [
   ...EXPLAINERS.map((e) => ({ loc: `${SITE_ORIGIN}${explainerPath(e.slug)}`, lastmod: isoDate(e.updatedAt) })),
   { loc: `${SITE_ORIGIN}/economy/simulador/copom` },
   { loc: `${SITE_ORIGIN}/economy/simulador/orcamento` },
+  { loc: `${SITE_ORIGIN}/economy/maquina-do-tempo` },
+  { loc: `${SITE_ORIGIN}/economy/estados` },
   ...Object.keys(PAGE_TITLES).map((slug) => ({ loc: `${SITE_ORIGIN}/economy/${slug}` })),
 ];
 await write(
@@ -187,4 +220,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 3 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 6 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);

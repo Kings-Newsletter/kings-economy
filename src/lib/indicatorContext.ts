@@ -21,7 +21,16 @@ export const INDICATOR_CONTEXT: Partial<Record<IndicatorId, IndicatorContextConf
   selic: { sgs: 4189, years: 20, seriesLabel: 'Selic efetiva, média do mês', unit: 'percent', gender: 'f', short: 'Selic', explainer: 'selic' },
   ipca: { sgs: 13522, years: 20, seriesLabel: 'IPCA acumulado em 12 meses', unit: 'percent', gender: 'm', short: 'IPCA', explainer: 'inflacao-pessoal' },
   ptax: { sgs: 3698, years: 20, seriesLabel: 'dólar comercial, média do mês', unit: 'brl', gender: 'm', short: 'dólar', explainer: 'dolar' },
-  pnad: { sgs: 24369, years: 20, seriesLabel: 'taxa de desocupação (PNAD Contínua)', unit: 'percent', gender: 'm', short: 'desemprego', explainer: null },
+  pnad: { sgs: 24369, years: 20, seriesLabel: 'taxa de desocupação (PNAD Contínua)', unit: 'percent', gender: 'm', short: 'desemprego', explainer: 'desemprego' },
+};
+
+/** Explicador de cada indicador do painel (inclusive os que não têm contexto histórico). */
+export const INDICATOR_EXPLAINER: Partial<Record<IndicatorId, string>> = {
+  selic: 'selic',
+  ipca: 'inflacao-pessoal',
+  ptax: 'dolar',
+  pnad: 'desemprego',
+  pib: 'pib',
 };
 
 export interface HistoricalPosition {

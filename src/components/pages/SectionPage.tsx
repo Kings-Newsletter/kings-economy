@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Gavel, Scale } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Gavel, Hourglass, Scale } from 'lucide-react';
 import type { PageSlug } from '../../lib/routes';
-import { budgetSimHref, copomSimHref, homeHref } from '../../lib/routes';
+import { budgetSimHref, copomSimHref, homeHref, timeMachineHref } from '../../lib/routes';
 import { useIndicators } from '../../lib/useIndicators';
 import { useMarket } from '../../lib/marketData';
 import { MarketsSection } from '../sections/MarketsSection';
@@ -58,8 +58,14 @@ const PocketPage: React.FC = () => {
 };
 
 /** Chamada para um simulador ao fim da página. */
-const SimTeaser: React.FC<{ href: string; title: string; text: string; icon: 'copom' | 'budget' }> = ({ href, title, text, icon }) => {
-  const Icon = icon === 'copom' ? Gavel : Scale;
+const SimTeaser: React.FC<{ href: string; title: string; text: string; icon: 'copom' | 'budget' | 'time'; cta?: string }> = ({
+  href,
+  title,
+  text,
+  icon,
+  cta = 'Jogar',
+}) => {
+  const Icon = icon === 'copom' ? Gavel : icon === 'time' ? Hourglass : Scale;
   return (
     <div className="wrap">
       <aside className="sim-cta section-page-cta">
@@ -69,7 +75,7 @@ const SimTeaser: React.FC<{ href: string; title: string; text: string; icon: 'co
           <p>{text}</p>
         </div>
         <a className="button button-primary" href={href}>
-          Jogar <ArrowRight aria-hidden="true" size={16} />
+          {cta} <ArrowRight aria-hidden="true" size={16} />
         </a>
       </aside>
     </div>
@@ -89,6 +95,13 @@ export const SectionPage: React.FC<{ slug: PageSlug }> = ({ slug }) => {
       {slug === 'no-seu-bolso' && (
         <>
           <PocketPage />
+          <SimTeaser
+            href={timeMachineHref()}
+            icon="time"
+            title="Máquina do tempo do real"
+            text="Quanto valeria hoje um dinheiro de outra época? Corrija pela inflação desde 1994."
+            cta="Abrir"
+          />
           <SimTeaser
             href={copomSimHref()}
             icon="copom"

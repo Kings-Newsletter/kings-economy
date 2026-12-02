@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { useWidth } from '../../lib/useWidth';
+import { MILESTONES } from '../../data/milestones';
 import type { ExplainerChart } from '../../data/explainers';
 import { brl, pct } from '../../lib/format';
-import { monthName, useSgsHistory, type MonthPoint } from '../../lib/sgsHistory';
+import { monthName as monthLabel, quarterName, useIbgeQuarterly, useSgsHistory, type MonthPoint } from '../../lib/sgsHistory';
 import { Skeleton } from '../ui/Skeleton';
 
 const niceTicks = (min: number, max: number, count: number): number[] => {
@@ -35,7 +36,13 @@ const stats = (points: MonthPoint[]): Stats => {
 };
 
 export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => {
-  const data = useSgsHistory(chart.sgs, chart.years);
+  const sgsData = useSgsHistory(chart.sgs ?? null, chart.years);
+  const ibgeData = useIbgeQuarterly(chart.ibge ?? null, chart.years);
+  const data = chart.ibge ? ibgeData : sgsData;
+  const monthName = chart.ibge ? quarterName : monthLabel;
+  const sourceNote = chart.ibge
+    ? `IBGE, tabela ${chart.ibge.table} do SIDRA`
+    : `Banco Central do Brasil, série SGS ${chart.sgs}`;
   const { ref, width } = useWidth(720);
   const [hover, setHover] = useState<number | null>(null);
 
@@ -48,7 +55,7 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
 
   const compact = width < 560;
   const height = compact ? 230 : 300;
-  const pad = { l: compact ? 48 : 60, r: 14, t: 14, b: 30 };
+  const pad = { l: compact ? 48 : 60, r: 14, t: 30, b: 30 };
   const plotW = width - pad.l - pad.r;
   const plotH = height - pad.t - pad.b;
 
@@ -61,7 +68,7 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
             <strong>{fmt(s.last.value)}</strong>
           </li>
           <li>
-            <span>Média de {chart.years} anos</span>
+            <span>Média desde {points?.[0]?.month.slice(0, 4)}</span>
             <strong>{fmt(s.mean)}</strong>
           </li>
           <li>
@@ -84,12 +91,7 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
         )}
         {data.status === 'error' && (
           <p className="explainer-chart-error">
-            O Banco Central não respondeu agora. Tente de novo em alguns minutos ou consulte a
-            série {chart.sgs} direto no{' '}
-            <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener noreferrer">
-              SGS do Banco Central
-            </a>
-            .
+            A fonte oficial ({sourceNote}) não respondeu agora. Tente de novo em alguns minutos.
           </p>
         )}
         {points && s && (() => {
@@ -107,12 +109,20 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
           const yTicks = niceTicks(yMin, yMax, compact ? 4 : 5);
           const yearStep = compact ? 5 : chart.years > 10 ? 2 : 1;
           const xTicks = points
-            .map((p, i) => ({ i, year: Number(p.month.slice(0, 4)), jan: p.month.endsWith('-01') }))
+            .map((p, i) => ({ i, year: Number(p.month.slice(0, 4)), jan: p.month.endsWith(chart.ibge ? '-03' : '-01') }))
             .filter((t) => t.jan && t.year % yearStep === 0);
           const minI = points.indexOf(s.min);
           const maxI = points.indexOf(s.max);
           const lastI = points.length - 1;
           const h = hover !== null ? points[hover] : null;
+          // Índice do primeiro ponto no mês (ou depois); -1 se o marco está fora do período.
+          const idxOf = (m: string) => {
+            if (m < points[0].month || m > points[lastI].month) return -1;
+            return points.findIndex((p) => p.month >= m);
+          };
+          const marks = MILESTONES.map((ms) => ({ ...ms, a: idxOf(ms.from), b: ms.to ? idxOf(ms.to) : -1 })).filter(
+            (ms) => ms.a >= 0
+          );
 
           const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
             const box = e.currentTarget.getBoundingClientRect();
@@ -155,6 +165,19 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
                 </g>
               )}
 
+              {marks.map((ms) => (
+                <g key={ms.from} className="chart-milestone">
+                  {ms.b > ms.a ? (
+                    <rect x={x(ms.a)} y={pad.t} width={x(ms.b) - x(ms.a)} height={plotH} />
+                  ) : (
+                    <line x1={x(ms.a)} x2={x(ms.a)} y1={pad.t} y2={pad.t + plotH} />
+                  )}
+                  <text x={ms.b > ms.a ? (x(ms.a) + x(ms.b)) / 2 : x(ms.a)} y={pad.t - 8} textAnchor="middle">
+                    {compact ? ms.short : ms.label}
+                  </text>
+                </g>
+              ))}
+
               <path d={area} className="explainer-area" />
               <path d={path} className="chart-line is-nominal" />
 
@@ -180,8 +203,8 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
         })()}
       </div>
       <figcaption>
-        {chart.caption} Fonte: Banco Central do Brasil, série SGS {chart.sgs}.
-        {points && ' Passe o dedo ou o mouse sobre o gráfico para ver cada mês.'}
+        {chart.caption} Fonte: {sourceNote}.
+        {points && ` Passe o dedo ou o mouse sobre o gráfico para ver cada ${chart.ibge ? 'trimestre' : 'mês'}.`}
       </figcaption>
     </figure>
   );
