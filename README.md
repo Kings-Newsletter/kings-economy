@@ -60,9 +60,11 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **Time machine for the real** — at `/economy/maquina-do-tempo`: adjusts any amount for IPCA inflation since July 1994 and compares with the minimum wage.
 - **Brazil by state** — at `/economy/estados`: map of unemployment by state and inflation in the 16 IPCA areas.
 - **My progress and badges** — at `/economy/meu-progresso`, stored only in the reader's browser.
+- **Explore** — at `/economy/explorar`: games, calculators and references grouped on their own page.
 - **Share results** — quizzes and games generate a 1080×1350 image to share or download.
 - **Listen** — explainers read aloud with the device's own voice (Web Speech API).
 - **Newsletter signup** — footer form using King's Newsletter's `/api/subscribe` route.
+- **Mobile** — bottom navigation up to 1080px with five items (Hick's law) and large thumb-zone targets (Fitts's law); "Mais" opens a panel attached to the bar with every other section, so there is no side drawer; card collections become horizontal carousels; topics open inline as an accordion.
 - **Chart milestones** — 2008 crisis, the 2014–2016 recession (Codace/FGV dating), and the pandemic.
 - **Explained calendar** — upcoming Copom meetings (official Central Bank calendar, in `src/data/agenda.ts`) and IBGE releases (IBGE calendar API), with what each one is and what to watch. No forecasts.
 - **"You are the Copom" simulator** — at `/economy/simulador/copom`: eight meetings to bring inflation to target, starting from today's official data or fictional scenarios. A toy model with its assumptions spelled out on the page.
@@ -70,7 +72,7 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **"Economy from scratch" path** — seven short lessons, each with a one-sentence summary, an everyday example, and a quick quiz. Progress is saved in the browser.
 - **Calculators** — personal inflation basket (styled as a receipt), monthly expense under inflation, loan installments (Price table), real interest rate (Fisher equation) with a chart, and Brazil's fiscal framework spending limit.
 - **Inline glossary** — terms such as Selic, IPCA, GDP, and spread open their definition on tap.
-- **Responsive and accessible** — compact app bar and side drawer on phones and tablets, light and dark themes, keyboard navigation, visible focus, and reduced-motion support.
+- **Responsive and accessible** — compact app bar and bottom navigation on phones and tablets, light and dark themes, keyboard navigation, visible focus, and reduced-motion support.
 
 ## Data sources
 
@@ -103,7 +105,7 @@ No value is invented. When a source does not respond, the item is shown as unava
 ├── src/
 │   ├── components/
 │   │   ├── explainer/       # Explainer page, history chart, and quiz
-│   │   ├── layout/          # Header, side drawer, B3 ticker, footer
+│   │   ├── layout/          # Header, bottom navigation, B3 ticker, footer
 │   │   ├── sections/        # Home sections and stock page
 │   │   └── ui/              # Fields, glossary terms, figures, indicator readings
 │   ├── data/                # Editorial content, lessons, and glossary
