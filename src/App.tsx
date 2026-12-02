@@ -22,7 +22,7 @@ import { SectionPage } from './components/pages/SectionPage';
 import { TimeMachine } from './components/pages/TimeMachine';
 import { StatesMap } from './components/pages/StatesMap';
 import { ProgressPage } from './components/pages/ProgressPage';
-import { ExploreSection } from './components/sections/ExploreSection';
+import { ExplorePage } from './components/pages/ExplorePage';
 import { useMarket } from './lib/marketData';
 
 const THEME_KEY = 'ke-theme';
@@ -88,6 +88,8 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
         <StatesMap />
       ) : route.kind === 'progress' ? (
         <ProgressPage />
+      ) : route.kind === 'explore' ? (
+        <ExplorePage />
       ) : route.kind === 'page' ? (
         <SectionPage slug={route.slug} />
       ) : (
@@ -166,7 +168,6 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
           readings={readings}
         />
         <DidacticAndAnalysisSection activeSection={activeSection} onClearSection={clearSection} />
-        <ExploreSection />
       </main>
 
       <Footer />

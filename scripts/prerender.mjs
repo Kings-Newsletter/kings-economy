@@ -185,6 +185,16 @@ await write(
 );
 
 await write(
+  'explorar/index.html',
+  page({
+    path: '/economy/explorar',
+    title: "Explorar: jogos, calculadoras e referências | King's Economy",
+    description:
+      'Os jogos, as calculadoras e as referências do King\'s Economy num lugar só: simulador do Copom, orçamento federal, máquina do tempo do real, mapa por estado e glossário.',
+  })
+);
+
+await write(
   'meu-progresso/index.html',
   page({
     path: '/economy/meu-progresso',
@@ -210,6 +220,7 @@ const urls = [
   { loc: `${SITE_ORIGIN}/economy/simulador/orcamento` },
   { loc: `${SITE_ORIGIN}/economy/maquina-do-tempo` },
   { loc: `${SITE_ORIGIN}/economy/estados` },
+  { loc: `${SITE_ORIGIN}/economy/explorar` },
   ...Object.keys(PAGE_TITLES).map((slug) => ({ loc: `${SITE_ORIGIN}/economy/${slug}` })),
 ];
 await write(
@@ -220,4 +231,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 6 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 7 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);

@@ -5,7 +5,7 @@
     { "source": "/economy/explica", "destination": "/explica/index.html" },
     { "source": "/economy/explica/:slug", "destination": "/explica/:slug/index.html" },
     { "source": "/economy/simulador/:slug", "destination": "/simulador/:slug/index.html" },
-    { "source": "/economy/:page(mercados|no-seu-bolso|dinheiro-publico|glossario|maquina-do-tempo|estados|meu-progresso)", "destination": "/:page/index.html" },
+    { "source": "/economy/:page(mercados|no-seu-bolso|dinheiro-publico|glossario|maquina-do-tempo|estados|meu-progresso|explorar)", "destination": "/:page/index.html" },
     { "source": "/economy", "destination": "/index.html" },
     { "source": "/economy/", "destination": "/index.html" },
     { "source": "/economy/:path*", "destination": "/:path*" }

@@ -19,6 +19,7 @@ export type Route =
   | { kind: 'timeMachine' }
   | { kind: 'states' }
   | { kind: 'progress' }
+  | { kind: 'explore' }
   | { kind: 'page'; slug: PageSlug };
 
 /** Seções que saíram da página inicial e ganharam endereço próprio. */
@@ -42,6 +43,7 @@ export const budgetSimHref = () => `${BASE}simulador/orcamento`;
 export const timeMachineHref = () => `${BASE}maquina-do-tempo`;
 export const statesHref = () => `${BASE}estados`;
 export const progressHref = () => `${BASE}meu-progresso`;
+export const exploreHref = () => `${BASE}explorar`;
 export const pageHref = (slug: PageSlug, hash = '') => `${BASE}${slug}${hash}`;
 
 export const parseRoute = (pathname: string): Route => {
@@ -54,6 +56,7 @@ export const parseRoute = (pathname: string): Route => {
   if (rest === 'maquina-do-tempo') return { kind: 'timeMachine' };
   if (rest === 'estados') return { kind: 'states' };
   if (rest === 'meu-progresso') return { kind: 'progress' };
+  if (rest === 'explorar') return { kind: 'explore' };
   if ((PAGE_SLUGS as readonly string[]).includes(rest)) return { kind: 'page', slug: rest as PageSlug };
   const m = rest.match(/^explica\/([a-z0-9-]+)$/);
   if (m) return { kind: 'explainer', slug: m[1] };

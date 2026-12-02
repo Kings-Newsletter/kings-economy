@@ -4,6 +4,7 @@ import {
   ArrowUp,
   BarChart3,
   BookOpen,
+  Compass,
   CalendarDays,
   CandlestickChart,
   Crown,
@@ -12,15 +13,13 @@ import {
   Megaphone,
   GraduationCap,
   Landmark,
-  Menu,
   Moon,
   Sun,
   Wallet,
-  X,
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
-import { copomSimHref, explainersHref, homeHref, pageHref } from '../../lib/routes';
+import { copomSimHref, explainersHref, exploreHref, homeHref, pageHref } from '../../lib/routes';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -40,6 +39,7 @@ export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }>
   { href: pageHref('mercados'), label: 'Mercados', icon: CandlestickChart },
   { href: pageHref('dinheiro-publico'), label: 'Dinheiro público', icon: Landmark },
   { href: pageHref('glossario'), label: 'Glossário', icon: BookOpen },
+  { href: exploreHref(), label: 'Explorar', icon: Compass },
 ];
 
 // Na pré-renderização fica vazio, para o HTML publicado não carregar a data do build.
@@ -85,8 +85,6 @@ const ReadingProgress: React.FC = () => {
 
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const nextThemeLabel = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
-  const drawerRef = useRef<HTMLDialogElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -94,74 +92,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     updateVisibility();
     window.addEventListener('scroll', updateVisibility, { passive: true });
     return () => window.removeEventListener('scroll', updateVisibility);
-  }, []);
-
-  // Gaveta do menu em telas menores. O <dialog> nativo já prende o foco dentro dela,
-  // deixa o resto da página inerte e fecha com Esc.
-  const openDrawer = () => {
-    const d = drawerRef.current;
-    if (d && !d.open) {
-      d.showModal();
-      document.documentElement.classList.add('drawer-open');
-    }
-  };
-  // Libera a rolagem já no clique: o link do menu precisa rolar a página até a seção.
-  const closeDrawer = () => {
-    document.documentElement.classList.remove('drawer-open');
-    drawerRef.current?.close();
-  };
-
-  // Links da gaveta: fecha primeiro e só depois navega. Se o navegador seguisse o link de
-  // dentro do <dialog> que está fechando, ele atualizaria o endereço sem rolar até a seção.
-  const goFromDrawer = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    closeDrawer();
-    setTimeout(() => {
-      // Fora da página inicial o link é um endereço completo: navega normalmente.
-      if (!href.startsWith('#')) {
-        window.location.href = href;
-        return;
-      }
-      if (window.location.hash === href) {
-        document.getElementById(href.slice(1))?.scrollIntoView();
-      } else {
-        window.location.hash = href;
-      }
-    }, 0);
-  };
-
-  // A barra inferior do celular abre a mesma gaveta.
-  useEffect(() => {
-    const open = () => openDrawer();
-    window.addEventListener('ke:open-menu', open);
-    return () => window.removeEventListener('ke:open-menu', open);
-  }, []);
-
-  useEffect(() => {
-    const d = drawerRef.current;
-    if (!d) return;
-    const onClose = () => {
-      document.documentElement.classList.remove('drawer-open');
-      toggleRef.current?.focus({ preventScroll: true });
-    };
-    // Clique no fundo escurecido (fora do painel) fecha a gaveta.
-    const onClick = (e: MouseEvent) => {
-      if (e.target === d) d.close();
-    };
-    // Se a tela crescer com a gaveta aberta, ela fecha sozinha.
-    const wide = window.matchMedia('(min-width: 1081px)');
-    const onWide = () => wide.matches && d.open && d.close();
-    d.addEventListener('close', onClose);
-    d.addEventListener('click', onClick);
-    wide.addEventListener('change', onWide);
-    window.addEventListener('hashchange', closeDrawer);
-    return () => {
-      d.removeEventListener('close', onClose);
-      d.removeEventListener('click', onClick);
-      wide.removeEventListener('change', onWide);
-      window.removeEventListener('hashchange', closeDrawer);
-    };
   }, []);
 
   const themeIcon = theme === 'dark' ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />;
@@ -210,19 +140,8 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       </header>
 
       <div className="sticky-bar">
-        {/* Barra compacta de telas menores: menu, marca e tema. */}
+        {/* Barra compacta de telas menores: marca e tema. A navegação fica na barra inferior. */}
         <div className="wrap appbar">
-          <button
-            ref={toggleRef}
-            type="button"
-            className="appbar-button"
-            onClick={openDrawer}
-            aria-label="Abrir menu"
-            aria-haspopup="dialog"
-            aria-controls="menu-gaveta"
-          >
-            <Menu aria-hidden="true" size={22} />
-          </button>
           <a className="appbar-brand" href={homeHref('#topo')} translate="no">
             <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.7} />
             <span>King&apos;s Economy</span>
@@ -257,36 +176,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
         <StockTicker />
         <ReadingProgress />
       </div>
-
-      <dialog ref={drawerRef} id="menu-gaveta" className="drawer" aria-labelledby="drawer-title">
-        <div className="drawer-panel">
-          <div className="drawer-head">
-            <p id="drawer-title" className="drawer-brand" translate="no">
-              <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.7} />
-              King&apos;s Economy
-            </p>
-            <button type="button" className="appbar-button" onClick={closeDrawer} aria-label="Fechar menu">
-              <X aria-hidden="true" size={22} />
-            </button>
-          </div>
-          <p className="drawer-date">{today}</p>
-
-          <nav aria-label="Seções do portal, menu">
-            <ul className="drawer-links">
-              {NAV_LINKS.map(({ href, label, icon: Icon }) => (
-                <li key={href}>
-                  <a href={homeHref(href)} onClick={(e) => goFromDrawer(e, homeHref(href))}>
-                    <span className="drawer-icon" aria-hidden="true">
-                      <Icon size={18} strokeWidth={1.9} />
-                    </span>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </dialog>
 
       {showBackToTop && (
         <button

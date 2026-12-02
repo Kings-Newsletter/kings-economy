@@ -60,10 +60,11 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Máquina do tempo do real** — em `/economy/maquina-do-tempo`: corrige qualquer valor pelo IPCA desde julho de 1994 e compara com o salário mínimo.
 - **Brasil por estado** — em `/economy/estados`: mapa com o desemprego de cada estado (PNAD trimestral) e a inflação nas 16 áreas do IPCA, comparados com o Brasil.
 - **Meu progresso e selos** — em `/economy/meu-progresso`: trilha, explicadores, testes e jogos concluídos, com 11 selos. Tudo fica só no navegador do leitor.
+- **Explorar** — em `/economy/explorar`: jogos, calculadoras e referências agrupados numa página própria.
 - **Compartilhar resultados** — testes, simulador do Copom, jogo do orçamento e máquina do tempo geram uma imagem 1080×1350 para as redes (ou baixam o arquivo).
 - **Ouvir o explicador** — leitura em voz alta com a voz do próprio aparelho (Web Speech API).
 - **Inscrição na newsletter** — formulário no rodapé que usa a rota `/api/subscribe` da King's Newsletter (funciona sob kingsnewsletter.com).
-- **Celular** — barra de navegação inferior com cinco itens (lei de Hick) e alvos grandes na zona do polegar (lei de Fitts); indicadores, "Saiu o dado", agenda, explicadores e atalhos viram carrosséis horizontais; em Temas, o conteúdo abre logo abaixo do tema tocado.
+- **Celular** — barra de navegação inferior até 1080 px, com cinco itens (lei de Hick) e alvos grandes na zona do polegar (lei de Fitts); o "Mais" abre um painel colado à barra com as outras seções, sem menu lateral; indicadores, "Saiu o dado", agenda, explicadores e atalhos viram carrosséis horizontais; em Temas, o conteúdo abre logo abaixo do tema tocado.
 - **Marcos nos gráficos** — crise de 2008, recessão de 2014–2016 (datação do Codace/FGV) e pandemia nos gráficos de 20 anos.
 - **Agenda explicada** — próximas reuniões do Copom (calendário oficial do BC, em `src/data/agenda.ts`) e divulgações do IBGE (API de calendário do IBGE), com o que é e o que observar em cada uma. Sem previsões.
 - **Simulador "Você é o Copom"** — em `/economy/simulador/copom`: oito reuniões para levar a inflação à meta, partindo dos dados oficiais de hoje ou de cenários fictícios. Modelo de brinquedo com as suposições escritas na página.
@@ -71,7 +72,7 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Trilha "Economia do zero"** — sete lições curtas, cada uma com resumo em uma frase, exemplo do dia a dia e um teste rápido. O progresso fica salvo no navegador.
 - **Calculadoras** — inflação da sua cesta (em formato de cupom fiscal), despesa mensal com inflação, parcela de financiamento (Tabela Price), juro real (equação de Fisher) com gráfico e limite de gastos do arcabouço fiscal.
 - **Glossário no texto** — termos como Selic, IPCA, PIB e spread abrem a definição ao tocar.
-- **Responsivo e acessível** — barra compacta e menu lateral no celular e no tablet, temas claro e escuro, navegação por teclado, foco visível e respeito à preferência de reduzir movimento.
+- **Responsivo e acessível** — barra compacta e navegação inferior no celular e no tablet, temas claro e escuro, navegação por teclado, foco visível e respeito à preferência de reduzir movimento.
 
 ## Fontes de dados
 
@@ -104,7 +105,7 @@ Nenhum valor é inventado. Quando uma fonte não responde, o item aparece como i
 ├── src/
 │   ├── components/
 │   │   ├── explainer/       # Página do explicador, gráfico histórico e teste
-│   │   ├── layout/          # Cabeçalho, menu lateral, faixa da B3, rodapé
+│   │   ├── layout/          # Cabeçalho, barra inferior, faixa da B3, rodapé
 │   │   ├── sections/        # Seções da página inicial e página da ação
 │   │   └── ui/              # Campos, termos do glossário, figuras, leituras de indicadores
 │   ├── data/                # Conteúdo editorial, explicadores, lições e glossário
