@@ -368,7 +368,8 @@ main:focus {
   }
 }
 
-.chip[aria-pressed='true'] {
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'] {
   background: var(--destaque);
   border-color: var(--destaque);
   color: var(--sobre-destaque);
@@ -5852,4 +5853,426 @@ h3 {
   .tm-form .tm-field:first-child {
     grid-column: 1 / -1;
   }
+}
+
+/* Marcos históricos nos gráficos (crise de 2008, recessão 2014–2016, pandemia). */
+.chart-milestone rect {
+  fill: color-mix(in srgb, var(--tinta) 6%, transparent);
+}
+
+.chart-milestone line {
+  stroke: var(--linha-forte);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chart-milestone text {
+  fill: var(--tinta-suave);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* ---------- Mapa por estado ---------- */
+
+.map-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.map-figure {
+  margin: 0;
+}
+
+.map-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-state {
+  outline: none;
+  stroke: var(--papel);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: opacity var(--dur-rapida) ease;
+}
+
+.map-state:focus-visible {
+  outline: none;
+  stroke: var(--tinta);
+  stroke-width: 2.5;
+}
+
+.map-state.is-selected {
+  stroke: var(--tinta);
+  stroke-width: 2.5;
+}
+
+@media (hover: hover) {
+  .map-state:hover {
+    opacity: 0.8;
+  }
+}
+
+.bin--1 {
+  fill: color-mix(in srgb, var(--tinta) 10%, var(--papel));
+  background: color-mix(in srgb, var(--tinta) 10%, var(--papel));
+}
+
+.bin-0 {
+  fill: color-mix(in srgb, var(--destaque) 18%, var(--papel));
+  background: color-mix(in srgb, var(--destaque) 18%, var(--papel));
+}
+
+.bin-1 {
+  fill: color-mix(in srgb, var(--destaque) 36%, var(--papel));
+  background: color-mix(in srgb, var(--destaque) 36%, var(--papel));
+}
+
+.bin-2 {
+  fill: color-mix(in srgb, var(--destaque) 56%, var(--papel));
+  background: color-mix(in srgb, var(--destaque) 56%, var(--papel));
+}
+
+.bin-3 {
+  fill: color-mix(in srgb, var(--destaque) 76%, var(--papel));
+  background: color-mix(in srgb, var(--destaque) 76%, var(--papel));
+}
+
+.bin-4 {
+  fill: var(--destaque);
+  background: var(--destaque);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-swatch {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.map-detail {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.map-detail h3 {
+  font-size: 1.375rem;
+}
+
+.map-detail-value {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainer-block .map-detail p {
+  font-size: 0.9688rem;
+}
+
+.explainer-block .map-detail .map-detail-value {
+  font-size: 2.5rem;
+}
+
+.map-detail-sub {
+  color: var(--tinta-suave);
+}
+
+.map-ranking {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.map-ranking li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.2fr) 2fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.map-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  overflow: hidden;
+}
+
+.map-bar span {
+  display: block;
+  height: 100%;
+  background: var(--destaque);
+}
+
+.map-ranking strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Meu progresso ---------- */
+
+.progress-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  border-radius: var(--raio);
+  background: var(--papel-aula);
+}
+
+.progress-ring {
+  --p: 0;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--destaque) calc(var(--p) * 1%), color-mix(in srgb, var(--tinta) 10%, transparent) 0);
+}
+
+.progress-ring span {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 50%;
+  background: var(--papel-aula);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.progress-hero-title {
+  font-weight: 700;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px dashed var(--linha-forte);
+  border-radius: var(--raio);
+  color: var(--tinta-suave);
+}
+
+.badge.is-earned {
+  border-style: solid;
+  border-color: var(--ambar);
+  background: var(--ambar-claro);
+  color: var(--tinta);
+}
+
+.badge-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+}
+
+.badge.is-earned .badge-icon {
+  background: var(--ambar);
+  color: var(--papel);
+}
+
+.badge-body {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.badge-body strong {
+  font-size: 1rem;
+}
+
+.progress-list {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.progress-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  color: var(--tinta-suave);
+}
+
+.progress-list li.is-done svg {
+  color: var(--destaque);
+}
+
+.progress-list a {
+  font-weight: 700;
+}
+
+.progress-note {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 620px) {
+  .badge-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.share-note {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  align-self: center;
+}
+
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.listen small {
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Inscrição na newsletter (rodapé) ---------- */
+
+.subscribe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  align-items: center;
+  margin-bottom: 2.75rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.subscribe h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.subscribe-text p {
+  color: #c9dbd5;
+}
+
+.subscribe-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.subscribe-form input {
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--raio);
+  background: #fff;
+  color: #0f1f1c;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.subscribe-form .button-primary {
+  background: #f5c518;
+  border-color: #f5c518;
+  color: #06231f;
+}
+
+.subscribe-status,
+.subscribe-legal {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+
+.subscribe-status:empty {
+  display: none;
+}
+
+.subscribe-status.is-ok {
+  color: #f5c518;
+  font-weight: 700;
+}
+
+.subscribe-status.is-error {
+  color: #ffb4a8;
+}
+
+.subscribe-legal {
+  color: #9fb8b1;
+}
+
+.subscribe-legal a {
+  color: #e3eeea;
+}
+
+@media (max-width: 760px) {
+  .subscribe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .subscribe-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O mapa pede mais largura que a coluna de leitura. */
+.map-page .explainer-wrap {
+  max-width: 64rem;
 }

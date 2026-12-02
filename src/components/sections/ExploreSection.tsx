@@ -1,7 +1,7 @@
 import React from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight, BookOpen, CandlestickChart, Compass, Gavel, Hourglass, Landmark, Scale, Wallet } from 'lucide-react';
-import { budgetSimHref, copomSimHref, pageHref, timeMachineHref } from '../../lib/routes';
+import { ArrowRight, Award, BookOpen, CandlestickChart, Compass, Gavel, Hourglass, Landmark, MapPinned, Scale, Wallet } from 'lucide-react';
+import { budgetSimHref, copomSimHref, pageHref, progressHref, statesHref, timeMachineHref } from '../../lib/routes';
 import { SectionHead } from '../ui/RangeField';
 
 const ITEMS: Array<{ href: () => string; icon: LucideIcon; title: string; text: string; tag?: string }> = [
@@ -16,6 +16,13 @@ const ITEMS: Array<{ href: () => string; icon: LucideIcon; title: string; text: 
     icon: Hourglass,
     title: 'Máquina do tempo do real',
     text: 'Quanto valeria hoje um dinheiro de 1994, 2002 ou 2010? Corrija pela inflação e compare com o salário mínimo.',
+    tag: 'Novo',
+  },
+  {
+    href: () => statesHref(),
+    icon: MapPinned,
+    title: 'Brasil por estado',
+    text: 'Mapa com o desemprego de cada estado e a inflação nas áreas pesquisadas pelo IBGE.',
     tag: 'Novo',
   },
   {
@@ -49,6 +56,12 @@ const ITEMS: Array<{ href: () => string; icon: LucideIcon; title: string; text: 
     icon: BookOpen,
     title: 'Glossário',
     text: 'Os termos do noticiário econômico em uma frase, com exemplo do dia a dia.',
+  },
+  {
+    href: () => progressHref(),
+    icon: Award,
+    title: 'Meu progresso',
+    text: 'O que você já leu, testou e jogou, e os selos que conquistou.',
   },
 ];
 

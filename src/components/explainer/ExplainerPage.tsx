@@ -23,7 +23,9 @@ import { HistoryChart } from './HistoryChart';
 import { ExplainerQuiz } from './ExplainerQuiz';
 import { ExplainerCard, LEVELS, useDoneExplainers } from './ExplainerCard';
 import { NextEvent } from './NextEvent';
+import { markExplainerRead } from '../../lib/progress';
 import { LatestRelease } from './LatestRelease';
+import { ListenButton } from './ListenButton';
 import type { AgendaKind } from '../../data/agenda';
 
 /** Evento da agenda ligado a cada explicador. */
@@ -55,6 +57,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
   const done = useDoneExplainers();
   useEffect(() => {
     document.title = e ? `${e.title} | King's Economy` : "Explicador não encontrado | King's Economy";
+    if (e) markExplainerRead(e.slug);
   }, [e]);
   if (!e) return <ExplainerNotFound />;
 
@@ -85,6 +88,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
           </p>
           <h1>{e.title}</h1>
           <p className="explainer-updated">Revisado em {e.updatedAt}</p>
+          <ListenButton explainer={e} />
         </header>
 
         <OneSentence>{e.oneLiner.charAt(0).toLowerCase() + e.oneLiner.slice(1)}</OneSentence>

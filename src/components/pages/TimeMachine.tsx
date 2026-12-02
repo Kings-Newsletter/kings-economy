@@ -5,6 +5,8 @@ import { useWidth } from '../../lib/useWidth';
 import { brl } from '../../lib/format';
 import { explainerHref, homeHref, pageHref } from '../../lib/routes';
 import { OneSentence } from '../ui/RangeField';
+import { recordGame } from '../../lib/progress';
+import { ShareButton } from '../ui/ShareButton';
 import { Skeleton } from '../ui/Skeleton';
 
 const MONTHS = [
@@ -118,6 +120,11 @@ export const TimeMachine: React.FC = () => {
     return pts[pts.length - 1] ?? null;
   }, [wage]);
   const wageThen = wage.status === 'ok' ? wage.data.find((p) => p.month === start) ?? null : null;
+
+  const hasResult = Boolean(result);
+  useEffect(() => {
+    if (hasResult) recordGame((g) => ({ ...g, timeMachine: true }));
+  }, [hasResult]);
 
   const setPreset = (m: string) => {
     setYear(Number(m.slice(0, 4)));
@@ -243,6 +250,17 @@ export const TimeMachine: React.FC = () => {
                 </div>
               )}
               {result.path.length > 2 && <ErosionChart path={result.path} />}
+              <div className="sim-actions">
+                <ShareButton
+                  card={{
+                    kicker: 'Máquina do tempo do real',
+                    big: brl(amount * result.factor, 2),
+                    detail: `é quanto valem hoje ${brl(amount, 2)} de ${longMonth(start)}. A inflação do período foi de ${pct((result.factor - 1) * 100)}.`,
+                    path: '/economy/maquina-do-tempo',
+                    fileName: 'kings-economy-maquina-do-tempo',
+                  }}
+                />
+              </div>
             </div>
           )}
         </section>

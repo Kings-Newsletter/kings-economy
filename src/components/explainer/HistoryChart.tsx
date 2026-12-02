@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useWidth } from '../../lib/useWidth';
+import { MILESTONES } from '../../data/milestones';
 import type { ExplainerChart } from '../../data/explainers';
 import { brl, pct } from '../../lib/format';
 import { monthName as monthLabel, quarterName, useIbgeQuarterly, useSgsHistory, type MonthPoint } from '../../lib/sgsHistory';
@@ -54,7 +55,7 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
 
   const compact = width < 560;
   const height = compact ? 230 : 300;
-  const pad = { l: compact ? 48 : 60, r: 14, t: 14, b: 30 };
+  const pad = { l: compact ? 48 : 60, r: 14, t: 30, b: 30 };
   const plotW = width - pad.l - pad.r;
   const plotH = height - pad.t - pad.b;
 
@@ -114,6 +115,14 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
           const maxI = points.indexOf(s.max);
           const lastI = points.length - 1;
           const h = hover !== null ? points[hover] : null;
+          // Índice do primeiro ponto no mês (ou depois); -1 se o marco está fora do período.
+          const idxOf = (m: string) => {
+            if (m < points[0].month || m > points[lastI].month) return -1;
+            return points.findIndex((p) => p.month >= m);
+          };
+          const marks = MILESTONES.map((ms) => ({ ...ms, a: idxOf(ms.from), b: ms.to ? idxOf(ms.to) : -1 })).filter(
+            (ms) => ms.a >= 0
+          );
 
           const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
             const box = e.currentTarget.getBoundingClientRect();
@@ -155,6 +164,19 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
                   </text>
                 </g>
               )}
+
+              {marks.map((ms) => (
+                <g key={ms.from} className="chart-milestone">
+                  {ms.b > ms.a ? (
+                    <rect x={x(ms.a)} y={pad.t} width={x(ms.b) - x(ms.a)} height={plotH} />
+                  ) : (
+                    <line x1={x(ms.a)} x2={x(ms.a)} y1={pad.t} y2={pad.t + plotH} />
+                  )}
+                  <text x={ms.b > ms.a ? (x(ms.a) + x(ms.b)) / 2 : x(ms.a)} y={pad.t - 8} textAnchor="middle">
+                    {compact ? ms.short : ms.label}
+                  </text>
+                </g>
+              ))}
 
               <path d={area} className="explainer-area" />
               <path d={path} className="chart-line is-nominal" />

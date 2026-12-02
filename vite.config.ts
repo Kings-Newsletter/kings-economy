@@ -9,6 +9,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/economy/',
   plugins: [react()],
+  // O mapa vem como ESM sem "type": "module"; empacotado, roda também na pré-renderização.
+  ssr: { noExternal: ['@svg-maps/brazil'] },
   server: {
     port: 5173,
     open: false,

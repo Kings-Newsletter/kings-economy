@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Eye, Lock, RotateCcw, Scale, Trophy, Unlock } fr
 import { BUDGET_GDP_SHARE, BUDGET_GROUPS, BUDGET_SOURCE, BUDGET_TOTAL, BUDGET_YEAR } from '../../data/budget';
 import { homeHref, pageHref } from '../../lib/routes';
 import { OneSentence } from '../ui/RangeField';
+import { recordBudget } from '../../lib/progress';
+import { ShareButton } from '../ui/ShareButton';
 
 const fmtPct = (v: number) => `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 const fmtBi = (v: number) => `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} bi`;
@@ -127,7 +129,14 @@ export const BudgetGame: React.FC = () => {
           </ul>
 
           {!revealed ? (
-            <button type="button" className="button button-primary" onClick={() => setRevealed(true)}>
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => {
+                setRevealed(true);
+                recordBudget(score);
+              }}
+            >
               <Eye aria-hidden="true" size={18} /> Revelar os números oficiais
             </button>
           ) : (
@@ -139,6 +148,15 @@ export const BudgetGame: React.FC = () => {
                     {score}% de acerto: {v.title}
                   </h3>
                   <p>{v.text}</p>
+                  <ShareButton
+                    card={{
+                      kicker: 'Adivinhe o orçamento federal',
+                      big: `${score}% de acerto`,
+                      detail: `${v.title}. Só ${fmtPct(freePct)} do orçamento federal fica fora das despesas obrigatórias. Quanto você acerta?`,
+                      path: '/economy/simulador/orcamento',
+                      fileName: 'kings-economy-orcamento',
+                    }}
+                  />
                 </div>
               </div>
 

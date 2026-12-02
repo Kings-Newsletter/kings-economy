@@ -19,6 +19,8 @@ import { CopomSimulator } from './components/sim/CopomSimulator';
 import { BudgetGame } from './components/sim/BudgetGame';
 import { SectionPage } from './components/pages/SectionPage';
 import { TimeMachine } from './components/pages/TimeMachine';
+import { StatesMap } from './components/pages/StatesMap';
+import { ProgressPage } from './components/pages/ProgressPage';
 import { ExploreSection } from './components/sections/ExploreSection';
 import { useMarket } from './lib/marketData';
 
@@ -75,6 +77,10 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
         <BudgetGame />
       ) : route.kind === 'timeMachine' ? (
         <TimeMachine />
+      ) : route.kind === 'states' ? (
+        <StatesMap />
+      ) : route.kind === 'progress' ? (
+        <ProgressPage />
       ) : route.kind === 'page' ? (
         <SectionPage slug={route.slug} />
       ) : (
