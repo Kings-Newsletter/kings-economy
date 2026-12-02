@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CircleCheck, Circle, Lock, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CircleCheck, Circle, Flame, Lock, Trophy } from 'lucide-react';
 import { BASIC_LESSONS } from '../../data/basics';
 import { EXPLAINERS } from '../../data/explainers';
 import { badges, clearProgress, readProgress, type Progress } from '../../lib/progress';
 import { budgetSimHref, copomSimHref, explainerHref, homeHref, statesHref, timeMachineHref } from '../../lib/routes';
 
-const EMPTY: Progress = { lessons: [], quizzes: {}, read: [], games: {} };
+const EMPTY: Progress = {
+  lessons: [],
+  quizzes: {},
+  read: [],
+  games: {},
+  daily: { streak: 0, best: 0, answered: 0, correct: 0 },
+};
 
 export const ProgressPage: React.FC = () => {
   const [p, setP] = useState<Progress>(EMPTY);
@@ -67,6 +73,36 @@ export const ProgressPage: React.FC = () => {
           </div>
         </div>
 
+        <section className="explainer-block" aria-labelledby="diaria-prog">
+          <h2 id="diaria-prog">
+            <span className="explainer-block-icon">
+              <Flame aria-hidden="true" size={20} strokeWidth={1.9} />
+            </span>
+            Pergunta do dia
+          </h2>
+          <dl className="daily-stats">
+            <div>
+              <dt>Sequência atual</dt>
+              <dd>{p.daily.streak} {p.daily.streak === 1 ? 'dia' : 'dias'}</dd>
+            </div>
+            <div>
+              <dt>Recorde</dt>
+              <dd>{p.daily.best} {p.daily.best === 1 ? 'dia' : 'dias'}</dd>
+            </div>
+            <div>
+              <dt>Acertos</dt>
+              <dd>
+                {p.daily.correct} de {p.daily.answered}
+              </dd>
+            </div>
+          </dl>
+          <p className="explainer-related-more">
+            <a href={homeHref('#pergunta-do-dia')}>
+              Responder a de hoje <ArrowRight aria-hidden="true" size={16} />
+            </a>
+          </p>
+        </section>
+
         <section className="explainer-block" aria-labelledby="selos">
           <h2 id="selos">
             <span className="explainer-block-icon">
@@ -98,7 +134,7 @@ export const ProgressPage: React.FC = () => {
               return (
                 <li key={l.id} className={ok ? 'is-done' : ''}>
                   {ok ? <CircleCheck aria-hidden="true" size={18} /> : <Circle aria-hidden="true" size={18} />}
-                  <a href={homeHref('#do-zero')}>{l.title}</a>
+                  <a href={homeHref(`#licao-${l.id}`)}>{l.title}</a>
                   <span className="sr-only">{ok ? '(concluída)' : '(pendente)'}</span>
                 </li>
               );

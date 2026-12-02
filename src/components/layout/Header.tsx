@@ -1,25 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
 import {
   ArrowUp,
-  BarChart3,
-  BookOpen,
-  Compass,
-  CalendarDays,
-  CandlestickChart,
   Crown,
-  FileText,
-  Gavel,
-  Megaphone,
-  GraduationCap,
-  Landmark,
   Moon,
+  Search,
   Sun,
-  Wallet,
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
-import { copomSimHref, explainersHref, exploreHref, homeHref, pageHref } from '../../lib/routes';
+import { homeHref } from '../../lib/routes';
+import { NAV_LINKS } from '../../lib/nav';
+import { SearchDialog } from './SearchDialog';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -28,19 +19,7 @@ interface HeaderProps {
   onToggleTheme: () => void;
 }
 
-export const NAV_LINKS: Array<{ href: string; label: string; icon: LucideIcon }> = [
-  { href: '#saiu-o-dado', label: 'Saiu o dado', icon: Megaphone },
-  { href: '#agenda', label: 'Agenda', icon: CalendarDays },
-  { href: '#do-zero', label: 'Do zero', icon: GraduationCap },
-  { href: '#indicadores', label: 'Indicadores', icon: BarChart3 },
-  { href: explainersHref(), label: 'Explicadores', icon: FileText },
-  { href: copomSimHref(), label: 'Simulador', icon: Gavel },
-  { href: pageHref('no-seu-bolso'), label: 'No seu bolso', icon: Wallet },
-  { href: pageHref('mercados'), label: 'Mercados', icon: CandlestickChart },
-  { href: pageHref('dinheiro-publico'), label: 'Dinheiro público', icon: Landmark },
-  { href: pageHref('glossario'), label: 'Glossário', icon: BookOpen },
-  { href: exploreHref(), label: 'Explorar', icon: Compass },
-];
+export { NAV_LINKS };
 
 // Na pré-renderização fica vazio, para o HTML publicado não carregar a data do build.
 const today =
@@ -86,6 +65,24 @@ const ReadingProgress: React.FC = () => {
 export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   const nextThemeLabel = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Atalhos da busca: "/" (fora de campos de texto) e Ctrl+K ou ⌘K.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      const typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        setSearchOpen(true);
+      } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const updateVisibility = () => setShowBackToTop(window.scrollY > 400);
@@ -116,6 +113,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       <div className="masthead-topbar">
         <div className="wrap masthead-top">
           <p className="masthead-date">{today}</p>
+          <button type="button" className="theme-toggle search-toggle" onClick={() => setSearchOpen(true)} aria-haspopup="dialog">
+            <Search aria-hidden="true" size={16} />
+            <span>Buscar</span>
+            <kbd aria-hidden="true">/</kbd>
+          </button>
           <button
             type="button"
             className="theme-toggle"
@@ -149,6 +151,15 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
           <button
             type="button"
             className="appbar-button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Buscar"
+            aria-haspopup="dialog"
+          >
+            <Search aria-hidden="true" size={20} />
+          </button>
+          <button
+            type="button"
+            className="appbar-button"
             onClick={onToggleTheme}
             aria-label={nextThemeLabel}
             title={nextThemeLabel}
@@ -161,21 +172,31 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
         <nav className="section-nav" aria-label="Seções do portal">
           <div className="wrap">
             <ul>
-              {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+              {/* Só texto: com onze seções, ícone e texto não cabem na largura do conteúdo. */}
+              {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <a href={homeHref(href)}>
-                    <Icon aria-hidden="true" size={16} strokeWidth={1.9} />
-                    {label}
-                  </a>
+                  <a href={homeHref(href)}>{label}</a>
                 </li>
               ))}
             </ul>
+            <button
+              type="button"
+              className="section-nav-search"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Buscar"
+              title="Buscar (/)"
+              aria-haspopup="dialog"
+            >
+              <Search aria-hidden="true" size={18} strokeWidth={2} />
+            </button>
           </div>
         </nav>
 
         <StockTicker />
         <ReadingProgress />
       </div>
+
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {showBackToTop && (
         <button

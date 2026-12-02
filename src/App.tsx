@@ -23,6 +23,7 @@ import { TimeMachine } from './components/pages/TimeMachine';
 import { StatesMap } from './components/pages/StatesMap';
 import { ProgressPage } from './components/pages/ProgressPage';
 import { ExplorePage } from './components/pages/ExplorePage';
+import { DailyQuestion } from './components/sections/DailyQuestion';
 import { useMarket } from './lib/marketData';
 
 const THEME_KEY = 'ke-theme';
@@ -140,6 +141,35 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
     }
   }, [subPage, stockSymbol, hash]);
 
+  // "#licao-<id>" abre aquela lição da trilha e rola até ela (links da pergunta do dia,
+  // da busca e da página de progresso).
+  useEffect(() => {
+    if (!hash.startsWith('#licao-')) return;
+    const index = BASIC_LESSONS.findIndex((l) => l.id === hash.slice(7));
+    if (index < 0) return;
+    openLesson(index);
+    // As seções de cima carregam dados e mudam de altura depois que a página abre: alinha de
+    // novo algumas vezes, até o leitor mexer na página por conta própria.
+    let userMoved = false;
+    const stop = () => {
+      userMoved = true;
+    };
+    const align = () => !userMoved && document.getElementById('do-zero')?.scrollIntoView();
+    const opts = { passive: true, once: true } as const;
+    window.addEventListener('wheel', stop, opts);
+    window.addEventListener('touchstart', stop, opts);
+    window.addEventListener('keydown', stop, { once: true });
+    requestAnimationFrame(align);
+    const timers = [400, 1000, 2000].map((ms) => setTimeout(align, ms));
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash]);
+
   if (stockSymbol) {
     return (
       <>
@@ -158,6 +188,7 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
 
       <main id="main" tabIndex={-1}>
         <HeroSection onOpenLesson={openLesson} />
+        <DailyQuestion />
         <ReleasesSection />
         <AgendaSection />
         <BasicsTrail lessonIndex={lessonIndex} onLessonChange={openLesson} />

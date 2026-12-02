@@ -61,6 +61,8 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Brasil por estado** — em `/economy/estados`: mapa com o desemprego de cada estado (PNAD trimestral) e a inflação nas 16 áreas do IPCA, comparados com o Brasil.
 - **Meu progresso e selos** — em `/economy/meu-progresso`: trilha, explicadores, testes e jogos concluídos, com 11 selos. Tudo fica só no navegador do leitor.
 - **Explorar** — em `/economy/explorar`: jogos, calculadoras e referências agrupados numa página própria.
+- **Pergunta do dia** — uma pergunta por dia na página inicial, a mesma para todo mundo, tirada dos testes dos explicadores e da trilha; conta a sequência de dias do leitor (com dois selos novos) e fica só no navegador.
+- **Busca** — lupa na barra do topo, tecla `/` ou Ctrl+K: procura em explicadores, glossário, lições, indicadores e páginas, tudo no navegador; resultados do glossário abrem a página já filtrada (`?q=`).
 - **Compartilhar resultados** — testes, simulador do Copom, jogo do orçamento e máquina do tempo geram uma imagem 1080×1350 para as redes (ou baixam o arquivo).
 - **Ouvir o explicador** — leitura em voz alta com a voz do próprio aparelho (Web Speech API).
 - **Inscrição na newsletter** — formulário no rodapé que usa a rota `/api/subscribe` da King's Newsletter (funciona sob kingsnewsletter.com).

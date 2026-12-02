@@ -5,6 +5,7 @@
  */
 import { BASIC_LESSONS } from '../data/basics';
 import { EXPLAINERS } from '../data/explainers';
+import { clearDaily, dailyStats, readDaily, type DailyStats } from './daily';
 
 const LESSONS_KEY = 'ke-licoes-concluidas';
 const QUIZ_KEY = 'ke-explicadores-v1';
@@ -61,6 +62,7 @@ export interface Progress {
   quizzes: Record<string, number>;
   read: string[];
   games: GamesRecord;
+  daily: DailyStats;
 }
 
 export const readProgress = (): Progress => {
@@ -72,10 +74,12 @@ export const readProgress = (): Progress => {
     quizzes: quizzes && typeof quizzes === 'object' ? (quizzes as Record<string, number>) : {},
     read: Array.isArray(read) ? read.filter((v): v is string => typeof v === 'string') : [],
     games: readJson<GamesRecord>(GAMES_KEY, {}),
+    daily: dailyStats(readDaily()),
   };
 };
 
 export const clearProgress = () => {
+  clearDaily();
   for (const k of [LESSONS_KEY, QUIZ_KEY, READ_KEY, GAMES_KEY]) {
     try {
       localStorage.removeItem(k);
@@ -108,6 +112,8 @@ export const badges = (p: Progress): Badge[] => {
     { id: 'pouso-suave', title: 'Pouso suave', how: 'Leve a inflação ao centro da meta no simulador sem estragar o emprego.', earned: p.games.copomBest === 'great' },
     { id: 'tesouro', title: 'Analista do Tesouro', how: 'Acerte 90% ou mais no jogo do orçamento.', earned: (p.games.budgetBest ?? 0) >= 90 },
     { id: 'viajante', title: 'Viajante do tempo', how: 'Use a máquina do tempo do real.', earned: Boolean(p.games.timeMachine) },
+    { id: 'constante', title: 'Constante', how: 'Responda a pergunta do dia 3 dias seguidos.', earned: p.daily.best >= 3 },
+    { id: 'habito', title: 'Hábito de leitor', how: 'Responda a pergunta do dia 7 dias seguidos.', earned: p.daily.best >= 7 },
     { id: 'volta-ao-brasil', title: 'Volta ao Brasil', how: 'Compare um estado no mapa do Brasil.', earned: Boolean(p.games.statesMap) },
   ];
 };
