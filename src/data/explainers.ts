@@ -15,8 +15,10 @@
 import type { EconomicSectionId } from '../types/economy';
 
 export interface ExplainerChart {
-  /** Código da série no SGS do Banco Central (sempre mensal). */
-  sgs: number;
+  /** Código da série mensal no SGS do Banco Central. */
+  sgs?: number;
+  /** Ou: série trimestral do IBGE (API de agregados). */
+  ibge?: { table: number; variable: number; classification: string };
   /** Anos de histórico mostrados. */
   years: number;
   label: string;
@@ -393,6 +395,175 @@ export const EXPLAINERS: Explainer[] = [
     ],
     related: ['inflacao-pessoal', 'selic'],
     updatedAt: '01/12/2026',
+  },
+  {
+    slug: 'pib',
+    sectionId: 'pib-atividade',
+    level: 'Iniciante',
+    readingMinutes: 5,
+    title: 'PIB: o que mede, o que não mede e por que ele importa',
+    description:
+      'O PIB soma tudo o que o país produz. Entenda como o IBGE calcula, o que é recessão técnica e por que PIB crescendo não quer dizer que todo mundo melhorou.',
+    oneLiner:
+      'O PIB é a soma de tudo o que o país produz em bens e serviços num período; quando ele cresce, a economia gerou mais renda, mas isso não diz como essa renda foi dividida.',
+    analogy: {
+      title: 'Pense no faturamento de uma padaria',
+      paragraphs: [
+        'O PIB é como o faturamento de uma padaria gigante chamada Brasil: soma o pão, o café, o corte de cabelo do vizinho, a soja exportada e a consulta no posto de saúde. Para não contar duas vezes, entra só o valor que cada etapa acrescentou: o trigo não é somado de novo dentro do pão.',
+        'Saber que o faturamento subiu é bom sinal, mas não diz se o padeiro, o caixa e o dono ganharam igual. Para isso existem outros números, como a renda média e o desemprego.',
+      ],
+    },
+    chart: {
+      ibge: { table: 5932, variable: 6562, classification: '11255[90707]' },
+      years: 20,
+      label: 'Crescimento do PIB em 4 trimestres (%)',
+      unit: 'percent',
+      caption:
+        'Cada ponto mostra quanto a economia cresceu nos últimos quatro trimestres em relação aos quatro anteriores. Abaixo de zero é encolhimento: veja a recessão de 2015 e 2016 e a queda da pandemia em 2020.',
+      reference: { value: 0, label: 'Zero: a economia não cresce' },
+    },
+    howItWorks: [
+      'O IBGE calcula o PIB a cada trimestre, nas Contas Nacionais Trimestrais, e divulga o resultado cerca de dois meses depois do fim do período.',
+      'Pela ótica da produção, o PIB soma agropecuária, indústria e serviços. Os serviços, que vão do comércio à saúde, respondem pela maior parte, cerca de 70% do que é produzido.',
+      'Pela ótica da demanda, a mesma soma aparece como consumo das famílias, gastos do governo, investimento (máquinas, obras, construção) e exportações menos importações.',
+      'O número que vira manchete costuma ser a variação em relação ao trimestre anterior, já descontados os efeitos da época do ano (ajuste sazonal). A comparação com o mesmo trimestre do ano anterior e o acumulado em quatro trimestres mostram a tendência.',
+      'Dois trimestres seguidos de queda são chamados de recessão técnica. É uma regra de bolso: no Brasil, quem data oficialmente as recessões é um comitê de economistas da FGV, o Codace, que olha também emprego e renda.',
+    ],
+    forYou: [
+      {
+        title: 'Emprego',
+        text: 'Economia crescendo costuma vir com mais contratações, com algum atraso. Economia encolhendo costuma vir com demissões.',
+      },
+      {
+        title: 'Juros',
+        text: 'PIB muito aquecido pode pressionar a inflação e levar o Banco Central a manter juros altos. PIB fraco abre espaço para cortes.',
+      },
+      {
+        title: 'Contas do governo',
+        text: 'Com a economia crescendo, a arrecadação sobe e a dívida pública pesa menos em proporção do PIB.',
+      },
+      {
+        title: 'Quem puxou',
+        text: 'Crescimento puxado por consumo das famílias e serviços se sente mais no dia a dia do que crescimento puxado só por uma safra recorde.',
+      },
+    ],
+    myth: {
+      myth: 'Se o PIB cresceu, todo mundo ficou melhor.',
+      fact: 'O PIB mostra o tamanho do bolo, não a divisão das fatias. Ele pode crescer concentrado em poucos setores ou regiões, e cresce também quando a população aumenta. Para saber se a vida média melhorou, olhe o PIB por pessoa, a renda do trabalho e o emprego.',
+    },
+    quiz: [
+      {
+        question: 'Um carro sai da fábrica com pneus comprados de outra empresa. Como os pneus entram no PIB?',
+        options: ['Duas vezes: como pneu e dentro do carro', 'Uma vez só, pelo valor que cada etapa acrescentou', 'Não entram, porque não são vendidos ao consumidor'],
+        correctIndex: 1,
+        why: 'O PIB soma o valor adicionado em cada etapa, justamente para não contar o mesmo pneu duas vezes.',
+      },
+      {
+        question: 'O que é recessão técnica?',
+        options: ['Um trimestre de queda do PIB', 'Dois trimestres seguidos de queda do PIB', 'Inflação acima da meta por um ano'],
+        correctIndex: 1,
+        why: 'É a regra de bolso mais usada. A datação oficial no Brasil é feita pelo Codace, da FGV, que olha um conjunto maior de indicadores.',
+      },
+      {
+        question: 'Qual setor responde pela maior parte do PIB brasileiro?',
+        options: ['Agropecuária', 'Indústria', 'Serviços'],
+        correctIndex: 2,
+        why: 'Comércio, transporte, saúde, educação, bancos e outros serviços somam cerca de 70% do que o país produz. O agro pesa muito nas exportações, não no total.',
+      },
+    ],
+    sources: [
+      {
+        label: 'IBGE: Contas Nacionais Trimestrais',
+        url: 'https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9300-contas-nacionais-trimestrais.html',
+      },
+      { label: 'FGV Ibre: Comitê de Datação de Ciclos Econômicos (Codace)', url: 'https://portalibre.fgv.br/codace' },
+    ],
+    related: ['desemprego', 'selic'],
+    updatedAt: '02/12/2026',
+  },
+  {
+    slug: 'desemprego',
+    sectionId: 'emprego-renda',
+    level: 'Iniciante',
+    readingMinutes: 4,
+    title: 'Desemprego: quem conta, quem fica de fora e por que a taxa engana',
+    description:
+      'Como o IBGE mede o desemprego, quem é considerado desocupado e por que a taxa pode cair sem ninguém arrumar emprego.',
+    oneLiner:
+      'A taxa de desemprego mede quantas pessoas procuraram trabalho e não encontraram, entre todas as que trabalham ou querem trabalhar; quem desistiu de procurar não entra na conta.',
+    analogy: {
+      title: 'Pense na fila do ônibus',
+      paragraphs: [
+        'A taxa de desemprego é a fila do ponto de ônibus dividida por todo mundo que quer pegar ônibus. Quem já está sentado lá dentro está ocupado; quem está na fila está desocupado.',
+        'O detalhe é quem cansou de esperar e voltou para casa. Essa pessoa sai da fila e some da conta. A fila encurta, a taxa cai, e ninguém embarcou.',
+      ],
+    },
+    chart: {
+      sgs: 24369,
+      years: 20,
+      label: 'Taxa de desocupação (%, trimestre móvel)',
+      unit: 'percent',
+      caption:
+        'Cada ponto é a taxa do trimestre encerrado naquele mês. A série da PNAD Contínua começa em 2012; veja a alta na recessão de 2015 e 2016 e o pico na pandemia.',
+    },
+    howItWorks: [
+      'O IBGE mede o desemprego pela PNAD Contínua, que visita cerca de 211 mil domicílios por trimestre em todo o país e pergunta sobre o trabalho de quem tem 14 anos ou mais.',
+      'Está ocupado quem trabalhou ao menos uma hora na semana de referência, com ou sem carteira, inclusive por conta própria e em aplicativos.',
+      'Está desocupado quem não trabalhou, procurou trabalho de forma efetiva nos últimos 30 dias e estava disponível para começar.',
+      'A taxa é o número de desocupados dividido pela força de trabalho (ocupados mais desocupados). Quem não trabalha nem procura, como estudantes, aposentados e desalentados, fica fora da conta.',
+      'Os resultados mensais são trimestres móveis: o dado de outubro cobre agosto, setembro e outubro. Para comparar sem sobreposição, olhe o trimestre de três meses antes ou o mesmo trimestre do ano anterior.',
+    ],
+    forYou: [
+      {
+        title: 'Poder de barganha',
+        text: 'Com desemprego baixo, fica mais fácil trocar de emprego e negociar salário. Com desemprego alto, acontece o contrário.',
+      },
+      {
+        title: 'Informalidade',
+        text: 'A taxa conta como ocupado quem trabalha sem carteira. Desemprego baixo com muita informalidade quer dizer trabalho sem férias, 13º ou FGTS para muita gente.',
+      },
+      {
+        title: 'Renda',
+        text: 'Olhe a renda média junto com o desemprego: mais gente trabalhando ganhando menos conta outra história do que mais gente trabalhando com salário subindo.',
+      },
+      {
+        title: 'Caged não é PNAD',
+        text: 'O Caged, do Ministério do Trabalho, conta só admissões e demissões com carteira assinada. A PNAD olha todo tipo de trabalho. Os dois podem apontar em direções diferentes no mesmo mês.',
+      },
+    ],
+    myth: {
+      myth: 'Se a taxa de desemprego caiu, mais gente arrumou emprego.',
+      fact: 'Nem sempre. A taxa também cai quando pessoas desistem de procurar trabalho e saem da força de trabalho. Por isso o IBGE divulga junto o número de ocupados e o de desalentados: são eles que mostram se a queda é boa notícia.',
+    },
+    quiz: [
+      {
+        question: 'Uma motorista de aplicativo trabalhou 20 horas na semana da pesquisa. Como o IBGE a classifica?',
+        options: ['Desocupada, porque não tem carteira', 'Ocupada', 'Fora da força de trabalho'],
+        correctIndex: 1,
+        why: 'Basta ter trabalhado ao menos uma hora na semana de referência, com ou sem carteira, para ser considerada ocupada.',
+      },
+      {
+        question: 'Uma pessoa sem trabalho desistiu de procurar porque acha que não vai encontrar. Ela entra na taxa de desemprego?',
+        options: ['Sim, como desocupada', 'Não: fica fora da força de trabalho (desalentada)', 'Sim, como ocupada'],
+        correctIndex: 1,
+        why: 'Para ser desocupado é preciso ter procurado trabalho nos últimos 30 dias. Quem desistiu é desalentado e fica fora da taxa.',
+      },
+      {
+        question: 'O dado de desemprego "de outubro" se refere a que período?',
+        options: ['Só ao mês de outubro', 'Ao trimestre de agosto a outubro', 'Ao ano inteiro até outubro'],
+        correctIndex: 1,
+        why: 'A PNAD Contínua divulga trimestres móveis: cada resultado mensal cobre os três meses terminados naquele mês.',
+      },
+    ],
+    sources: [
+      {
+        label: 'IBGE: entenda a metodologia da PNAD Contínua',
+        url: 'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2012-agencia-de-noticias/noticias/45945-entenda-a-metodologia-e-como-funciona-a-pnad-continua.html',
+      },
+      { label: 'IBGE Educa: por dentro do desemprego', url: 'https://educa.ibge.gov.br/jovens/materias-especiais/23208-por-dentro-do-desemprego.html' },
+    ],
+    related: ['pib', 'inflacao-pessoal'],
+    updatedAt: '02/12/2026',
   },
 ];
 

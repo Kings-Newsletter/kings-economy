@@ -63,15 +63,13 @@ export const AGENDA_COPY: Record<AgendaKind, AgendaCopy> = {
   pib: {
     what: 'O IBGE mostra quanto a economia cresceu no trimestre, somando agropecuária, indústria e serviços.',
     watch: 'Olhe o crescimento sobre o trimestre anterior e quem puxou: agro forte com serviços fracos conta uma história diferente de consumo das famílias em alta.',
-    explainer: null,
-    anchor: '#indicadores',
+    explainer: 'pib',
     source: 'IBGE',
   },
   pnad: {
     what: 'O IBGE atualiza a taxa de desemprego da PNAD Contínua, medida em trimestres móveis.',
     watch: 'Veja também a renda média e a informalidade. Desemprego caindo com renda em queda é outra história do que desemprego caindo com salários subindo.',
-    explainer: null,
-    anchor: '#indicadores',
+    explainer: 'desemprego',
     source: 'IBGE',
   },
 };

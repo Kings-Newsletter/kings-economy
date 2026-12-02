@@ -7,7 +7,7 @@ import type { IndicatorId } from '../../lib/officialData';
 import type { IndicatorStates } from '../../lib/useIndicators';
 import { IndicatorValue } from '../ui/IndicatorValue';
 import { HistoricalBadge, HistoricalContext } from '../ui/HistoricalContext';
-import { INDICATOR_CONTEXT } from '../../lib/indicatorContext';
+import { INDICATOR_EXPLAINER } from '../../lib/indicatorContext';
 import { explainerHref } from '../../lib/routes';
 import { SectionHead } from '../ui/RangeField';
 
@@ -85,10 +85,10 @@ export const IndicatorsPanel: React.FC<IndicatorsPanelProps> = ({
                           <Icon size={20} strokeWidth={1.75} />
                         </span>
                         <span>
-                          {INDICATOR_CONTEXT[ind.id as IndicatorId]?.explainer ? (
+                          {INDICATOR_EXPLAINER[ind.id as IndicatorId] ? (
                             <a
                               className="register-name stock-link"
-                              href={explainerHref(INDICATOR_CONTEXT[ind.id as IndicatorId]!.explainer!)}
+                              href={explainerHref(INDICATOR_EXPLAINER[ind.id as IndicatorId]!)}
                             >
                               {ind.name}
                             </a>

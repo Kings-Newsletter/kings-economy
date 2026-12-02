@@ -1,7 +1,7 @@
 import React from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight, BookOpen, CandlestickChart, Compass, Gavel, Landmark, Scale, Wallet } from 'lucide-react';
-import { budgetSimHref, copomSimHref, pageHref } from '../../lib/routes';
+import { ArrowRight, BookOpen, CandlestickChart, Compass, Gavel, Hourglass, Landmark, Scale, Wallet } from 'lucide-react';
+import { budgetSimHref, copomSimHref, pageHref, timeMachineHref } from '../../lib/routes';
 import { SectionHead } from '../ui/RangeField';
 
 const ITEMS: Array<{ href: () => string; icon: LucideIcon; title: string; text: string; tag?: string }> = [
@@ -10,6 +10,13 @@ const ITEMS: Array<{ href: () => string; icon: LucideIcon; title: string; text: 
     icon: Wallet,
     title: 'No seu bolso',
     text: 'Calcule sua inflação pessoal, a parcela de um financiamento e o juro real de um investimento.',
+  },
+  {
+    href: () => timeMachineHref(),
+    icon: Hourglass,
+    title: 'Máquina do tempo do real',
+    text: 'Quanto valeria hoje um dinheiro de 1994, 2002 ou 2010? Corrija pela inflação e compare com o salário mínimo.',
+    tag: 'Novo',
   },
   {
     href: () => copomSimHref(),

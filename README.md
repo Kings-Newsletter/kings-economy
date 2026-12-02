@@ -56,6 +56,8 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **Currencies** — US dollar, euro, pound sterling, and bitcoin in reais, with 15-day history and intraday range.
 - **Explainer pages** — Selic, personal inflation, the dollar, and taxes, each at `/economy/explica/<topic>`, always in the same structure: one sentence, an analogy, a 20-year chart from Central Bank data, how it works, what changes for you, myth or fact, and a three-question quiz. Pages are prerendered at build time so search engines can read them without JavaScript.
 - **Is this high or low?** — Selic, IPCA, the dollar, and unemployment show where today's value sits in the last 20 years, with a min/mean/max ruler. Names link to the explainer.
+- **"The data is out: what it means"** — latest IPCA, GDP, unemployment, and Copom result, with text generated from the official numbers (`src/lib/releases.ts`).
+- **Time machine for the real** — at `/economy/maquina-do-tempo`: adjusts any amount for IPCA inflation since July 1994 and compares with the minimum wage.
 - **Explained calendar** — upcoming Copom meetings (official Central Bank calendar, in `src/data/agenda.ts`) and IBGE releases (IBGE calendar API), with what each one is and what to watch. No forecasts.
 - **"You are the Copom" simulator** — at `/economy/simulador/copom`: eight meetings to bring inflation to target, starting from today's official data or fictional scenarios. A toy model with its assumptions spelled out on the page.
 - **"Guess the budget" game** — at `/economy/simulador/orcamento`: readers guess how federal primary spending splits and compare with official 2026 figures (`src/data/budget.ts`, with its source).

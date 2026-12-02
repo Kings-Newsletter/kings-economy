@@ -70,7 +70,7 @@ await write(
     path: indexPath,
     title: "Explicadores: a economia do Brasil explicada | King's Economy",
     description:
-      'Selic, inflação, dólar e impostos explicados do zero: uma frase, uma analogia, os números oficiais, o que muda pra você e um teste rápido.',
+      'Selic, inflação, dólar, impostos, PIB e desemprego explicados do zero: uma frase, uma analogia, os números oficiais, o que muda pra você e um teste rápido.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -163,6 +163,16 @@ await write(
   })
 );
 
+await write(
+  'maquina-do-tempo/index.html',
+  page({
+    path: '/economy/maquina-do-tempo',
+    title: "Máquina do tempo do real: corrija valores pela inflação | King's Economy",
+    description:
+      'Quanto valeria hoje um dinheiro de 1994, 2002 ou 2010? Corrija qualquer valor pelo IPCA desde o começo do Real e compare com o salário mínimo.',
+  })
+);
+
 for (const [slug, meta] of Object.entries(PAGE_TITLES)) {
   await write(
     `${slug}/index.html`,
@@ -177,6 +187,7 @@ const urls = [
   ...EXPLAINERS.map((e) => ({ loc: `${SITE_ORIGIN}${explainerPath(e.slug)}`, lastmod: isoDate(e.updatedAt) })),
   { loc: `${SITE_ORIGIN}/economy/simulador/copom` },
   { loc: `${SITE_ORIGIN}/economy/simulador/orcamento` },
+  { loc: `${SITE_ORIGIN}/economy/maquina-do-tempo` },
   ...Object.keys(PAGE_TITLES).map((slug) => ({ loc: `${SITE_ORIGIN}/economy/${slug}` })),
 ];
 await write(
@@ -187,4 +198,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 3 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 4 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);

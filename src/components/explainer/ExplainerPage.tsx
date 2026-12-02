@@ -23,10 +23,11 @@ import { HistoryChart } from './HistoryChart';
 import { ExplainerQuiz } from './ExplainerQuiz';
 import { ExplainerCard, LEVELS, useDoneExplainers } from './ExplainerCard';
 import { NextEvent } from './NextEvent';
+import { LatestRelease } from './LatestRelease';
 import type { AgendaKind } from '../../data/agenda';
 
 /** Evento da agenda ligado a cada explicador. */
-const AGENDA_FOR: Record<string, AgendaKind> = { selic: 'copom', 'inflacao-pessoal': 'ipca' };
+const AGENDA_FOR: Record<string, AgendaKind> = { selic: 'copom', 'inflacao-pessoal': 'ipca', pib: 'pib', desemprego: 'pnad' };
 
 const NEWSLETTER_URL = 'https://kingsnewsletter.com';
 
@@ -109,6 +110,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
           <Block id="numeros" icon={BarChart3} title="O que os números mostram">
             <p className="explainer-chart-title">{e.chart.label}</p>
             <HistoryChart chart={e.chart} />
+            {AGENDA_FOR[e.slug] && <LatestRelease kind={AGENDA_FOR[e.slug]} />}
           </Block>
         )}
 
