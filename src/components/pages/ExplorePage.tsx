@@ -31,7 +31,7 @@ interface Item {
   tag?: string;
 }
 
-const GROUPS: Array<{ id: string; title: string; lede: string; items: Item[] }> = [
+export const GROUPS: Array<{ id: string; title: string; lede: string; items: Item[] }> = [
   {
     id: 'jogos',
     title: 'Jogue',

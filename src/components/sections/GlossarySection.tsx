@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
 import { GLOSSARY_ENTRIES } from '../../data/economicContent';
 import { SectionHead } from '../ui/RangeField';
@@ -14,6 +14,12 @@ const normalize = (s: string) =>
 export const GlossarySection: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs }) => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(ALL);
+
+  // "?q=Selic" (vindo da busca do site) já abre filtrado.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) setQuery(q);
+  }, []);
 
   const categories = useMemo(
     () => [ALL, ...Array.from(new Set(GLOSSARY_ENTRIES.map((g) => g.category)))],

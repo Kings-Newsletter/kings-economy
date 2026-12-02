@@ -253,15 +253,24 @@ const loadCopom = async (ipca12m: number | null): Promise<Release> => {
   const today = todayIso();
   // Última reunião já encerrada antes de hoje: a decisão sai na noite do segundo dia.
   const past = COPOM_MEETINGS.filter((m) => m.end < today);
-  const meeting = past[past.length - 1];
   const next = COPOM_MEETINGS.find((m) => m.end >= today);
-  if (!meeting) throw new Error('Sem reunião anterior no calendário');
-  const start = new Date(`${meeting.start}T12:00:00`);
+  if (past.length === 0) throw new Error('Sem reunião anterior no calendário');
+  const oldest = past[Math.max(0, past.length - 2)];
+  const start = new Date(`${oldest.start}T12:00:00`);
   start.setDate(start.getDate() - 20);
   const rows = (await sgs(432, start)).filter((r) => r.date <= today);
-  const before = [...rows].reverse().find((r) => r.date <= meeting.start);
-  const after = rows.find((r) => r.date > meeting.end);
-  if (!before || !after) throw new Error('Série da Selic incompleta');
+  // A nova meta entra na série no dia seguinte à decisão. Se a última reunião ainda não
+  // aparece, usa a anterior (a agenda mostra a última como "aguardando o número").
+  const found = [past[past.length - 1], past[past.length - 2]]
+    .filter(Boolean)
+    .map((m) => ({
+      meeting: m,
+      before: [...rows].reverse().find((r) => r.date <= m.start),
+      after: rows.find((r) => r.date > m.end),
+    }))
+    .find((x) => x.before && x.after);
+  if (!found || !found.before || !found.after) throw new Error('Série da Selic incompleta');
+  const { meeting, before, after } = found;
   const diff = Math.round((after.value - before.value) * 100) / 100;
   const ev: AgendaEvent = { kind: 'copom', date: meeting.start, end: meeting.end, title: '' };
 
@@ -317,49 +326,80 @@ const LOADING: ReleasesState = {
   copom: { status: 'loading' },
 };
 
+// Estado compartilhado: "Saiu o dado", a agenda e os explicadores usam a mesma busca, e
+// quando a agenda pede uma nova consulta (dia de divulgação), todos atualizam juntos.
+let shared: ReleasesState = LOADING;
+let inFlight: Promise<void> | null = null;
+let started = false;
+const listeners = new Set<(s: ReleasesState) => void>();
+const emit = (next: ReleasesState) => {
+  shared = next;
+  listeners.forEach((l) => l(shared));
+};
+
+const fetchAll = (): Promise<void> => {
+  if (inFlight) return inFlight;
+  const done: Partial<Record<AgendaKind, Release>> = {};
+  const set = (kind: AgendaKind, value: Loadable<Release>) => {
+    if (value.status === 'ok') done[kind] = value.data;
+    // Numa nova consulta, um erro não apaga o resultado que já estava na tela.
+    if (value.status === 'error' && shared[kind].status === 'ok') return;
+    emit({ ...shared, [kind]: value });
+  };
+  const ipcaP = loadIpca().then(
+    (r) => {
+      set('ipca', { status: 'ok', data: r });
+      return r.yearly as number | null;
+    },
+    () => {
+      set('ipca', { status: 'error' });
+      return null;
+    }
+  );
+  const others = [
+    loadPib().then((r) => set('pib', { status: 'ok', data: r }), () => set('pib', { status: 'error' })),
+    loadPnad().then((r) => set('pnad', { status: 'ok', data: r }), () => set('pnad', { status: 'error' })),
+    ipcaP.then((y) => loadCopom(y)).then((r) => set('copom', { status: 'ok', data: r }), () => set('copom', { status: 'error' })),
+  ];
+  inFlight = Promise.all([ipcaP, ...others]).then(() => {
+    if (done.ipca && done.pib && done.pnad && done.copom) writeCache(done);
+    inFlight = null;
+  });
+  return inFlight;
+};
+
+const start = () => {
+  if (started) return;
+  started = true;
+  const cached = readCache();
+  if (cached.ipca && cached.pib && cached.pnad && cached.copom) {
+    emit({
+      ipca: { status: 'ok', data: cached.ipca },
+      pib: { status: 'ok', data: cached.pib },
+      pnad: { status: 'ok', data: cached.pnad },
+      copom: { status: 'ok', data: cached.copom },
+    });
+    return;
+  }
+  void fetchAll();
+};
+
+/** Consulta de novo as fontes, ignorando o cache (usado pela agenda em dia de divulgação). */
+export const refreshReleases = () => {
+  started = true;
+  return fetchAll();
+};
+
 export const useReleases = (): ReleasesState => {
   const [state, setState] = useState<ReleasesState>(LOADING);
-
   useEffect(() => {
-    let alive = true;
-    const cached = readCache();
-    if (cached.ipca && cached.pib && cached.pnad && cached.copom) {
-      setState({
-        ipca: { status: 'ok', data: cached.ipca },
-        pib: { status: 'ok', data: cached.pib },
-        pnad: { status: 'ok', data: cached.pnad },
-        copom: { status: 'ok', data: cached.copom },
-      });
-      return;
-    }
-    const done: Partial<Record<AgendaKind, Release>> = {};
-    const set = (kind: AgendaKind, value: Loadable<Release>) => {
-      if (value.status === 'ok') done[kind] = value.data;
-      if (alive) setState((s) => ({ ...s, [kind]: value }));
-    };
-    const ipcaP = loadIpca().then(
-      (r) => {
-        set('ipca', { status: 'ok', data: r });
-        return r.yearly as number | null;
-      },
-      () => {
-        set('ipca', { status: 'error' });
-        return null;
-      }
-    );
-    const others = [
-      loadPib().then((r) => set('pib', { status: 'ok', data: r }), () => set('pib', { status: 'error' })),
-      loadPnad().then((r) => set('pnad', { status: 'ok', data: r }), () => set('pnad', { status: 'error' })),
-      ipcaP.then((y) => loadCopom(y)).then((r) => set('copom', { status: 'ok', data: r }), () => set('copom', { status: 'error' })),
-    ];
-    Promise.all([ipcaP, ...others]).then(() => {
-      if (done.ipca && done.pib && done.pnad && done.copom) writeCache(done);
-    });
+    listeners.add(setState);
+    setState(shared);
+    start();
     return () => {
-      alive = false;
+      listeners.delete(setState);
     };
   }, []);
-
   return state;
 };
 

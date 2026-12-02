@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Award, Compass, FileText, Grid2x2, Home, X } from 'lucide-react';
 import type { Route } from '../../lib/routes';
 import { explainersHref, exploreHref, homeHref, progressHref } from '../../lib/routes';
-import { NAV_LINKS } from './Header';
+import { NAV_LINKS } from '../../lib/nav';
 
 type Tab = 'inicio' | 'explicadores' | 'explorar' | 'progresso';
 
