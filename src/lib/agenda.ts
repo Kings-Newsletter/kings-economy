@@ -28,7 +28,10 @@ export const todayIso = () => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-const daysBetween = (a: string, b: string) =>
+export const shiftDay = (iso: string, delta: number) =>
+  new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + delta)).toISOString().slice(0, 10);
+
+export const daysBetween = (a: string, b: string) =>
   Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 86400000);
 
 /** "8 e 9 de dezembro" ou "11 de dezembro" */
@@ -124,7 +127,12 @@ const loadIbge = async (): Promise<AgendaEvent[]> => {
 };
 
 export interface AgendaState {
+  /** Eventos de hoje em diante. */
   events: AgendaEvent[];
+  /** Eventos que terminaram nos últimos 7 dias (a agenda mostra o resultado deles). */
+  recent: AgendaEvent[];
+  /** aaaa-mm-dd de quem lê; null antes de a página montar no navegador. */
+  today: string | null;
   /** true enquanto o IBGE ainda não respondeu (o Copom já aparece). */
   loadingIbge: boolean;
   ibgeFailed: boolean;
@@ -147,13 +155,15 @@ export const useAgenda = (): AgendaState => {
   }, []);
 
   // Antes de montar no navegador não há "hoje": nada é listado (evita datas do build).
-  const events = today
+  const all = today
     ? [...copomEvents(), ...ibge.data]
-        .filter((e) => e.end >= today)
         .sort((a, b) => a.date.localeCompare(b.date))
         // A mesma divulgação pode vir repetida se a API devolver duplicatas.
-        .filter((e, i, all) => all.findIndex((o) => o.kind === e.kind && o.date === e.date) === i)
+        .filter((e, i, list) => list.findIndex((o) => o.kind === e.kind && o.date === e.date) === i)
     : [];
+  const weekAgo = today ? shiftDay(today, -7) : '';
+  const events = today ? all.filter((e) => e.end >= today) : [];
+  const recent = today ? all.filter((e) => e.end < today && e.end >= weekAgo) : [];
 
-  return { events, loadingIbge: ibge.status === 'loading', ibgeFailed: ibge.status === 'error' };
+  return { events, recent, today, loadingIbge: ibge.status === 'loading', ibgeFailed: ibge.status === 'error' };
 };

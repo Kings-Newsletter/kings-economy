@@ -4890,6 +4890,68 @@ h3 {
   color: var(--ambar);
 }
 
+.agenda-when.is-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--destaque-claro);
+  color: var(--destaque);
+}
+
+/* Cartão com resultado: o número em destaque no lugar do "o que observar". */
+.agenda-card.is-released {
+  border-color: color-mix(in srgb, var(--destaque) 35%, var(--linha));
+}
+
+.agenda-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+
+.agenda-result strong {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda-result span {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.agenda-waiting {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--raio);
+  background: var(--ambar-claro);
+  color: var(--tinta);
+  font-size: 0.875rem;
+}
+
+.agenda-waiting svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--ambar);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agenda-card.is-released .agenda-result {
+    animation: agenda-result-in 400ms var(--ease-out);
+  }
+}
+
+@keyframes agenda-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 .agenda-watch {
   padding-left: 0.75rem;
   border-left: 3px solid var(--linha-forte);

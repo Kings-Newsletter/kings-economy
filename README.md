@@ -62,6 +62,7 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **My progress and badges** — at `/economy/meu-progresso`, stored only in the reader's browser.
 - **Explore** — at `/economy/explorar`: games, calculators and references grouped on their own page.
 - **Question of the day** — one question a day on the home page, the same for everyone, drawn from the explainer tests and the basics track; tracks the reader's streak (with two new badges), stored only in the browser.
+- **Agenda that updates itself** — once a decision or release comes out, its agenda card stays up to 7 days and shows the official number, with a link to the full reading in "Saiu o dado". On release day the page re-checks the official sources every 10 minutes while the tab is visible — no server, no cron.
 - **Search** — magnifier in the top bar, `/` or Ctrl+K: searches explainers, glossary, lessons, indicators and pages entirely in the browser; glossary results open the glossary already filtered (`?q=`).
 - **Share results** — quizzes and games generate a 1080×1350 image to share or download.
 - **Listen** — explainers read aloud with the device's own voice (Web Speech API).
