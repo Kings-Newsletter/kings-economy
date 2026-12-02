@@ -359,7 +359,22 @@ main:focus {
   border-radius: 999px;
   background: var(--papel-alto);
   font-size: 0.9375rem;
-  transition: background-color var(--dur-rapida) ease, border-color var(--dur-rapida) ease;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-rapida) ease,
+    border-color var(--dur-rapida) ease,
+    color var(--dur-rapida) ease,
+    transform var(--dur-rapida) var(--ease-out);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--destaque) 25%, transparent);
 }
 
 @media (hover: hover) {
@@ -5786,17 +5801,173 @@ h3 {
   font-size: 0.875rem;
 }
 
+.tm-field {
+  position: relative;
+}
+
+/* Campos e seletores: mesma altura, borda, foco e transição. */
 .tm-field input,
 .tm-field select {
-  min-height: 48px;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--linha-forte);
+  width: 100%;
+  min-height: 52px;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--linha-forte);
   border-radius: var(--raio);
   background: var(--papel-alto);
   color: var(--tinta);
   font: inherit;
   font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgb(18 32 29 / 0.05);
+  transition:
+    border-color var(--dur-rapida) ease,
+    box-shadow var(--dur-rapida) ease,
+    background-color var(--dur-rapida) ease;
+}
+
+.tm-field input {
+  padding-left: 2.6rem;
+  -moz-appearance: textfield;
+}
+
+.tm-field input::-webkit-outer-spin-button,
+.tm-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 0.95rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  color: var(--tinta-suave);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tm-field input:hover,
+  .tm-field select:hover {
+    border-color: var(--destaque);
+  }
+}
+
+.tm-field input:focus-visible,
+.tm-field select:focus-visible {
+  outline: none;
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--destaque) 22%, transparent);
+}
+
+/* Seletor: seta própria no lugar da seta do sistema. */
+.select-wrap {
+  position: relative;
+  display: block;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  color: var(--destaque);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: transform var(--dur-media) var(--ease-out);
+}
+
+/* Lista de opções nos sistemas que não deixam personalizar o menu. */
+.select-wrap option {
+  background: var(--papel-alto);
+  color: var(--tinta);
   font-weight: 400;
+}
+
+/* Navegadores com seletor personalizável (Chrome 135+): menu de opções na cara do site. */
+@supports (appearance: base-select) {
+  .select-wrap select,
+  .select-wrap select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select-wrap select::picker-icon {
+    display: none;
+  }
+
+  .select-wrap:has(select:open) .select-chevron {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .select-wrap select::picker(select) {
+    max-height: min(20rem, 60vh);
+    margin-top: 0.35rem;
+    padding: 0.35rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--papel-alto);
+    box-shadow: var(--sombra);
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity var(--dur-rapida) ease,
+      transform var(--dur-rapida) var(--ease-out),
+      overlay var(--dur-rapida) allow-discrete,
+      display var(--dur-rapida) allow-discrete;
+  }
+
+  .select-wrap select:open::picker(select) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .select-wrap select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .select-wrap option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.4rem 0.75rem;
+    border-radius: calc(var(--raio) - 2px);
+    background: transparent;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color var(--dur-rapida) ease;
+  }
+
+  .select-wrap option:hover,
+  .select-wrap option:focus-visible {
+    outline: none;
+    background: var(--destaque-claro);
+  }
+
+  .select-wrap option:checked {
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+    font-weight: 700;
+  }
+
+  .select-wrap option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
 }
 
 .tm-presets {
@@ -5874,10 +6045,27 @@ h3 {
 
 /* ---------- Mapa por estado ---------- */
 
+/* Abas do mapa: controle segmentado. */
 .map-tabs {
-  display: flex;
-  gap: 0.4rem;
+  display: inline-flex;
+  gap: 0.25rem;
   margin-top: 2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--papel-aula);
+}
+
+.map-tabs .chip {
+  min-width: 8rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.map-tabs .chip[aria-selected='true'] {
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  box-shadow: 0 1px 3px rgb(18 32 29 / 0.25);
 }
 
 .map-layout {

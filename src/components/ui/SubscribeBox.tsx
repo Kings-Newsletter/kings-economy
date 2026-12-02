@@ -72,7 +72,8 @@ export const SubscribeBox: React.FC = () => {
         </p>
         <p className="subscribe-legal">
           Gratuita. Você confirma pelo e-mail e pode sair quando quiser. Veja a{' '}
-          <a href="/privacidade.html">política de privacidade</a>.
+          <a href="/privacidade.html">política de privacidade</a> ou{' '}
+          <a href="https://kingsnewsletter.com">conheça a newsletter</a>.
         </p>
       </form>
     </section>

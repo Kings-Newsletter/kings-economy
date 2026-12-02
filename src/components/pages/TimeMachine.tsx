@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Hourglass } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Hourglass } from 'lucide-react';
 import { useSgsHistory, monthName, type MonthPoint } from '../../lib/sgsHistory';
 import { useWidth } from '../../lib/useWidth';
 import { brl } from '../../lib/format';
@@ -165,6 +165,7 @@ export const TimeMachine: React.FC = () => {
           <div className="tm-form">
             <label className="tm-field">
               <span>Valor (R$)</span>
+              <span className="input-prefix" aria-hidden="true">R$</span>
               <input
                 type="number"
                 inputMode="decimal"
@@ -176,23 +177,29 @@ export const TimeMachine: React.FC = () => {
             </label>
             <label className="tm-field">
               <span>Mês</span>
-              <select value={month} onChange={(e) => setMonth(Number(e.target.value))}>
-                {MONTHS.map((m, i) => (
-                  <option key={m} value={i + 1}>
-                    {m}
-                  </option>
-                ))}
-              </select>
+              <span className="select-wrap">
+                <select value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+                  {MONTHS.map((m, i) => (
+                    <option key={m} value={i + 1}>
+                      {m[0].toUpperCase() + m.slice(1)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown aria-hidden="true" size={18} className="select-chevron" />
+              </span>
             </label>
             <label className="tm-field">
               <span>Ano</span>
-              <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
-                {years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
+              <span className="select-wrap">
+                <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
+                  {years.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown aria-hidden="true" size={18} className="select-chevron" />
+              </span>
             </label>
           </div>
           <div className="tm-presets" role="group" aria-label="Atalhos">
