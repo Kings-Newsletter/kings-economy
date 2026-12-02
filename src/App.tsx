@@ -15,6 +15,7 @@ import { useIndicators } from './lib/useIndicators';
 import { EconomicSectionId } from './types/economy';
 import { ExplainerIndex, ExplainerPage } from './components/explainer/ExplainerPage';
 import { parseRoute, setOnHome } from './lib/routes';
+import { BottomNav } from './components/layout/BottomNav';
 import { CopomSimulator } from './components/sim/CopomSimulator';
 import { BudgetGame } from './components/sim/BudgetGame';
 import { SectionPage } from './components/pages/SectionPage';
@@ -64,7 +65,13 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
     />
   );
 
-  if (route.kind === 'home') return <Home header={header} />;
+  if (route.kind === 'home')
+    return (
+      <>
+        <Home header={header} />
+        <BottomNav route="home" />
+      </>
+    );
 
   return (
     <>
@@ -87,6 +94,7 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
         <ExplainerIndex />
       )}
       <Footer />
+      <BottomNav route={route.kind} />
     </>
   );
 };

@@ -202,7 +202,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
             <h2 id="continue">
               <Sparkles aria-hidden="true" size={20} /> Continue aprendendo
             </h2>
-            <div className="stories">
+            <div className="stories m-carousel">
               {related.map((r) => (
                 <ExplainerCard key={r.slug} explainer={r} score={done[r.slug]} />
               ))}

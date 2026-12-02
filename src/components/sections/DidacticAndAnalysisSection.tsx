@@ -48,7 +48,7 @@ export const DidacticAndAnalysisSection: React.FC<DidacticAndAnalysisSectionProp
         <div className="stories-layout">
           {guides.length > 0 ? (
             <div className="stories-column">
-              <div className="stories">
+              <div className="stories m-carousel">
                 {guides.map((guide) => (
                   <ExplainerCard key={guide.slug} explainer={guide} score={done[guide.slug]} />
                 ))}

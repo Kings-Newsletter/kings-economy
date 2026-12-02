@@ -63,6 +63,7 @@ A interface é em português do Brasil e é publicada como **King's Economy**.
 - **Compartilhar resultados** — testes, simulador do Copom, jogo do orçamento e máquina do tempo geram uma imagem 1080×1350 para as redes (ou baixam o arquivo).
 - **Ouvir o explicador** — leitura em voz alta com a voz do próprio aparelho (Web Speech API).
 - **Inscrição na newsletter** — formulário no rodapé que usa a rota `/api/subscribe` da King's Newsletter (funciona sob kingsnewsletter.com).
+- **Celular** — barra de navegação inferior com cinco itens (lei de Hick) e alvos grandes na zona do polegar (lei de Fitts); indicadores, "Saiu o dado", agenda, explicadores e atalhos viram carrosséis horizontais; em Temas, o conteúdo abre logo abaixo do tema tocado.
 - **Marcos nos gráficos** — crise de 2008, recessão de 2014–2016 (datação do Codace/FGV) e pandemia nos gráficos de 20 anos.
 - **Agenda explicada** — próximas reuniões do Copom (calendário oficial do BC, em `src/data/agenda.ts`) e divulgações do IBGE (API de calendário do IBGE), com o que é e o que observar em cada uma. Sem previsões.
 - **Simulador "Você é o Copom"** — em `/economy/simulador/copom`: oito reuniões para levar a inflação à meta, partindo dos dados oficiais de hoje ou de cenários fictícios. Modelo de brinquedo com as suposições escritas na página.

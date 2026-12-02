@@ -63,6 +63,7 @@ The interface is in Brazilian Portuguese and is published as **King's Economy**.
 - **Share results** — quizzes and games generate a 1080×1350 image to share or download.
 - **Listen** — explainers read aloud with the device's own voice (Web Speech API).
 - **Newsletter signup** — footer form using King's Newsletter's `/api/subscribe` route.
+- **Mobile** — bottom navigation with five items (Hick's law) and large thumb-zone targets (Fitts's law); card collections become horizontal carousels; topics open inline as an accordion.
 - **Chart milestones** — 2008 crisis, the 2014–2016 recession (Codace/FGV dating), and the pandemic.
 - **Explained calendar** — upcoming Copom meetings (official Central Bank calendar, in `src/data/agenda.ts`) and IBGE releases (IBGE calendar API), with what each one is and what to watch. No forecasts.
 - **"You are the Copom" simulator** — at `/economy/simulador/copom`: eight meetings to bring inflation to target, starting from today's official data or fictional scenarios. A toy model with its assumptions spelled out on the page.

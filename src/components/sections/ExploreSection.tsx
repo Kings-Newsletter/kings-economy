@@ -72,7 +72,7 @@ export const ExploreSection: React.FC = () => (
       <SectionHead id="explorar-title" title="Para explorar" icon={Compass}>
         Calculadoras, jogos e referências, cada um na sua página.
       </SectionHead>
-      <ul className="explore-grid">
+      <ul className="explore-grid m-carousel">
         {ITEMS.map(({ href, icon: Icon, title, text, tag }) => (
           <li key={title}>
             <a className="explore-card" href={href()}>

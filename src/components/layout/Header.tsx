@@ -131,6 +131,13 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     }, 0);
   };
 
+  // A barra inferior do celular abre a mesma gaveta.
+  useEffect(() => {
+    const open = () => openDrawer();
+    window.addEventListener('ke:open-menu', open);
+    return () => window.removeEventListener('ke:open-menu', open);
+  }, []);
+
   useEffect(() => {
     const d = drawerRef.current;
     if (!d) return;
