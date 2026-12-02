@@ -243,10 +243,20 @@ main:focus {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  max-width: 100%;
   transition:
     background-color var(--dur-rapida) ease,
     border-color var(--dur-rapida) ease,
     transform var(--dur-rapida) var(--ease-out);
+}
+
+/* Em telas estreitas, botões com texto longo quebram a linha em vez de vazar. */
+@media (max-width: 480px) {
+  .button {
+    white-space: normal;
+    text-align: center;
+    padding-block: 0.6rem;
+  }
 }
 
 @media (hover: hover) {
@@ -4564,7 +4574,7 @@ h3 {
   border-radius: var(--raio);
 }
 
-.explainer-myth span {
+.explainer-myth span:first-child {
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -4573,22 +4583,27 @@ h3 {
 
 .explainer-myth .is-myth {
   background: var(--alta-claro);
+}
+
+.explainer-myth .myth-text {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: line-through;
   text-decoration-color: color-mix(in srgb, var(--alta) 55%, transparent);
   text-decoration-thickness: 2px;
 }
 
-.explainer-myth .is-myth span {
+.explainer-myth .is-myth span:first-child {
   color: var(--alta);
-  text-decoration: none;
-  display: inline-block;
 }
 
 .explainer-myth .is-fact {
   background: var(--destaque-claro);
 }
 
-.explainer-myth .is-fact span {
+.explainer-myth .is-fact span:first-child {
   color: var(--destaque);
 }
 
@@ -5043,9 +5058,25 @@ h3 {
   font-size: 1.25rem;
 }
 
-@media (max-width: 860px) {
-  .agenda-list {
+@media (max-width: 860px) and (min-width: 641px) {
+  .agenda-card {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agenda-date {
+    display: flex;
+    justify-self: start;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .agenda-day {
+    font-size: 1.375rem;
+  }
+
+  .agenda-month {
+    margin-top: 0;
   }
 }
 
@@ -5780,9 +5811,28 @@ h3 {
   margin-top: 1.25rem;
 }
 
-@media (max-width: 860px) {
-  .release-grid {
-    grid-template-columns: minmax(0, 1fr);
+/* No celular, "Saiu o dado" e a agenda viram carrosséis: o cartão seguinte aparece na
+   borda para mostrar que dá para arrastar, e a página inicial fica bem mais curta. */
+@media (max-width: 640px) {
+  .release-grid,
+  .agenda-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    align-items: start;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter, 1rem));
+    padding: 0.25rem var(--gutter, 1rem) 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 1rem);
+    scrollbar-width: thin;
+  }
+
+  .release-grid > *,
+  .agenda-list > * {
+    scroll-snap-align: start;
   }
 }
 
@@ -6324,12 +6374,28 @@ h3 {
 }
 
 .progress-list li {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
   min-height: 40px;
   color: var(--tinta-suave);
+}
+
+@media (max-width: 480px) {
+  .progress-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .progress-list li > svg {
+    margin-top: 0.15rem;
+  }
+
+  .progress-list .progress-note {
+    grid-column: 2;
+    justify-self: start;
+  }
 }
 
 .progress-list li.is-done svg {
@@ -6448,7 +6514,7 @@ h3 {
   color: #e3eeea;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .subscribe {
     grid-template-columns: minmax(0, 1fr);
   }

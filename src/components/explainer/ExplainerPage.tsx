@@ -140,7 +140,7 @@ export const ExplainerPage: React.FC<{ slug: string }> = ({ slug }) => {
         <Block id="mito" icon={Scale} title="Mito ou fato">
           <div className="explainer-myth">
             <p className="is-myth">
-              <span>Mito</span> {e.myth.myth}
+              <span>Mito</span> <span className="myth-text">{e.myth.myth}</span>
             </p>
             <p className="is-fact">
               <span>Fato</span> {e.myth.fact}
