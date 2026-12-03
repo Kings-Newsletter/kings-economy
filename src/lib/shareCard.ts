@@ -21,8 +21,9 @@ const W = 1080;
 const H = 1350;
 const GREEN = '#064E46';
 const YELLOW = '#F5C518';
-const SERIF = "'Source Serif 4 Variable', Georgia, serif";
-const SANS = "'Atkinson Hyperlegible Next Variable', system-ui, sans-serif";
+const DISPLAY = "'Space Grotesk', system-ui, sans-serif";
+const SANS = "'IBM Plex Sans', system-ui, sans-serif";
+const MONO = "'IBM Plex Mono', monospace";
 
 const wrap = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number) => {
   const words = text.split(/\s+/);
@@ -55,7 +56,11 @@ const crown = (ctx: CanvasRenderingContext2D, x: number, y: number, s: number) =
 
 export const drawShareCard = async (c: ShareCardContent): Promise<Blob> => {
   try {
-    await Promise.all([document.fonts.load(`700 80px ${SERIF}`), document.fonts.load(`400 40px ${SANS}`)]);
+    await Promise.all([
+      document.fonts.load(`700 80px ${DISPLAY}`),
+      document.fonts.load(`400 40px ${SANS}`),
+      document.fonts.load(`500 36px ${MONO}`),
+    ]);
   } catch {
     /* segue com a fonte reserva */
   }
@@ -72,20 +77,20 @@ export const drawShareCard = async (c: ShareCardContent): Promise<Blob> => {
 
   ctx.fillStyle = '#ffffff';
   crown(ctx, 90, 100, 60);
-  ctx.font = `700 54px ${SERIF}`;
+  ctx.font = `700 54px ${DISPLAY}`;
   ctx.textBaseline = 'alphabetic';
   ctx.fillText("King's Economy", 180, 150);
 
   ctx.fillStyle = YELLOW;
-  ctx.font = `700 36px ${SANS}`;
+  ctx.font = `500 36px ${MONO}`;
   ctx.fillText(c.kicker.toUpperCase(), 90, 400);
 
   ctx.fillStyle = '#ffffff';
   let size = 150;
-  ctx.font = `700 ${size}px ${SERIF}`;
+  ctx.font = `700 ${size}px ${DISPLAY}`;
   while (size > 70 && wrap(ctx, c.big, W - 180).length > 2) {
     size -= 10;
-    ctx.font = `700 ${size}px ${SERIF}`;
+    ctx.font = `700 ${size}px ${DISPLAY}`;
   }
   let y = 400 + size * 1.15;
   for (const line of wrap(ctx, c.big, W - 180)) {

@@ -25,6 +25,8 @@
     <meta name="theme-color" content="#0D1513" media="(prefers-color-scheme: dark)" />
     <title>King's Economy</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/economy/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/economy/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
         var t = localStorage.getItem('ke-theme');
@@ -44,7 +46,7 @@
       :root[data-theme='dark'] .boot { --bg: #0d1513; --fg: #a3b2ad; --track: #24332f; --up: #62c6b0; --down: #f2897e; --line: #f0c463; }
       :root[data-theme='light'] .boot { --bg: #fbfcfb; --fg: #4d5d59; --track: #dbe3e0; --up: #064e46; --down: #b42318; --line: #7a5200; }
       body:has(.boot) { margin: 0; background: var(--bg, #fbfcfb); }
-      .boot-mark { font: 700 1.5rem/1 Georgia, serif; color: var(--up); letter-spacing: -0.01em; }
+      .boot-mark { font: 700 1.5rem/1 "Space Grotesk", sans-serif; color: var(--up); letter-spacing: -0.01em; }
       .boot svg { display: block; overflow: visible; }
       .boot .base { stroke: var(--track); stroke-width: 1; }
       .boot g line { stroke-width: 1.4; stroke-linecap: round; }

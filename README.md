@@ -93,7 +93,7 @@ No value is invented. When a source does not respond, the item is shown as unava
 | Area | Technologies |
 | --- | --- |
 | Frontend | React 19, TypeScript (strict), Vite 6 |
-| Styling | Hand-written CSS with design tokens, self-hosted fonts via Fontsource (Source Serif 4, Atkinson Hyperlegible Next) |
+| Styling | Hand-written CSS with design tokens, locally hosted WOFF2 fonts (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Icons and charts | Lucide, native SVG charts |
 | Hosting | Static site on Vercel, no server functions |
 | Quality | ESLint 9, TypeScript project references, GitHub Actions |
