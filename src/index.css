@@ -1,8 +1,49 @@
+/* King's typography system — local WOFF2 assets, SIL Open Font License 1.1. */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("/economy/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("/economy/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/economy/fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 /*
  * King's Economy: seção de economia com cara de jornal e didática de sala de aula.
  * Branco de jornal, tinta verde-escura, destaque verde King's (#064e46).
- * Títulos em serifa de jornal (Source Serif 4); texto em Atkinson Hyperlegible Next,
- * desenhada para máxima legibilidade.
+ * Space Grotesk nos títulos, IBM Plex Sans nos textos e IBM Plex Mono nos metadados.
  */
 
 :root {
@@ -24,8 +65,9 @@
   --foco: #064e46;
   --sombra: 0 1px 2px rgb(18 32 29 / 0.06), 0 12px 32px -18px rgb(18 32 29 / 0.28);
 
-  --serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
-  --sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -121,6 +163,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+time, .metadata, .timestamp {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 720px) {
   body {
     font-size: 1.125rem;
@@ -148,7 +195,7 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-optical-sizing: auto;
   text-wrap: balance;
 }
@@ -637,7 +684,7 @@ input[type='range']::-moz-range-thumb {
   align-items: center;
   gap: 0.55rem;
   color: var(--tinta);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 700;
   font-size: clamp(1.875rem, 5vw, 3rem);
   line-height: 1.05;
@@ -654,7 +701,7 @@ input[type='range']::-moz-range-thumb {
 
 .masthead-tagline {
   color: var(--tinta-suave);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-style: italic;
   font-size: 1.0625rem;
 }
@@ -913,7 +960,7 @@ input[type='range']::-moz-range-thumb {
   gap: 0.4rem;
   min-width: 0;
   color: var(--tinta);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -1052,7 +1099,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .strip-value {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.0625rem;
   font-weight: 700;
 }
@@ -1097,7 +1144,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .reading-value {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.1;
@@ -1223,7 +1270,7 @@ input[type='range']::-moz-range-thumb {
   }
 }
 
-/* Carregamento com cara de mercado: velas que abrem uma a uma e a linha de preço. */
+/* Carregamento com cara de mercado (MarketLoader): um pregão em miniatura. */
 .market-loader {
   display: inline-grid;
   justify-items: center;
@@ -1232,43 +1279,36 @@ input[type='range']::-moz-range-thumb {
 
 .market-loader-chart {
   display: block;
-  overflow: visible;
 }
 
-.market-loader-base {
+.market-loader-grid {
   stroke: var(--linha);
-  stroke-width: 1;
+  stroke-width: 0.8;
 }
 
 .market-loader-candle line {
-  stroke-width: 1.4;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
-.market-loader-candle.is-up line {
-  stroke: var(--destaque);
+.market-loader-candle.is-up {
+  color: var(--destaque);
 }
 
-.market-loader-candle.is-up rect {
-  fill: var(--destaque);
+.market-loader-candle.is-down {
+  color: var(--alta);
 }
 
-.market-loader-candle.is-down line {
-  stroke: var(--alta);
+.market-loader-candle.is-gold {
+  color: #f5c518;
 }
 
-.market-loader-candle.is-down rect {
-  fill: var(--alta);
+.market-loader-candle line {
+  stroke: currentColor;
 }
 
-.market-loader-trend {
-  fill: none;
-  stroke: var(--ambar);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 0;
+.market-loader-candle rect {
+  fill: currentColor;
 }
 
 .market-loader-caption {
@@ -1276,62 +1316,181 @@ input[type='range']::-moz-range-thumb {
   font-size: 0.875rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .market-loader-candle {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: vela-abre 2.4s var(--ease-out) infinite;
-    animation-delay: calc(var(--i) * 0.14s);
-  }
-
-  .market-loader-trend {
-    animation: linha-preco 2.4s var(--ease-in-out) infinite;
-  }
+/* Versão animada (SMIL) e versão parada: o CSS escolhe qual aparece. */
+.market-loader-chart.is-still {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .market-loader-chart {
-    animation: pulsar 1.8s ease-in-out infinite;
+  .market-loader-chart.is-anim {
+    display: none;
+  }
+
+  .market-loader-chart.is-still {
+    display: block;
   }
 }
 
-@keyframes vela-abre {
+/* Cara ou coroa (CoinLoader): a moeda cai em 3D e para com a coroa para cima. */
+.coin-loader {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.coin-loader-stage {
+  position: relative;
+  width: 6em;
+  height: 7.4em;
+  perspective: 20em;
+  perspective-origin: 50% -20%;
+}
+
+.coin-loader-coin {
+  position: absolute;
+  left: 1em;
+  bottom: 1.05em;
+  width: 4em;
+  height: 4em;
+  transform-style: preserve-3d;
+}
+
+.coin-loader-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #b8870a;
+}
+
+.coin-loader-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  color: #064e46;
+  background: radial-gradient(circle at 34% 28%, #ffe58a, #f5c518 52%, #d4a20b);
+  box-shadow:
+    inset 0 0 0 0.2em #c9960c,
+    inset 0 0 0 0.32em #f5c518,
+    inset 0 0 0 0.38em #c9960c;
+}
+
+.coin-loader-face svg {
+  width: 2.7em;
+  height: auto;
+}
+
+.coin-loader-real {
+  font-family: var(--display);
+  font-size: 1.45em;
+  font-weight: 700;
+}
+
+.coin-loader-shadow {
+  position: absolute;
+  left: 1.1em;
+  bottom: 0.85em;
+  width: 3.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: rgb(6 78 70 / 0.28);
+}
+
+.coin-loader-caption {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coin-loader-stage {
+    animation: moeda-some 2.8s infinite;
+  }
+
+  .coin-loader-coin {
+    animation: moeda-cai 2.8s infinite;
+  }
+
+  .coin-loader-shadow {
+    animation: moeda-sombra 2.8s infinite;
+  }
+}
+
+/* Três voltas no ar (1152° = 3 × 360° + 72°, deitada com a coroa para cima), quique e balanço. */
+@keyframes moeda-cai {
   0% {
-    transform: scaleY(0.15);
+    transform: translateY(-7em) rotateX(0deg) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 1, 1);
+  }
+  42% {
+    transform: translateY(0) rotateX(1152deg) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0, 0, 0.35, 1);
+  }
+  52% {
+    transform: translateY(-1.4em) rotateX(1112deg) rotateY(9deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+  }
+  62% {
+    transform: translateY(0) rotateX(1152deg) rotateY(-11deg);
+    animation-timing-function: ease-out;
+  }
+  68% {
+    transform: translateY(0) rotateX(1152deg) rotateY(6deg);
+  }
+  74% {
+    transform: translateY(0) rotateX(1152deg) rotateY(-3deg);
+  }
+  80%,
+  100% {
+    transform: translateY(0) rotateX(1152deg) rotateY(0deg);
+  }
+}
+
+@keyframes moeda-sombra {
+  0% {
+    transform: scale(0.25);
     opacity: 0;
   }
-  18%,
-  78% {
-    transform: scaleY(1);
+  42% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  52% {
+    transform: scale(0.7);
+  }
+  62%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* A opacidade fica no palco: no próprio elemento 3D ela achataria a moeda. */
+@keyframes moeda-some {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  90% {
     opacity: 1;
   }
   100% {
-    transform: scaleY(1);
     opacity: 0;
   }
 }
 
-@keyframes linha-preco {
-  0%,
-  30% {
-    stroke-dashoffset: 100;
-    opacity: 1;
-  }
-  70%,
-  84% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
+/* Carregamento sobre um esqueleto grande (mapa, gráfico histórico). */
+.loading-over {
+  position: relative;
 }
 
-@keyframes pulsar {
-  50% {
-    opacity: 0.45;
-  }
+.loading-over > .coin-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 /* Faixa da B3 carregando. */
@@ -1480,7 +1639,7 @@ input[type='range']::-moz-range-thumb {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.75rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.1;
@@ -1564,7 +1723,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .stock-price {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
 }
 
@@ -1711,7 +1870,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .stock-quote strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(2.25rem, 5vw, 3rem);
   line-height: 1;
 }
@@ -1772,7 +1931,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .stock-chart-readout strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.75rem;
 }
 
@@ -1908,7 +2067,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .stat-value {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -2131,7 +2290,7 @@ input[type='range']::-moz-range-thumb {
   gap: 0.75rem;
   padding: 1rem 0;
   color: var(--tinta);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.3;
@@ -2586,7 +2745,7 @@ h3 {
   border: 2px solid var(--destaque);
   border-radius: 50%;
   color: var(--destaque);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: lining-nums;
@@ -2807,7 +2966,7 @@ h3 {
 }
 
 .topic-tile strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.25rem;
   line-height: 1.25;
 }
@@ -2975,7 +3134,7 @@ h3 {
 
 .register-name {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.1875rem;
   font-weight: 700;
 }
@@ -3465,7 +3624,7 @@ h3 {
 }
 
 .figure {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.015em;
@@ -3732,7 +3891,7 @@ h3 {
 }
 
 .chart-legend strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.625rem;
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
@@ -3890,7 +4049,7 @@ h3 {
 }
 
 .flow button strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.1875rem;
   line-height: 1.2;
 }
@@ -4054,7 +4213,7 @@ h3 {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.75rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
@@ -4321,7 +4480,7 @@ h3 {
 }
 
 .explainer-stats strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
 }
@@ -4841,7 +5000,7 @@ h3 {
 }
 
 .agenda-day {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.875rem;
   font-weight: 700;
 }
@@ -4911,7 +5070,7 @@ h3 {
 }
 
 .agenda-result strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2rem;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -5102,7 +5261,7 @@ h3 {
 }
 
 .sim-meter strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.75rem;
   font-variant-numeric: tabular-nums;
 }
@@ -5466,7 +5625,7 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -5517,7 +5676,7 @@ h3 {
 }
 
 .explore-group h2 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.625rem;
 }
 
@@ -5578,7 +5737,7 @@ h3 {
 }
 
 .budget-figures strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
 }
 
@@ -5721,7 +5880,7 @@ h3 {
 }
 
 .release-figure strong {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2.25rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -5992,7 +6151,7 @@ h3 {
 .tm-headline strong {
   display: block;
   margin: 0.2rem 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(2rem, 6vw, 2.75rem);
   line-height: 1.1;
   color: var(--destaque);
@@ -6167,7 +6326,7 @@ h3 {
 }
 
 .map-detail-value {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.05;
@@ -6255,7 +6414,7 @@ h3 {
   height: 4.6rem;
   border-radius: 50%;
   background: var(--papel-aula);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   font-weight: 700;
 }
@@ -6908,7 +7067,7 @@ h3 {
 
 .daily-quiz legend {
   padding-top: 0.5rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.375rem;
   line-height: 1.3;
 }
@@ -6971,7 +7130,7 @@ h3 {
 }
 
 .daily-stats dd {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.5rem;
   font-weight: 700;
 }

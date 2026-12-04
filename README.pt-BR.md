@@ -93,7 +93,7 @@ Nenhum valor é inventado. Quando uma fonte não responde, o item aparece como i
 | Área | Tecnologias |
 | --- | --- |
 | Frontend | React 19, TypeScript (strict), Vite 6 |
-| Estilo | CSS próprio com tokens de design, fontes hospedadas via Fontsource (Source Serif 4, Atkinson Hyperlegible Next) |
+| Estilo | CSS próprio com tokens de design, fontes WOFF2 hospedadas localmente (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Ícones e gráficos | Lucide, gráficos em SVG nativo |
 | Hospedagem | Site estático na Vercel, sem funções no servidor |
 | Qualidade | ESLint 9, project references do TypeScript, GitHub Actions |

@@ -5,6 +5,7 @@ import { useStatesData, type StatesMetric, type StateValue } from '../../lib/sta
 import { explainerHref, homeHref } from '../../lib/routes';
 import { OneSentence } from '../ui/RangeField';
 import { recordGame } from '../../lib/progress';
+import { CoinLoader } from '../ui/CoinLoader';
 import { Skeleton } from '../ui/Skeleton';
 
 /** Os tipos do pacote dependem de outro pacote; declaramos o formato aqui. */
@@ -111,7 +112,12 @@ export const StatesMap: React.FC = () => {
             {data.status === 'ok' && data.data.period ? ` Dado de ${data.data.period}.` : ''}
           </p>
 
-          {data.status === 'loading' && <Skeleton height="24rem" radius="var(--raio)" className="agenda-skeleton" />}
+          {data.status === 'loading' && (
+            <div className="loading-over">
+              <Skeleton height="24rem" radius="var(--raio)" className="agenda-skeleton" />
+              <CoinLoader size={96} caption="Buscando os dados do IBGE…" />
+            </div>
+          )}
           {data.status === 'error' && (
             <p className="explainer-chart-error">O IBGE não respondeu agora. Tente de novo em alguns minutos.</p>
           )}
