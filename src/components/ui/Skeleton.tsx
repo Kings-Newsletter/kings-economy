@@ -31,51 +31,86 @@ export const SkeletonText: React.FC<{ lines?: number; lastWidth?: string; classN
   </span>
 );
 
-/** Velas do pregão: abertura até fechamento, com a máxima e a mínima no pavio. */
+/**
+ * Velas do pregão (coordenadas do campo 120×72, y menor = preço maior): abertura,
+ * fechamento, máxima e mínima. Alta, baixa, alta e a última em dourado, a vela do logo.
+ */
 const CANDLES = [
-  { x: 6, top: 24, h: 9, wick: [20, 36], up: true },
-  { x: 18, top: 20, h: 8, wick: [16, 31], up: true },
-  { x: 30, top: 22, h: 7, wick: [18, 33], up: false },
-  { x: 42, top: 13, h: 10, wick: [9, 26], up: true },
-  { x: 54, top: 6, h: 9, wick: [3, 19], up: true },
+  { x: 22, open: 48, close: 40, high: 36, low: 52, tone: 'is-up' },
+  { x: 46, open: 40, close: 46, high: 36, low: 50, tone: 'is-down' },
+  { x: 70, open: 46, close: 30, high: 26, low: 49, tone: 'is-up' },
+  { x: 94, open: 30, close: 16, high: 10, low: 34, tone: 'is-gold' },
 ] as const;
-// Linha de preço pelos fechamentos: topo da vela de alta, base da vela de baixa.
-const TREND = CANDLES.map((c) => `${c.x},${c.up ? c.top : c.top + c.h}`).join(' ');
+const DUR = '3.2s';
+const keys = (...t: number[]) => t.join(';');
+
+/** Uma vela que nasce no seu momento do ciclo: o pavio estica e o corpo passa do ponto antes de assentar. */
+function AnimatedCandle({ c, i }: { c: (typeof CANDLES)[number]; i: number }) {
+  const s = +(0.04 + i * 0.19).toFixed(2);
+  const e = +(s + 0.15).toFixed(2);
+  const up = c.close < c.open;
+  const size = Math.abs(c.open - c.close);
+  const y = up ? [c.open, c.open, c.close - 4, c.close, c.close] : [c.open, c.open, c.open, c.open, c.open];
+  const h = [0, 0, size + 4, size, size];
+  const bodyTimes = keys(0, s, +(e - 0.05).toFixed(2), e, 1);
+  const wickTimes = keys(0, s, e, 1);
+  const anim = { dur: DUR, repeatCount: 'indefinite' } as const;
+  return (
+    <g className={`market-loader-candle ${c.tone}`}>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes={keys(0, s, +(s + 0.01).toFixed(2), 0.86, 0.96, 1)} {...anim} />
+      <line x1={c.x} x2={c.x} y1={c.open} y2={c.open}>
+        <animate attributeName="y1" values={keys(c.open, c.open, c.high, c.high)} keyTimes={wickTimes} {...anim} />
+        <animate attributeName="y2" values={keys(c.open, c.open, c.low, c.low)} keyTimes={wickTimes} {...anim} />
+      </line>
+      <rect x={c.x - 6} y={c.open} width="12" height="0" rx="1.5">
+        <animate attributeName="y" values={keys(...y)} keyTimes={bodyTimes} {...anim} />
+        <animate attributeName="height" values={keys(...h)} keyTimes={bodyTimes} {...anim} />
+      </rect>
+    </g>
+  );
+}
+
+function Grid() {
+  return (
+    <>
+      {[16, 36, 56].map((y) => (
+        <line key={y} className="market-loader-grid" x1="4" x2="116" y1={y} y2={y} />
+      ))}
+    </>
+  );
+}
 
 /**
- * Carregamento com cara de mercado: as velas de um gráfico de candlestick abrem uma a uma
- * e a linha de preço se desenha por cima. Com "reduzir movimento", o gráfico fica parado
- * e só pulsa de leve.
+ * Carregamento com cara de mercado: um pregão em miniatura. Quatro velas nascem uma a
+ * uma (alta, baixa, alta e a dourada), somem e o pregão recomeça, em 3,2 s.
+ * A animação é SMIL; com "reduzir movimento" o CSS mostra o gráfico parado.
  */
 export const MarketLoader: React.FC<{ size?: number; label?: string; caption?: string; className?: string }> = ({
   size = 64,
   label,
   caption,
   className = '',
-}) => (
-  <span className={`market-loader ${className}`} role={label || caption ? 'status' : undefined}>
-    <svg
-      className="market-loader-chart"
-      viewBox="0 0 60 40"
-      width={size}
-      height={(size * 40) / 60}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <line className="market-loader-base" x1="0" y1="39" x2="60" y2="39" />
-      {CANDLES.map((c, i) => (
-        <g
-          key={c.x}
-          className={`market-loader-candle ${c.up ? 'is-up' : 'is-down'}`}
-          style={{ '--i': i } as React.CSSProperties}
-        >
-          <line x1={c.x} y1={c.wick[0]} x2={c.x} y2={c.wick[1]} />
-          <rect x={c.x - 3.5} y={c.top} width="7" height={c.h} rx="1" />
-        </g>
-      ))}
-      <polyline className="market-loader-trend" points={TREND} pathLength={100} />
-    </svg>
-    {caption && <span className="market-loader-caption">{caption}</span>}
-    {label && <span className="sr-only">{label}</span>}
-  </span>
-);
+}) => {
+  const height = Math.round(size * 0.6);
+  return (
+    <span className={`market-loader ${className}`} role={label || caption ? 'status' : undefined}>
+      <svg className="market-loader-chart is-anim" viewBox="0 0 120 72" width={size} height={height} aria-hidden="true" focusable="false">
+        <Grid />
+        {CANDLES.map((c, i) => (
+          <AnimatedCandle key={c.x} c={c} i={i} />
+        ))}
+      </svg>
+      <svg className="market-loader-chart is-still" viewBox="0 0 120 72" width={size} height={height} aria-hidden="true" focusable="false">
+        <Grid />
+        {CANDLES.map((c) => (
+          <g key={c.x} className={`market-loader-candle ${c.tone}`}>
+            <line x1={c.x} x2={c.x} y1={c.high} y2={c.low} />
+            <rect x={c.x - 6} y={Math.min(c.open, c.close)} width="12" height={Math.abs(c.open - c.close)} rx="1.5" />
+          </g>
+        ))}
+      </svg>
+      {caption && <span className="market-loader-caption">{caption}</span>}
+      {label && <span className="sr-only">{label}</span>}
+    </span>
+  );
+};

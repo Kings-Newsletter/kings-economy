@@ -4,6 +4,7 @@ import { MILESTONES } from '../../data/milestones';
 import type { ExplainerChart } from '../../data/explainers';
 import { brl, pct } from '../../lib/format';
 import { monthName as monthLabel, quarterName, useIbgeQuarterly, useSgsHistory, type MonthPoint } from '../../lib/sgsHistory';
+import { CoinLoader } from '../ui/CoinLoader';
 import { Skeleton } from '../ui/Skeleton';
 
 const niceTicks = (min: number, max: number, count: number): number[] => {
@@ -84,8 +85,9 @@ export const HistoryChart: React.FC<{ chart: ExplainerChart }> = ({ chart }) => 
 
       <div ref={ref} className="chart-canvas">
         {data.status === 'loading' && (
-          <div className="explainer-chart-loading" role="status">
+          <div className="explainer-chart-loading loading-over" role="status">
             <Skeleton width="100%" height={`${height}px`} radius="var(--raio)" />
+            <CoinLoader size={72} />
             <span className="sr-only">Carregando os dados do Banco Central…</span>
           </div>
         )}
