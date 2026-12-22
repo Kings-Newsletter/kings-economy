@@ -27,6 +27,8 @@ import { DailyQuestion } from './components/sections/DailyQuestion';
 import { useMarket } from './lib/marketData';
 
 const THEME_KEY = 'ke-theme';
+/** Igual ao <title> de index.html. */
+const HOME_TITLE = "King's Economy | A economia do Brasil explicada";
 
 const readInitialTheme = (): ThemeMode => {
   // Na pré-renderização não há navegador: o tema real é aplicado quando a página abre.
@@ -114,7 +116,7 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
   const clearSection = () => setActiveSection('todas');
 
   // Rotas por hash: "#/acao/PETR4" abre a página da ação; qualquer outro hash é uma seção.
-  const [hash, setHash] = useState(() => window.location.hash);
+  const [hash, setHash] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash));
   useEffect(() => {
     const onHash = () => setHash(window.location.hash);
     window.addEventListener('hashchange', onHash);
@@ -131,7 +133,7 @@ const Home: React.FC<{ header: React.ReactNode }> = ({ header }) => {
       document.title = `${stockSymbol?.startsWith('^') ? 'Ibovespa' : stockSymbol}: gráficos e números | King's Economy`;
       return;
     }
-    document.title = "King's Economy";
+    document.title = HOME_TITLE;
     if (wasStockRef.current) {
       wasStockRef.current = false;
       requestAnimationFrame(() => {
