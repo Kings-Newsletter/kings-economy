@@ -30,7 +30,7 @@ const page = ({ path, title, description, type = 'website', jsonLd = [], noindex
   const url = `${SITE_ORIGIN}${path}`;
   const head = [
     `<link rel="canonical" href="${esc(url)}" />`,
-    ...(noindex ? ['<meta name="robots" content="noindex" />'] : []),
+    `<meta name="robots" content="${noindex ? 'noindex' : 'index,follow,max-image-preview:large,max-snippet:-1'}" />`,
     `<meta property="og:site_name" content="King's Economy" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:type" content="${type}" />`,
@@ -38,10 +38,17 @@ const page = ({ path, title, description, type = 'website', jsonLd = [], noindex
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
     ...jsonLd.map((d) => `<script type="application/ld+json">${json(d)}</script>`),
   ].join('\n    ');
 
+  // O modelo é a página inicial: sai tudo o que é só dela (canônico, robots, Open Graph,
+  // Twitter e dados estruturados). Senão cada página sairia com dois canônicos.
   let html = template
+    .replace(/\s*<link rel="canonical"[^>]*>/, '')
+    .replace(/\s*<meta (?:name="(?:robots|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g, '')
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/, `<meta name="description" content="${esc(description)}" />`)
     .replace('</head>', `    ${head}\n  </head>`);
@@ -211,6 +218,19 @@ for (const [slug, meta] of Object.entries(PAGE_TITLES)) {
   );
 }
 
+// Página inicial: o conteúdo entra depois da tela de abertura, que cobre a página até o
+// React montar e substituir tudo. Sem JavaScript, a abertura some e o conteúdo aparece.
+{
+  const bootStart = template.indexOf('<div class="boot"');
+  const scriptless = '<noscript><style>.boot { display: none !important; }</style></noscript>';
+  const overlay = '<style>.boot { position: fixed; inset: 0; z-index: 9999; }</style>';
+  const bodyClose = template.indexOf('</body>', bootStart);
+  const rootEnd = template.lastIndexOf('</div>', bodyClose);
+  if (bootStart < 0 || rootEnd < bootStart) throw new Error('Tela de abertura não encontrada em dist/index.html');
+  const home = `${template.slice(0, rootEnd)}${render('/economy')}${template.slice(rootEnd)}`;
+  await write('index.html', home.replace('</head>', `    ${overlay}\n    ${scriptless}\n  </head>`));
+}
+
 const newest = EXPLAINERS.map((e) => isoDate(e.updatedAt)).sort().pop();
 const urls = [
   { loc: homeUrl },
@@ -231,4 +251,4 @@ await write(
 );
 
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`Pré-renderizadas ${EXPLAINERS.length + 7 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
+console.log(`Pré-renderizadas ${EXPLAINERS.length + 8 + Object.keys(PAGE_TITLES).length} páginas e o sitemap.`);
