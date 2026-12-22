@@ -63,6 +63,7 @@ export const App: React.FC<{ path?: string }> = ({ path }) => {
     <Header
       theme={theme}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+      route={route}
     />
   );
 

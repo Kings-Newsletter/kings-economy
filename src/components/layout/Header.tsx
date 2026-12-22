@@ -1,25 +1,70 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import {
   ArrowUp,
+  Check,
+  ChevronDown,
+  ChevronRight,
   Crown,
+  Mail,
+  Menu,
   Moon,
+  PiggyBank,
+  Scale,
   Search,
   Sun,
+  TrendingUp,
+  Trophy,
+  X,
 } from 'lucide-react';
 
 import { StockTicker } from './StockTicker';
-import { homeHref } from '../../lib/routes';
+import type { Route } from '../../lib/routes';
+import { copomSimHref, explainersHref, homeHref, pageHref } from '../../lib/routes';
 import { NAV_LINKS } from '../../lib/nav';
+import { closeMenu, MENU_ID, MOBILE_QUERY, toggleMenu, useMenu } from '../../lib/menu';
+import { search, SUGGESTIONS } from '../../lib/search';
 import { SearchDialog } from './SearchDialog';
+import { LogoMark } from '../ui/LogoMark';
 
 export type ThemeMode = 'dark' | 'light';
 
 interface HeaderProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  route: Route;
 }
 
 export { NAV_LINKS };
+
+/** Seções principais, em linha na navbar do computador. As demais ficam no Menu. */
+const MAIN_LINKS: Array<{ href: string; label: string; isActive: (r: Route) => boolean }> = [
+  { href: '#indicadores', label: 'Indicadores', isActive: () => false },
+  { href: explainersHref(), label: 'Explicadores', isActive: (r) => r.kind === 'explainers' || r.kind === 'explainer' },
+  { href: copomSimHref(), label: 'Simulador', isActive: (r) => r.kind === 'copom' },
+  { href: pageHref('mercados'), label: 'Mercados', isActive: (r) => r.kind === 'page' && r.slug === 'mercados' },
+  { href: pageHref('glossario'), label: 'Glossário', isActive: (r) => r.kind === 'page' && r.slug === 'glossario' },
+];
+
+/** Sites da família Kings, todos sob kingsnewsletter.com. */
+const FAMILY: Array<{ name: string; desc: string; href: string; icon: LucideIcon; current?: boolean }> = [
+  { name: "King's Newsletter", desc: 'A newsletter da família', href: 'https://kingsnewsletter.com/', icon: Mail },
+  {
+    name: "King's Economy",
+    desc: 'Economia explicada do zero',
+    href: 'https://kingsnewsletter.com/economy',
+    icon: TrendingUp,
+    current: true,
+  },
+  { name: "King's Legis", desc: 'Leis e política', href: 'https://kingsnewsletter.com/legis', icon: Scale },
+  { name: "King's Sports", desc: 'Esporte', href: 'https://kingsnewsletter.com/sports', icon: Trophy },
+  {
+    name: "King's Finance",
+    desc: 'Seu dinheiro no dia a dia',
+    href: 'https://kingsnewsletter.com/finance',
+    icon: PiggyBank,
+  },
+];
 
 // Na pré-renderização fica vazio, para o HTML publicado não carregar a data do build.
 const today =
@@ -62,10 +107,87 @@ const ReadingProgress: React.FC = () => {
   );
 };
 
-export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
+const FamilyList: React.FC<{ onPick?: () => void }> = ({ onPick }) => (
+  <ul className="family-list">
+    {FAMILY.map(({ name, desc, href, icon: Icon, current }) => (
+      <li key={href}>
+        <a href={href} aria-current={current ? 'page' : undefined} onClick={onPick}>
+          <span className="family-icon" aria-hidden="true">
+            <Icon size={18} strokeWidth={1.9} />
+          </span>
+          <span className="family-text">
+            <strong translate="no">{name}</strong>
+            <span>{desc}</span>
+          </span>
+          {current ? (
+            <span className="family-here">
+              <Check aria-hidden="true" size={14} />
+              Você está aqui
+            </span>
+          ) : (
+            <ChevronRight aria-hidden="true" size={16} className="family-arrow" />
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Seletor discreto da família Kings na navbar do computador. */
+const FamilySwitcher: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div className="family-switch" ref={rootRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="family-switch-button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Crown aria-hidden="true" size={15} strokeWidth={1.8} />
+        <span>Família Kings</span>
+        <ChevronDown aria-hidden="true" size={15} className="family-switch-chevron" />
+      </button>
+      <div id={listId} className="family-switch-pop" hidden={!open}>
+        <FamilyList onPick={() => setOpen(false)} />
+      </div>
+    </div>
+  );
+};
+
+export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, route }) => {
   const nextThemeLabel = theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro';
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const menu = useMenu();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const results = useMemo(() => search(query, 8), [query]);
 
   // Atalhos da busca: "/" (fora de campos de texto) e Ctrl+K ou ⌘K.
   useEffect(() => {
@@ -74,9 +196,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
       const typing = el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
       if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
+        closeMenu();
         setSearchOpen(true);
       } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
+        closeMenu();
         setSearchOpen(true);
       }
     };
@@ -91,6 +215,47 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
     return () => window.removeEventListener('scroll', updateVisibility);
   }, []);
 
+  // Com o painel aberto: Esc fecha; mudar entre celular e computador ou navegar também fecha.
+  useEffect(() => {
+    if (!menu.open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeMenu(true);
+    const mobile = window.matchMedia(MOBILE_QUERY);
+    const onChange = () => closeMenu();
+    document.addEventListener('keydown', onKey);
+    mobile.addEventListener('change', onChange);
+    window.addEventListener('hashchange', onChange);
+    // No celular o teclado cobriria o painel; o foco no campo só ajuda no computador.
+    if (!mobile.matches || menu.focusSearch)
+      requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      mobile.removeEventListener('change', onChange);
+      window.removeEventListener('hashchange', onChange);
+    };
+  }, [menu.open, menu.focusSearch]);
+
+  // O campo começa vazio a cada abertura.
+  useEffect(() => {
+    if (!menu.open && !menu.closing) setQuery('');
+  }, [menu.open, menu.closing]);
+
+  useEffect(() => () => closeMenu(), []);
+
+  // Qualquer link dentro do painel fecha o painel.
+  const onPanelClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('a')) closeMenu();
+  };
+
+  const onSearch = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const first = results[0];
+    if (!first) return;
+    closeMenu();
+    if (first.href.startsWith('#')) window.location.hash = first.href;
+    else window.location.href = first.href;
+  };
+
+  const q = query.trim();
   const themeIcon = theme === 'dark' ? <Sun aria-hidden="true" size={18} /> : <Moon aria-hidden="true" size={18} />;
 
   return (
@@ -107,17 +272,11 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
         Pular para o conteúdo
       </a>
 
-      {/* Âncora do topo, sempre visível (o cabeçalho grande some em telas menores). */}
       <span id="topo" className="top-anchor" aria-hidden="true" />
 
       <div className="masthead-topbar">
         <div className="wrap masthead-top">
           <p className="masthead-date">{today}</p>
-          <button type="button" className="theme-toggle search-toggle" onClick={() => setSearchOpen(true)} aria-haspopup="dialog">
-            <Search aria-hidden="true" size={16} />
-            <span>Buscar</span>
-            <kbd aria-hidden="true">/</kbd>
-          </button>
           <button
             type="button"
             className="theme-toggle"
@@ -131,66 +290,167 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
         </div>
       </div>
 
-      <header className="masthead">
-        <div className="wrap masthead-brand">
-          <a className="brand" href={homeHref('#topo')} translate="no">
-            <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.6} />
-            <span>King&apos;s Economy</span>
-          </a>
-          <p className="masthead-tagline">A economia explicada do jeito que você entende.</p>
-        </div>
-      </header>
-
       <div className="sticky-bar">
-        {/* Barra compacta de telas menores: marca e tema. A navegação fica na barra inferior. */}
-        <div className="wrap appbar">
-          <a className="appbar-brand" href={homeHref('#topo')} translate="no">
-            <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.7} />
-            <span>King&apos;s Economy</span>
-          </a>
-          <button
-            type="button"
-            className="appbar-button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Buscar"
-            aria-haspopup="dialog"
-          >
-            <Search aria-hidden="true" size={20} />
-          </button>
-          <button
-            type="button"
-            className="appbar-button"
-            onClick={onToggleTheme}
-            aria-label={nextThemeLabel}
-            title={nextThemeLabel}
-          >
-            {themeIcon}
-          </button>
-        </div>
+        <div className="topnav-row">
+          <header className="wrap topnav">
+            <a className="brand" href={homeHref('#topo')} translate="no">
+              <LogoMark className="brand-mark" />
+              <span>King&apos;s Economy</span>
+            </a>
 
-        {/* Menu em linha de telas grandes. */}
-        <nav className="section-nav" aria-label="Seções do portal">
-          <div className="wrap">
-            <ul>
-              {/* Só texto: com onze seções, ícone e texto não cabem na largura do conteúdo. */}
-              {NAV_LINKS.map(({ href, label }) => (
-                <li key={href}>
-                  <a href={homeHref(href)}>{label}</a>
-                </li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              className="section-nav-search"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Buscar"
-              title="Buscar (/)"
-              aria-haspopup="dialog"
-            >
-              <Search aria-hidden="true" size={18} strokeWidth={2} />
-            </button>
+            <nav className="topnav-links" aria-label="Principal">
+              <ul>
+                {MAIN_LINKS.map(({ href, label, isActive }) => (
+                  <li key={href}>
+                    <a href={homeHref(href)} aria-current={isActive(route) ? 'page' : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="topnav-actions">
+              <FamilySwitcher />
+              <button
+                type="button"
+                className="nav-button"
+                onClick={() => {
+                  closeMenu();
+                  setSearchOpen(true);
+                }}
+                aria-haspopup="dialog"
+                title="Buscar (/)"
+              >
+                <Search aria-hidden="true" size={16} />
+                Buscar
+              </button>
+              <button
+                type="button"
+                className="nav-button nav-button-solid"
+                aria-expanded={menu.open}
+                aria-controls={MENU_ID}
+                onClick={(e) => toggleMenu(e.currentTarget)}
+              >
+                {menu.open ? <X aria-hidden="true" size={16} /> : <Menu aria-hidden="true" size={16} />}
+                {menu.open ? 'Fechar' : 'Menu'}
+              </button>
+            </div>
+          </header>
+
+          <div
+            id={MENU_ID}
+            className={menu.closing ? 'menu-panel menu-panel-closing' : 'menu-panel'}
+            hidden={!menu.open && !menu.closing}
+            onClick={onPanelClick}
+          >
+            <div className="wrap menu-panel-inner">
+              <form className="menu-search" role="search" onSubmit={onSearch}>
+                <label className="sr-only" htmlFor="menu-q">
+                  Buscar no site
+                </label>
+                <Search aria-hidden="true" size={18} />
+                <input
+                  ref={inputRef}
+                  id="menu-q"
+                  type="search"
+                  enterKeyHint="search"
+                  placeholder="Buscar Selic, inflação, CDI…"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <button type="submit" className="nav-button nav-button-solid menu-search-submit">
+                  Buscar
+                </button>
+              </form>
+
+              {q ? (
+                <section className="menu-block menu-results" aria-labelledby="menu-results">
+                  <h2 className="menu-kicker" id="menu-results" aria-live="polite">
+                    {results.length
+                      ? `${results.length} ${results.length === 1 ? 'resultado' : 'resultados'}`
+                      : 'Nada encontrado'}
+                  </h2>
+                  {results.length ? (
+                    <ul className="menu-list">
+                      {results.map((r) => (
+                        <li key={`${r.kind}-${r.href}-${r.title}`}>
+                          <a href={r.href}>
+                            <span className="menu-result">
+                              <strong>{r.title}</strong>
+                              <span>{r.kind}</span>
+                            </span>
+                            <ChevronRight aria-hidden="true" size={16} className="menu-arrow" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="menu-empty">
+                      Tente uma palavra mais curta, como &ldquo;juros&rdquo; ou &ldquo;preços&rdquo;.
+                    </p>
+                  )}
+                </section>
+              ) : (
+                <>
+                  <section className="menu-chips-block" aria-labelledby="menu-chips">
+                    <h2 className="sr-only" id="menu-chips">
+                      Buscas comuns
+                    </h2>
+                    <ul className="menu-chips">
+                      {SUGGESTIONS.map((s) => (
+                        <li key={s}>
+                          <button type="button" onClick={() => setQuery(s)}>
+                            {s}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <div className="menu-columns">
+                    <nav className="menu-block" aria-labelledby="menu-sections">
+                      <h2 className="menu-kicker" id="menu-sections">
+                        Seções
+                      </h2>
+                      <ul className="menu-list menu-list-2">
+                        {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+                          <li key={href}>
+                            <a href={homeHref(href)}>
+                              <Icon aria-hidden="true" size={18} strokeWidth={1.9} />
+                              {label}
+                              <ChevronRight aria-hidden="true" size={16} className="menu-arrow" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+
+                    <nav className="menu-block" aria-labelledby="menu-family">
+                      <h2 className="menu-kicker" id="menu-family">
+                        Família Kings
+                      </h2>
+                      <FamilyList />
+                    </nav>
+                  </div>
+
+                  <section className="menu-block menu-mobile-only" aria-labelledby="menu-prefs">
+                    <h2 className="menu-kicker" id="menu-prefs">
+                      Preferências
+                    </h2>
+                    <button type="button" className="menu-theme" onClick={onToggleTheme}>
+                      {themeIcon}
+                      {nextThemeLabel}
+                    </button>
+                    {today && <p className="menu-date">{today}</p>}
+                  </section>
+                </>
+              )}
+            </div>
           </div>
-        </nav>
+        </div>
 
         <StockTicker />
         <ReadingProgress />
@@ -198,7 +458,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
 
-      {showBackToTop && (
+      {showBackToTop && !menu.open && (
         <button
           type="button"
           className="back-to-top"
