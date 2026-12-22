@@ -1,5 +1,5 @@
 import React from 'react';
-import { Crown } from 'lucide-react';
+import { LogoMark } from '../ui/LogoMark';
 import { NAV_LINKS } from './Header';
 import { homeHref } from '../../lib/routes';
 import { SubscribeBox } from '../ui/SubscribeBox';
@@ -12,7 +12,7 @@ export const Footer: React.FC = () => (
     <div className="wrap site-footer-inner">
       <div className="site-footer-about">
         <p className="brand" translate="no">
-          <Crown className="brand-mark" aria-hidden="true" strokeWidth={1.6} />
+          <LogoMark className="brand-mark" />
           <span>King&apos;s Economy</span>
         </p>
         <p>
